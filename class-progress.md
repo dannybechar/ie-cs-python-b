@@ -10,8 +10,13 @@ Repository layout changed on 14 Nov 2026 (lessons/teacher/exercises/assessment p
 ## Where we are (28 Nov 2026)
 
 - **Update 28 Nov — P2 plan changed (teacher):** P2 (29 Nov) is now a full strings session, not strings+functions: 40-minute
-  loops-in-depth review deck, then practice, then the strings quiz Q1 (revised to a loop-mix format: `for`/`while` ×
-  trace-debug/write-code, 4 questions, each a/b/c-scored 10/10/5 to target ≈50/75/95% for weak/medium/excellent students).
+  loops-in-depth review deck, then practice, then the strings quiz Q1. **Quiz Q1 format revised twice on 28 Nov** —
+  first to a 4-question loop-mix format, then (after a pedagogical review found that format tested isolated mechanisms,
+  not algorithmic thinking) to a **comprehension-first format**: Q1 (70 pts) is one ~10-line undisclosed algorithm
+  assessed via a trace table (30) / output (10) / explain in own words (15) / targeted modification (10) / one bug
+  (5); Q2 (30 pts) is one independent `while`-loop construction task. The practice quiz uses a different algorithm
+  (word initials vs. the real quiz's consecutive-duplicate removal) of matched difficulty, not the same one with
+  swapped strings. See the unit README and the answer key's "Why this format" section for the full rationale.
   Built: `units/u5-strings/teacher/p2-loops-review-source-slides.md` + `lessons/L04-string-algorithms-and-cipher/p2-loops-review-slides-he.pdf`
   (5 slides), revised `units/u5-strings/assessment/strings-quiz-he.md` + mock + answer keys. **Lessons 4.1–4.2 Functions no
   longer fits in P2** — it moves to P3 (6 Dec), which pushes every later row of the exam-first table

@@ -50,7 +50,7 @@ Phases: **A** teach the exam material (P1–P10) · **B** full-scope tests and g
 | # | Sunday | Content | Quiz / test | Built |
 |---:|---|---|---|---|
 | P1 | 22 Nov | Lessons 8.2–8.7: exam review of the strings topics in the מיקוד (5-slide deck + five-question lab; index vs content loops; the strings block is complete) | — | ✅ taught 22 Nov |
-| P2 | 29 Nov | 40-minute loops-in-depth review (`for`/`while` over a string, hand-writing `.find()`/`.count()`/`.replace()`), then practice | **Quiz Q1** (25 min, strings — revised loop-mix format: `for`/`while` × trace-debug/write-code) | 🔶 |
+| P2 | 29 Nov | 40-minute loops-in-depth review (`for`/`while` over a string, hand-writing `.find()`/`.count()`/`.replace()`), then practice | **Quiz Q1** (25 min, strings — comprehension-first: one ~10-line algorithm traced/explained/modified for 70%, one independent `while` construction for 30%) | 🔶 |
 | P3 | 6 Dec | Lessons 4.1–4.2: functions with parameters and `return`; the four kinds | — | 🔶 |
 | P4 | 13 Dec | Lessons 4.4–4.5: returning functions, loops (`for`, `while`) inside functions | — | 🔶 |
 | P5 | 20 Dec | Lessons 4.3, 4.6 trimmed: local variables, `global` briefly, then a mixed functions + strings lab | **Quiz Q2** (15 min, functions) | 🔶 |
@@ -104,7 +104,7 @@ There are about 11–14 Sundays left in the school year, so merging will be need
 
 | Item | For | Status |
 |---|---|---|
-| Quizzes Q1–Q5 with keys | P2, P5, P7, P10, P13 | Q1 built (loop-mix format); Q2–Q5 not built |
+| Quizzes Q1–Q5 with keys | P2, P5, P7, P10, P13 | Q1 built (comprehension-first format, 28 Nov pedagogical revision); Q2–Q5 not built |
 | Tests T1, T2 with keys | P8, P11 | Not built |
 | Mixed labs and gap-closing stations | P8, P11–P13 | Not built |
 | Exam-style practice sheets: loops by index vs by content, `while`, functions with return, prompt writing | P5, P13 | P2's loops-review deck built; the rest not built |

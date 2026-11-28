@@ -1,177 +1,172 @@
-# Strings quiz Q1 (lessons 7.1–8.7, loop focus) — answer key
+# Strings quiz Q1 (lessons 7.1–8.7, comprehension-first format) — answer key
 
-**Status:** Built, awaiting teacher approval 🔶 (revised 28 Nov 2026 — loop-mix format, replaces the 25 Nov version)
-**Given:** Sun 29 Nov 2026 (P2), 25 minutes, paper, no computer, after a 40-minute loops-in-depth review and a practice block.
-Student sheet: [`strings-quiz-he.md`](../assessment/strings-quiz-he.md). Practice version for the students (Mashov):
-[`strings-quiz-mock-he.md`](../assessment/strings-quiz-mock-he.md) with [answers](L04-string-algorithms-and-cipher-quiz-mock-answers.md).
-**Solutions (run, Python 3.14):** [`StringsQuiz_Solution.py`](solutions/StringsQuiz_Solution.py). Plain code only: no functions, no lists, no `break`.
+**Status:** Built, awaiting teacher approval 🔶 (revised 28 Nov 2026 after a pedagogical review — replaces the earlier
+loop-mix / four-question version entirely; see "Why this format" below)
+**Given:** Sun 29 Nov 2026 (P2), 25 minutes, paper, no computer, after a 40-minute loops-in-depth review and a practice
+block. Student sheet: [`strings-quiz-he.md`](../assessment/strings-quiz-he.md). Practice version for the students
+(Mashov): [`strings-quiz-mock-he.md`](../assessment/strings-quiz-mock-he.md) with
+[answers](L04-string-algorithms-and-cipher-quiz-mock-answers.md).
+**Solutions (run, Python 3.14):** [`StringsQuiz_Solution.py`](solutions/StringsQuiz_Solution.py). Plain code only: no
+functions, no lists, no `break`.
 
-## Format
+## Why this format
 
-Four questions, 25 points each: Q1 (`for`, trace + debug), Q2 (`while`, trace + debug), Q3 (`for`, write code),
-Q4 (`while`, write code). Each question has an **a** (10 pts, easy — everyone should get this), a **b** (10 pts, medium —
-separates weak from medium), and a **c** (5 pts, hard — a genuine stretch even for strong students). This calibration
-targets roughly 50% for a struggling student (the a's, plus partial b's), 75% for a medium student (a+b, partial c),
-95% for an excellent student (c is deliberately hard enough that even they may drop a few points). The quiz's reference
-table (`.lower()`, `.find()`, `.replace()`, `.count()`, each with a worked example) is printed on the student sheet so
-every "hard" (c) sub-question — which asks students to reimplement a method's behaviour by hand in a loop — is testing
-transfer, not memory of the method's name.
+The first version of this quiz (4 questions, each `for`/`while` × trace-debug/write-code, a/b/c-scored for a target
+score distribution) tested isolated mechanisms — counting, searching, replacing — as separate, disconnected exercises.
+A pedagogical review (28 Nov 2026) found this measured knowledge of individual Python mechanisms rather than the
+ability to trace, understand, explain and modify an algorithm. This version replaces it: **one substantial ~10-line
+algorithm carries 70% of the grade**, assessed through a trace table, output, explanation, a small modification and
+one bug — the progression **trace → predict → explain → modify → construct**. The remaining 30% is one independent
+`while`-loop construction task. Debugging is capped at one 5-point sub-question (was 20% of the old format). The
+practice quiz uses a **different algorithm** of comparable difficulty (word initials, not consecutive-duplicate
+removal) so students cannot memorize answer patterns — only the method reference table (`.lower()`/`.upper()`, the
+only two methods either algorithm actually uses) and the overall shape repeat.
 
-## Answers and points (100)
+## Timing (teacher pacing guide, sums to 25 min)
 
-| Q | Part | Answer | Pts |
-|---|---|---|---:|
-| 1a | `word = "PaPaya"`, count `"a"` after `.lower()` | `3` | 10 |
-| 1b | `range(len(word) + 1)` | `IndexError: string index out of range` — 5; fix `range(len(word))` — 5 | 10 |
-| 1c | guarded `for`, first `"i"` in `"guitar"` (manual `.find()`) | `2` | 5 |
-| 2a | `while`, slice-window count of `"is"` in `"mississippi"` (manual `.count()`) | `2` | 10 |
-| 2b | `while` with no `i = i + 1` | infinite loop; fix: add `i = i + 1` inside the loop | 10 |
-| 2c | `while`, manual `"s"` → `"z"` build on `"mississippi"` (manual `.replace()`) | `mizzizzippi` | 5 |
-| 3a | `for` count of `"a"` in `"abracadabra"` | `5` | 10 |
-| 3b | `for` + `range`, first `"c"` in `"abracadabra"`, no `.find()` | `4` | 10 |
-| 3c | `for` + `range`, count of `"ab"` in `"abracadabra"`, no `.count()` | `2` | 5 |
-| 4a | `while` printing every character of `"hippopotamus"` | 12 lines, `h i p p o p o t a m u s` | 10 |
-| 4b | `while` count of `"p"` in `"hippopotamus"` | `3` | 10 |
-| 4c | `while`, last `"o"` in `"hippopotamus"`, no `.find()`/`.count()` | `6` | 5 |
+| Part | Minutes |
+|---|---|
+| Q1a trace table | 6 |
+| Q1b output | 1 |
+| Q1c explain | 3 |
+| Q1d modify | 3 |
+| Q1e bug | 2 |
+| Q2 construct | 10 |
 
-### Model code (Q1–Q4)
+## Q1 — the algorithm
 
 ```python
-# Q1
-word = "PaPaya"
+text = "AAbbAAcc".lower()
+result = text[0]
 count = 0
-for ch in word.lower():
-    if ch == "a":
+for i in range(1, len(text)):
+    if text[i] == text[i - 1]:
         count = count + 1
-print(count)                       # 3
-
-word = "guitar"
-for i in range(len(word)):         # fix: drop + 1
-    print(word[i])
-
-word = "guitar"
-found = -1
-for i in range(len(word)):
-    if word[i] == "i" and found == -1:
-        found = i
-print(found)                       # 2
-
-# Q2
-text = "mississippi"
-i = 0
-total = 0
-while i < len(text) - 1:
-    if text[i:i + 2] == "is":
-        total = total + 1
-    i = i + 1
-print(total)                       # 2
-
-text = "violin"
-i = 0
-while i < len(text):
-    print(text[i])
-    i = i + 1                      # the missing line
-
-text = "mississippi"
-new_text = ""
-i = 0
-while i < len(text):
-    if text[i] == "s":
-        new_text = new_text + "z"
     else:
-        new_text = new_text + text[i]
-    i = i + 1
-print(new_text)                    # mizzizzippi
-
-# Q3
-text = "abracadabra"
-count = 0
-for ch in text:
-    if ch == "a":
-        count = count + 1
-print(count)                       # 5
-
-text = "abracadabra"
-found = -1
-for i in range(len(text)):
-    if text[i] == "c" and found == -1:
-        found = i
-print(found)                       # 4
-
-text = "abracadabra"
-count = 0
-for i in range(len(text) - 1):
-    if text[i:i + 2] == "ab":
-        count = count + 1
-print(count)                       # 2
-
-# Q4
-text = "hippopotamus"
-i = 0
-while i < len(text):
-    print(text[i])
-    i = i + 1
-
-text = "hippopotamus"
-i = 0
-count = 0
-while i < len(text):
-    if text[i] == "p":
-        count = count + 1
-    i = i + 1
-print(count)                       # 3
-
-text = "hippopotamus"
-i = 0
-last = -1
-while i < len(text):
-    if text[i] == "o":
-        last = i
-    i = i + 1
-print(last)                        # 6
+        result = result + text[i]
+print(result)
+print(count)
 ```
 
-## Accepted variants
+It removes **consecutive** duplicate characters from a string (case-insensitive), replacing each run of the same
+character with a single instance, and counts how many characters were dropped. It is deliberately not disclosed to
+students on the sheet — discovering it is part of question ג.
 
-- **1a:** `ch in "aA"` or `ch == "a" or ch == "A"` instead of `.lower()` — full marks; it still avoids memorising the
-  string's exact case layout.
-- **1c / 3b:** a flag variable instead of comparing `found == -1` (e.g. a boolean `done`) — full marks if it still stops
-  updating after the first match; a version that keeps overwriting with every later match (wrong for "first") gets half
-  credit on the logic, full output credit lost.
-- **2a / 3c:** `range(len(text) - 1)` vs `range(len(text) - len(sub) + 1)` written generally — both fine here since the
-  substring is always 2 characters; do not penalise for not generalising the `len(sub)` part.
-- **2c / 4b:** `+=` instead of `= ... +` — equivalent, full marks (both are taught).
-- **4c:** a version that scans backward from `len(text) - 1` to `0` and stops at the first match from the end — equally
-  valid, full marks (same idea, opposite direction).
+### א. Completed trace table (30 pts — grade per correct row/cell, not all-or-nothing)
+
+`text = "aabbaacc"` (after `.lower()`): `a a b b a a c c`, indices 0–7.
+
+| `i` | `text[i]` | `text[i-1]` | `result` | `count` |
+|:---:|:---:|:---:|:---:|:---:|
+| before the loop | — | — | `"a"` | `0` |
+| `1` | `a` | `a` | `"a"` | `1` |
+| `2` | `b` | `a` | `"ab"` | `1` |
+| `3` | `b` | `b` | `"ab"` | `2` |
+| `4` | `a` | `b` | `"aba"` | `2` |
+| `5` | `a` | `a` | `"aba"` | `3` |
+| `6` | `c` | `a` | `"abac"` | `3` |
+| `7` | `c` | `c` | `"abac"` | `4` |
+
+### ב. Output (10 pts)
+
+```text
+abac
+4
+```
+
+### ג. Explanation (15 pts — accept any correct phrasing)
+
+The program scans the (lowercased) string left to right and, whenever a character is the same as the one right before
+it, skips it and counts it (`count`); otherwise it appends the character to `result`. The end result: `result` is the
+string with every run of repeated characters collapsed to one copy, and `count` is how many repeated characters were
+removed. Full credit requires naming the role of **both** `result` (the collapsed string) and `count` (how many
+duplicates were dropped). Partial credit (8–10/15) for describing the mechanism (comparing to the previous character)
+without stating the overall purpose.
+
+### ד. Modify (10 pts)
+
+Add **one line**, `result = result + "*"`, inside the `if` branch (where `count` is incremented) — right after
+`count = count + 1`:
+
+```python
+    if text[i] == text[i - 1]:
+        count = count + 1
+        result = result + "*"          # the line to add
+    else:
+        result = result + text[i]
+```
+
+Verified output after the change: `a*b*a*c*` (same `count`, `4`). Accept `result += "*"` (equivalent, also taught).
+Accept the line placed anywhere inside the `if` branch (order relative to `count = count + 1` doesn't matter). No
+credit if the student rewrites the whole program instead of adding one line, even if the final logic happens to work —
+the sub-question tests targeted modification of existing code.
+
+### ה. Bug (5 pts)
+
+Changing `range(1, len(text))` to `range(1, len(text) + 1)` means the loop's last value of `i` is `len(text)` (8 for
+this string). The comparison `text[i] == text[i - 1]` is evaluated every iteration regardless of outcome (it's not
+inside a further branch), so at `i = 8`, `text[8]` is accessed — but valid indices only go up to `7` — raising
+`IndexError: string index out of range`. Full credit requires naming the error type (or describing "it crashes
+because there's no character at that position") **and** explaining why (the off-by-one in the range, not just "the
+loop is wrong").
+
+## Q2 — construction (30 pts)
+
+```python
+text = "a3b7c2d5"
+letters = ""
+digits = ""
+i = 0
+while i < len(text):
+    letters = letters + text[i]
+    digits = digits + text[i + 1]
+    i = i + 2
+print(letters)
+print(digits)
+```
+
+Verified output:
+
+```text
+abcd
+3725
+```
+
+**Accepted variants:** any correct `while` loop that advances by 2 and separates letters from digits in order — e.g.
+building with `+=`, using `i = i + 1` twice instead of `i = i + 2` with two separate `if` checks (still a `while`,
+still correct), or starting `i` at 0 and checking `i % 2 == 0` instead of stepping by 2 (more complex than needed but
+not wrong). No credit for a `for` loop (the question asks for `while` specifically) or for hard-coding the four
+letters/digits instead of looping.
 
 ## Rubric notes
 
-- Grade the final answer including a correction in another colour. A wrong prediction in a trace question (1a, 2a, 2c)
-  costs only that row. A handwriting slip (colon, quote) costs nothing. Plain code without `def` gets full marks; a
-  value built but never printed costs 1 point.
-- **The "without `.find()`/`.replace()`/`.count()`" instruction is graded strictly on the c parts and on 3b/3c/4c (the
-  "no method" parts of the write-code questions):** a solution that calls the forbidden method instead of writing the
-  loop gets at most 3 of the available points for that part (shows the right idea of what is being asked, not the
-  loop skill being tested).
-- Q1b / Q2b: a fix that only works for this particular string (e.g. hard-coding `range(6)`) earns partial credit — the
-  fix must work for any string.
+- Grade the final answer including a correction in another colour. A handwriting slip (colon, quote) costs nothing.
+- **Q1a (trace table):** grade per cell/row, not all-or-nothing — a table that is wrong from row 3 onward because of
+  one earlier mistake should still earn credit for the correct early rows and the correct *pattern* of reasoning in
+  the later ones (e.g., consistently off by one row counts as a single, repeated error, not seven separate ones).
+- **Q1d / Q1e:** accept any phrasing/placement that demonstrates the same understanding as described above; do not
+  require the exact wording of the model answer.
+- **Q2:** grade on the final output for the sample input and on whether a `while` loop (not a `for`) was used.
 
 ## Grading scale and marking sheet
 
-90–100 excellent · 75–89 good · 60–74 fair · below 60: reteach slides 1–3 of the loops-review deck
-([`p2-loops-review-source-slides.md`](p2-loops-review-source-slides.md)). Record only aggregates in the repo (never names).
+90–100 excellent · 75–89 good · 60–74 fair · below 60: reteach the loops-in-depth review deck
+([`p2-loops-review-source-slides.md`](p2-loops-review-source-slides.md)), focusing on tracing before writing code.
+Record only aggregates in the repo (never names).
 
-| Q1 /25 | Q2 /25 | Q3 /25 | Q4 /25 | Total /100 |
-|---|---|---|---|---|
-| | | | | |
+| Q1a /30 | Q1b /10 | Q1c /15 | Q1d /10 | Q1e /5 | Q2 /30 | Total /100 |
+|---|---|---|---|---|---|---|
+| | | | | | | |
 
 ## What to look for
 
-- **1c / 3b / 4c:** the "stop at the first match" vs "keep scanning to the end" confusion — the single idea this quiz
-  is built to separate good students from excellent ones on.
-- **1b / 2b:** an off-by-one fix that removes the `+ 1` instead of understanding why `range(len(word))` is the valid
-  range of indices; a "fix" to 2b that adds `i = i + 1` in the wrong place (outside the loop) still runs forever.
-- **2a / 3c:** checking `text[i] == "i"` and `text[i] == "s"` separately instead of comparing the two-character slice
-  `text[i:i+2]` — a sign the student has not connected slicing to the loop.
-- **2c / 4b:** writing `new_text = "z"` (overwrite) instead of `new_text = new_text + "z"` (append) — the most common
-  "build a new string in a loop" mistake.
+- **Q1a:** the two most common mistakes are (1) comparing `text[i]` to `text[i+1]` instead of `text[i-1]` (reading the
+  loop backward), and (2) forgetting that `result` and `count` **keep their value** from the previous row when the
+  `else`/`if` branch that doesn't touch them runs.
+- **Q1c:** a student who completed the trace table correctly but cannot explain the algorithm in words has located
+  the mechanism without the concept — worth a brief follow-up conversation, not just a grade.
+- **Q1e:** watch for "the loop will run one more time" as a complete answer — it must also say *why* that extra run
+  fails (there is no character at that position).
+- **Q2:** a solution using two separate `while i < len(text): ... i += 1` passes over the string twice (once for
+  letters at even positions, once for digits at odd positions) — correct, but a different (less efficient) idea
+  worth noting for class discussion, not a point deduction.
