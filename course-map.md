@@ -40,8 +40,8 @@ Folders (`units/u<N>-<slug>/`) keep their names; the file key `u<N>/m<M>` below 
   ([`ministry-circular-tashpaz-he.pdf`](docs/ministry-source/ministry-circular-tashpaz-he.pdf), p. 3). Exam length and format: not yet known.
 - **Plan:** [`docs/plan-to-mafmar-2027-03-17.md`](docs/plan-to-mafmar-2027-03-17.md), approved by the teacher on 18 Nov 2026. Exam-first: only the focus chapters
   (1, 3, 4, 5, 6) are taught before the exam; the non-exam blocks (AI2 opening, lists, classification, recommender systems, Semantle) move to after 17 Mar.
-- **Meetings available:** 17 Sundays, 22 Nov 2026 – 14 Mar 2027 (no closures known). **Meetings needed:** 9 of teaching + 2 tests + 2 rehearsals + review (see the schedule). It fits; P13 (14 Feb) is the slack.
-- **Check after every lesson:** meetings left in the exam-first schedule below ≤ Sundays left before 17 Mar; if a Sunday is lost, drop P13 first.
+- **Meetings available:** 17 Sundays, 22 Nov 2026 – 14 Mar 2027 (no closures known). **Meetings needed:** 9 of teaching + 2 tests + 2 rehearsals + review (see the schedule). **It fits exactly now, with no slack**: the 28 Nov 2026 reshuffle (splitting a 40-min review + 40-min Quiz Q1 out of P2) already used the one Sunday of slack by dropping the old P13 ("flex: second gap closing").
+- **Check after every lesson:** meetings left in the exam-first schedule below ≤ Sundays left before 17 Mar; if a Sunday is lost now, make Test T2 a 45-minute test and fold P13's Quiz Q5 into P12 (see `docs/plan-to-mafmar-2027-03-17.md`, rule 5).
 
 ## Open coverage gaps
 
@@ -89,24 +89,30 @@ What the class has actually completed is in [`class-progress.md`](class-progress
 
 | # | Sunday | Meeting (file key, official lessons) / content | Quiz / test | Built | Taught on |
 |---:|---|---|---|---|---|
-| P1 | 22 Nov 2026 | `u5/m4` Lessons 8.2–8.7 Strings: exam review of the מיקוד strings topics (5 slides) + 5-question lab, index vs content loops (completes the strings block; prepares Quiz Q1 on 29 Nov) | — | 🔶 | |
-| P2 | 29 Nov | `u3/m1` Lessons 4.1–4.2 Functions: parameters and `return`, the four kinds | Quiz Q1 (strings) | 🔶 | |
-| P3 | 6 Dec | `u3/m2` Lessons 4.4–4.5 Functions: returning functions, loops inside functions | — | 🔶 | |
-| P4 | 13 Dec | `u3/m3` Lessons 4.3, 4.6 trimmed + mixed functions/strings lab | Quiz Q2 (functions) | 🔶 | |
-| P5 | 20 Dec | `u4/m1` Lessons 5.0–5.2 API: the key, the call, prompts | — | 🔶 (live run with a key) | |
-| P6 | 27 Dec | `u4/m2` Lessons 6.1–6.2 API: "Balanced Day" project | Quiz Q3 (API, prompts) | 🔶 | |
-| P7 | 3 Jan 2027 | Mixed lab, chapters 1, 3, 4, 5 | **Test T1** (45 min) | ❌ | |
-| P8 | 10 Jan | T1 feedback, then `u6/m1` Lessons 10.0–10.2 tokens | — | 🔶 | |
-| P9 | 17 Jan | `u6/m2` Lessons 11.1–11.2 meaning map, self-attention | Quiz Q4 (language model) | 🔶 | |
-| P10 | 24 Jan | Mixed lab, all chapters | **Test T2** (60 min, full scope) | ❌ | |
-| P11 | 31 Jan | T2 feedback and gap closing | retake quizzes by topic | ❌ | |
-| P12 | 7 Feb | Exam-style programs: loops, strings, functions | Quiz Q5 (strings, loops) | ❌ | |
-| P13 | 14 Feb | Flex: second gap closing or API/prompt practice | — | ❌ | |
+| P1 | 22 Nov 2026 | `u5/m4` Lessons 8.2–8.7 Strings: exam review of the מיקוד strings topics (5 slides) + 5-question lab, index vs content loops (completes the strings block) | — | ✅ | 22 Nov 2026 |
+| P2 | 29 Nov | 40-min loops-in-depth review (trace tables, explain+modify, one logical bug, a stepped `while` loop — 7 slides, none of them the quiz's own algorithms) | **Quiz Q1** (strings, 40 min, 5 pages — approved after 4 rounds of review) | ✅ approved | |
+| P3 | 6 Dec | `u3/m1` Lessons 4.1–4.2 Functions: parameters and `return`, the four kinds | — | 🔶 | |
+| P4 | 13 Dec | `u3/m2` Lessons 4.4–4.5 Functions: returning functions, loops inside functions | — | 🔶 | |
+| P5 | 20 Dec | `u3/m3` Lessons 4.3, 4.6 trimmed + mixed functions/strings lab | Quiz Q2 (functions) | 🔶 | |
+| P6 | 27 Dec | `u4/m1` Lessons 5.0–5.2 API: the key, the call, prompts | — | 🔶 (live run with a key) | |
+| P7 | 3 Jan 2027 | `u4/m2` Lessons 6.1–6.2 API: "Balanced Day" project | Quiz Q3 (API, prompts) | 🔶 | |
+| P8 | 10 Jan | Mixed lab, chapters 1, 3, 4, 5 | **Test T1** (45 min) | ❌ | |
+| P9 | 17 Jan | T1 feedback, then `u6/m1` Lessons 10.0–10.2 tokens | — | 🔶 | |
+| P10 | 24 Jan | `u6/m2` Lessons 11.1–11.2 meaning map, self-attention | Quiz Q4 (language model) | 🔶 | |
+| P11 | 31 Jan | Mixed lab, all chapters | **Test T2** (60 min, full scope) | ❌ | |
+| P12 | 7 Feb | T2 feedback and gap closing | retake quizzes by topic | ❌ | |
+| P13 | 14 Feb | Exam-style programs: loops, strings, functions | Quiz Q5 (strings, loops) | ❌ | |
 | P14 | 21 Feb | — | **Rehearsal R1** (past exam, exam conditions) | ❌ | |
 | P15 | 28 Feb | R1 review, exam technique | — | ❌ | |
 | P16 | 7 Mar | — | **Rehearsal R2** | ❌ | |
 | P17 | 14 Mar | R2 review, aids sheet, Q&A; no new material | — | ❌ | |
 | — | **Wed 17 Mar 2027** | **Mafmar exam** | | | |
+
+**28 Nov 2026 reshuffle:** splitting a 40-minute loops review + 40-minute Quiz Q1 out of P2 (no longer sharing the
+meeting with Lessons 4.1–4.2) bumped functions and everything after it down by one Sunday. Absorbed by dropping the
+old P13 ("flex: second gap closing") per the plan's own "if a Sunday is lost" rule — see
+[`docs/plan-to-mafmar-2027-03-17.md`](docs/plan-to-mafmar-2027-03-17.md) for the full account of all four review
+rounds the quiz and its review deck went through before approval.
 
 **After the exam (from 21 Mar 2027), 15 meetings plus optional strings methods:** `u2/m1`–`u2/m2` (Lessons 3.0–3.2), `u6/m3` (Lesson 11.3 Semantle), `u7/m1`–`u7/m5` (lists), `u8/m1`–`u8/m4` (classification), `u9/m1`–`u9/m4` (recommender systems).
 About 11–14 Sundays remain in the school year, so merging will be needed (later decision).
@@ -164,11 +170,11 @@ Written tests made outside the 30-meeting plan (they do not change the time budg
 | 5 | `u5/m4` Lessons 8.2–8.7 Strings — live deck, paper lab, challenge, teacher guide | live deck 10 slides (five content + code pairs, 54 min); paper lab 45 min, 5 separate questions, one sheet (2 + 3 per side, tools boxes), 100 points; early-finisher challenge (1 projected slide) | 🔶 prepared 13–14 Nov 2026 for the lesson planned Sun 15 Nov 2026; Downloads: `Lessons 8.2-8.7 - Strings - lesson/lab/challenge/teacher guide` | [deck](units/u5-strings/lessons/L04-string-algorithms-and-cipher/live-slides-he.pdf), [worksheet](units/u5-strings/lessons/L04-string-algorithms-and-cipher/paper-lab-worksheet-he.md), [key and rubric](units/u5-strings/teacher/L04-string-algorithms-and-cipher-paper-lab-answer-key.md), [teacher guide](units/u5-strings/teacher/L04-string-algorithms-and-cipher-paper-lab-teacher-guide-he.md), [challenge](units/u5-strings/lessons/L04-string-algorithms-and-cipher/challenge-he.pdf), [`PaperLab4_Q1_Solution.py`](units/u5-strings/teacher/solutions/PaperLab4_Q1_Solution.py) … `Q5`, [`PaperLab4_Challenge_Solution.py`](units/u5-strings/teacher/solutions/PaperLab4_Challenge_Solution.py) |
 | 5 | `u5/m3` Lessons 8.0–8.1 Strings — paper classwork (worksheet) | 45-min lesson + ~46 min classwork, rest at home; 100 points + 10 bonus | 🔶 taught; worksheets handed in next week, to be graded with the rubric (plain code without `def` gets full marks — functions not taught yet; exit item 3, `print` vs `return`, not graded) | [worksheet](units/u5-strings/lessons/L03-string-methods-and-for/classwork-worksheet-he.md), [key and rubric](units/u5-strings/teacher/L03-string-methods-and-for-classwork-answer-key.md), [`Classwork_Reference.py`](units/u5-strings/teacher/solutions/Classwork_Reference.py) |
 | 5 | `u5/m4` Lessons 8.2–8.7 Strings — countdown edition worksheet | 37 min in class + 5-min exit check; 100 points + 5 bonus | 🔶 prepared 2 Nov 2026 for the next lesson | [worksheet](units/u5-strings/lessons/L04-string-algorithms-and-cipher/countdown-worksheet-he.md), [key and rubric](units/u5-strings/teacher/L04-string-algorithms-and-cipher-countdown-answer-key.md), [`Worksheet_Reference.py`](units/u5-strings/teacher/solutions/Worksheet_Reference.py) |
-| 5 | `u5` Strings block (lessons 7.1–8.7) — **Quiz Q1** and a student **mock quiz** | 25 min, paper, 4 questions, 100 points (predict output 24 · find the bug 16 · write code 30 · loops 30) | ✅ approved 25 Nov 2026; Q1 on Sun 29 Nov (P2); mock quiz (PDF + Thonny starter, zipped, no solutions) for Mashov, answers released after practice | [quiz](units/u5-strings/assessment/strings-quiz-he.md) · [mock](units/u5-strings/assessment/strings-quiz-mock-he.md) · [key](units/u5-strings/teacher/L04-string-algorithms-and-cipher-quiz-answer-key.md) · [mock answers](units/u5-strings/teacher/L04-string-algorithms-and-cipher-quiz-mock-answers.md) |
+| 5 | `u5` Strings block (lessons 7.1–8.7) — **Quiz Q1** and a student **mock quiz** | 40 min, paper, 100 points: one ~10-line undisclosed algorithm via trace table (30) / output (10) / variable roles (10) / general purpose (10) / modify (10) / logical bug, split explain+correct (5) for 75%, a 3-step scaffolded `while` construction for 25% | ✅ approved 28 Nov 2026 after 4 rounds of pedagogical review (see [`docs/plan-to-mafmar-2027-03-17.md`](docs/plan-to-mafmar-2027-03-17.md)); given on Sun 29 Nov (P2), after a 40-min loops-review deck (7 slides, no shared algorithms with the quiz); mock quiz uses a genuinely different algorithm (word initials, not consecutive-duplicate removal), PDF + Thonny starter, zipped, no solutions, for Mashov, answers released after practice; error-carried-forward marking | [quiz](units/u5-strings/assessment/strings-quiz-he.md) · [mock](units/u5-strings/assessment/strings-quiz-mock-he.md) · [key](units/u5-strings/teacher/L04-string-algorithms-and-cipher-quiz-answer-key.md) · [mock answers](units/u5-strings/teacher/L04-string-algorithms-and-cipher-quiz-mock-answers.md) · [review deck](units/u5-strings/teacher/p2-loops-review-source-slides.md) |
 
-### Planned assessments before the exam (teacher-only; Q1 built and approved 25 Nov, the rest not yet)
+### Planned assessments before the exam (teacher-only; Q1 built and approved 28 Nov, the rest not yet)
 
-Quizzes Q1–Q5 (P2, P4, P6, P9, P12), tests T1 (3 Jan, 45 min) and T2 (24 Jan, 60 min, full scope), rehearsals R1 (21 Feb) and R2 (7 Mar). Items stay inside the focus: no `startswith`, `endswith`, `isalpha`, `isdigit`, lists, classification or recommender questions.
+Quizzes Q1–Q5 (P2, P5, P7, P10, P13), tests T1 (10 Jan, 45 min) and T2 (31 Jan, 60 min, full scope), rehearsals R1 (21 Feb) and R2 (7 Mar). Items stay inside the focus: no `startswith`, `endswith`, `isalpha`, `isdigit`, lists, classification or recommender questions.
 
 ## Keeping this up to date
 
