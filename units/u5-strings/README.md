@@ -193,7 +193,7 @@ cannot just memorize answer patterns — see
 
 | For | File | What it is |
 |---|---|---|
-| Teacher | [`p2-loops-review-slides-he.pdf`](lessons/L04-string-algorithms-and-cipher/p2-loops-review-slides-he.pdf), [`p2-loops-review-source-slides.md`](teacher/p2-loops-review-source-slides.md) | 5-slide deck (40 min): `for`/`while` over a string, counting and building a new string in a loop, hand-writing what `.find()`/`.count()`/`.replace()` do, common loop bugs |
+| Teacher | [`p2-loops-review-slides-he.pdf`](lessons/L04-string-algorithms-and-cipher/p2-loops-review-slides-he.pdf), [`p2-loops-review-source-slides.md`](teacher/p2-loops-review-source-slides.md) | 5-slide deck (40 min), rebuilt 28 Nov 2026 to rehearse exactly what Quiz Q1 tests: a worked trace table (1 variable), a guided "you try" trace table (2 variables, adjacent-character comparison), explaining + modifying that same algorithm, one off-by-one bug, and a `while` loop that steps by more than one position |
 | Student | [`strings-quiz-mock-he.md`](assessment/strings-quiz-mock-he.md), [`StringsQuizMock_Starter.py`](exercises/StringsQuizMock_Starter.py) | Practice quiz (zipped for Mashov, no solutions) |
 | Teacher | [`strings-quiz-he.md`](assessment/strings-quiz-he.md) | The real quiz (different algorithm, same shape) |
 | Teacher | [`L04-string-algorithms-and-cipher-quiz-answer-key.md`](teacher/L04-string-algorithms-and-cipher-quiz-answer-key.md), [`StringsQuiz_Solution.py`](teacher/solutions/StringsQuiz_Solution.py) | Answers, accepted variants, rubric, marking sheet, verified code |

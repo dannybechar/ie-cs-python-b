@@ -1,138 +1,131 @@
 # P2 (29 Nov 2026) loops-in-depth review deck — 5 slides, 40 minutes
 
-Opens P2, before the strings quiz Q1. It does not re-teach slicing and methods from scratch (the Lessons 8.2–8.7
-exam-review deck already did that on 22 Nov) — it goes deep on the one thing the quiz is built to test: writing a
-loop (`for` or `while`) over a string, including by hand reproducing what `.find()` / `.count()` / `.replace()` do.
-Every slide is a content part plus complete code the teacher copies into Thonny. Build:
+Opens P2, before the strings quiz Q1. Revised 28 Nov 2026 after Quiz Q1 itself was redesigned around one
+algorithm assessed via a trace table / output / explanation / modification / one bug (70%) plus an independent
+`while` construction task (30%) — see the quiz's answer key, "Why this format". This deck rehearses exactly those
+skills: filling a multi-variable trace table (the single biggest point allocation on the quiz), explaining an
+algorithm in words, making a one-line targeted modification, spotting one off-by-one bug, and writing a `while`
+loop that advances by more than one position. It intentionally drops the previous version's "hand-write
+`.find()`/`.count()`/`.replace()`" content — the quiz's algorithms don't use those methods at all now (only
+`.lower()`/`.upper()`). Build:
 `python -X utf8 tools/live-deck/build_deck.py units/u5-strings/teacher/p2-loops-review-source-slides.md deck.html --footer "מפגש P2 – מחרוזות ולולאות" --no-title`
 
 No timers on the slides; the teacher time is noted per slide and sums to 40 minutes. Practice and the quiz follow.
 
-### Slide 1 — שתי לולאות על מחרוזת: `for ch` ו-`for i`
+### Slide 1 — טבלת מעקב: איך עוקבים אחרי משתנה בלולאה
 
 No timer on the slide (teacher time: 8 minutes)
 
-- `for ch in text:` — עובר על **התווים**. טוב כשלא חשוב איפה התו, רק מה הוא.
-- `for i in range(len(text)):` — עובר על **המקומות**. טוב כשצריך את האינדקס: שכן, דילוג, "המקום האחרון".
-- שתי הלולאות עוברות על כל אורך המחרוזת — אותו תוכן, שתי זוויות.
-- שאלה: אם צריך רק לספור כמה פעמים מופיעה אות, איזו משתי הלולאות קלה יותר?
+- טבלת מעקב: כל שורה סיבוב אחד, כל עמודה משתנה. רושמים את הערך **אחרי** כל סיבוב — גם אם לא השתנה.
+- בבוחן: טבלת מעקב שווה יותר נקודות מכל שאלה אחרת — המיומנות המרכזית של היום.
 ```python
-text = "octopus"
-for ch in text:
-    print(ch)
-for i in range(len(text)):
-    print(i, text[i])
+word = "kiwi"
+vowels = 0
+for i in range(len(word)):
+    if word[i] in "aeiou":
+        vowels = vowels + 1
+print(vowels)
 ```
-```text
-o
-c
-t
-o
-p
-u
-s
-0 o
-1 c
-2 t
-3 o
-4 p
-5 u
-6 s
-```
+| i | word[i] | vowels |
+|---|---|---|
+| לפני | — | 0 |
+| 0 | k | 0 |
+| 1 | i | 1 |
+| 2 | w | 1 |
+| 3 | i | 2 |
 
-### Slide 2 — אותה לולאה, הפעם `while`
+### Slide 2 — טבלת מעקב עם שני משתנים — בואו ננסה
 
 No timer on the slide (teacher time: 8 minutes)
 
-- `while` לא סופר בשבילנו: `i = 0` לפני הלולאה, `i = i + 1` **בתוך** הלולאה — בלעדיו, לולאה שלא נגמרת.
-- `for` בוחר את המקומות בעצמו; ב-`while` יש יותר שליטה, ויותר סיכון לבאג.
-- שאלה: אם נמחק את `i = i + 1`, מה קורה כשמריצים?
+- השלימו בזוגות (3 דק'): השוו `text[i]` ל-`text[i-1]` בכל סיבוב.
 ```python
-text = "octopus"
-i = 0
-while i < len(text):
-    print(i, text[i])
-    i = i + 1
-```
-```text
-0 o
-1 c
-2 t
-3 o
-4 p
-5 u
-6 s
-```
-
-### Slide 3 — סופרים ובונים מחרוזת חדשה בלולאה
-
-No timer on the slide (teacher time: 8 minutes)
-
-- סופרים: `count` מתחיל ב-0, ועולה ב-1 כשהתנאי מתקיים.
-- בונים מחרוזת חדשה: `new_text` מתחיל ב-`""`, מצטרף אליו תו בכל סיבוב — `new_text = new_text + ...`, לא `new_text = text[i]` (דריסה).
-- שאלה: מה ההבדל בין `new_text = "z"` ל-`new_text + "z"`?
-```python
-text = "giraffe"
+text = "aabcc"
+result = text[0]
 count = 0
-for ch in text:
-    if ch == "f":
+for i in range(1, len(text)):
+    if text[i] == text[i - 1]:
         count = count + 1
+    else:
+        result = result + text[i]
+print(result)
 print(count)
+```
+| i | text[i] | text[i-1] | result | count |
+|---|---|---|---|---|
+| לפני | — | — | "a" | 0 |
+| 1 | ? | ? | ? | ? |
+| 2 | ? | ? | ? | ? |
+| 3 | ? | ? | ? | ? |
+| 4 | ? | ? | ? | ? |
 
-new_text = ""
-i = 0
-while i < len(text):
-    if text[i] != "a":
-        new_text = new_text + text[i]
-    i = i + 1
-print(new_text)
+### Slide 3 — מהקוד למילים: מה הוא עושה, ואיך משנים אותו
+
+No timer on the slide (teacher time: 8 minutes)
+
+- הסבירו במשפט אחד: מה התפקיד של `result`? ומה התפקיד של `count`?
+- שינוי: להוסיף `marks = marks + "-"` מיד אחרי `count = count + 1`, כדי שתו כפול יתווסף גם ל-`marks`.
+- בבוחן: בדיוק זו המיומנות של סעיפים ג' (הסבר) ו-ד' (שינוי).
+```python
+text = "aabcc"
+result = text[0]
+count = 0
+for i in range(1, len(text)):
+    if text[i] == text[i - 1]:
+        count = count + 1
+    else:
+        result = result + text[i]
+print(result)
+print(count)
 ```
 ```text
+abc
 2
-girffe
 ```
 
-### Slide 4 — מה הפעולות המוכנות עושות, ואיך לכתוב את זה בעצמנו
+### Slide 4 — באג נפוץ: טווח שגוי
 
 No timer on the slide (teacher time: 8 minutes)
 
-- `.find(sub)` נותן את המקום הראשון של `sub`, או `-1` אם אין. `.count(sub)` נותן כמה פעמים `sub` מופיע. `.replace(old, new)` מחזיר מחרוזת חדשה עם ההחלפה.
-- בבוחן אסור להשתמש בחלק מהפעולות האלה בחלק מהשאלות — צריך לכתוב בעצמנו את מה שהן עושות, בלולאה.
-- "המקום הראשון" בלולאה: משתנה `found = -1`, ומעדכנים אותו **רק אם הוא עדיין -1** (כלומר רק בפעם הראשונה).
-- שאלה: אם נרצה את המקום ה**אחרון**, ולא הראשון, מה צריך לשנות בקוד הזה?
+- טווח שגוי: הבאג הכי נפוץ. מצאו באיזה `i` קורסת התוכנית, ולמה.
+- לא מספיק לכתוב `IndexError` — צריך להסביר שאין תו במקום הזה.
+- שאלה: מה הטווח התקין במקום `range(len(word) + 1)`?
 ```python
-text = "tangerine"
-found = -1
-for i in range(len(text)):
-    if text[i] == "g" and found == -1:
-        found = i
-print(found)
-print(text.find("g"))
-```
-```text
-3
-3
-```
-
-### Slide 5 — באגים נפוצים בלולאות על מחרוזות
-
-No timer on the slide (teacher time: 8 minutes)
-
-- **טווח שגוי:** `range(len(text) + 1)` → `IndexError`; תיקון: `range(len(text))`.
-- **לולאה שלא נגמרת:** `while` בלי `i = i + 1` בתוך הלולאה.
-- **"לא השתנה":** `.replace()` מחזיר עותק; בלי שמירה — כלום לא השתנה.
-```python
-word = "cactus"
+word = "lemon"
 for i in range(len(word) + 1):
     print(word[i])
 ```
 ```text
-c
-a
-c
-t
-u
-s
+l
+e
+m
+o
+n
 Traceback (most recent call last):
 IndexError: string index out of range
+```
+
+### Slide 5 — לולאת while שמתקדמת יותר ממקום אחד
+
+No timer on the slide (teacher time: 8 minutes)
+
+- לפעמים המחרוזת בנויה מזוגות קבועים, ואין טעם לבדוק כל תו בנפרד — אפשר לקפוץ בקפיצות של 2.
+- `i = i + 2` במקום `i = i + 1`: בכל סיבוב מתקדמים שני מקומות, לא אחד.
+- שאלה: אם המחרוזת מכילה 6 תווים, כמה סיבובים תרוץ הלולאה הזאת?
+- בבוחן: זו בדיוק המיומנות של שאלה 2.
+```python
+text = "x1y2z3"
+odds = ""
+evens = ""
+i = 0
+while i < len(text):
+    odds = odds + text[i]
+    evens = evens + text[i + 1]
+    i = i + 2
+print(odds)
+print(evens)
+```
+```text
+xyz
+123
 ```
