@@ -31,27 +31,32 @@ footer{position:absolute;left:0;right:0;bottom:0;height:40px;background:#1a365d;
 .n1{background:linear-gradient(#e6f0ff,#fff)}
 </style><body><section class="slide n1">
 <header><h1>טבלת מעקב: איך עוקבים אחרי משתנה בלולאה</h1></header>
-<main class="small">
-<div class="area"><div class="pair" style="grid-template-columns:1fr 1fr"><pre class="src" style="font-size:29px">word = &quot;kiwi&quot;
+<main class="mid">
+<div class="area"><pre class="src" style="font-size:38px">word = &quot;kiwi&quot;
 vowels = 0
 
 for i in range(len(word)):
     if word[i] in &quot;aeiou&quot;:
         vowels = vowels + 1
 
-print(vowels)</pre><pre class="out" style="font-size:29px">i=0 word[i]=k vowels=0
-i=1 word[i]=i vowels=1
-i=2 word[i]=w vowels=1
-i=3 word[i]=i vowels=2</pre></div></div>
-<ul><li>טבלת מעקב: כל שורה סיבוב אחד, כל עמודה משתנה. רושמים את הערך <b>אחרי</b> כל סיבוב — גם אם לא השתנה.</li><li>בבוחן: טבלת מעקב שווה יותר נקודות מכל שאלה אחרת — המיומנות המרכזית של היום.</li></ul>
+print(vowels)</pre></div>
+<ul><li>טבלת מעקב: כל שורה סיבוב אחד, כל עמודה משתנה. רושמים את הערך <b>אחרי</b> כל סיבוב — גם אם לא השתנה.</li><li>בשקף הבא: הטבלה המלאה עבור הקוד הזה.</li></ul>
 </main>
 <footer>מפגש P2 – מחרוזות ולולאות<span class="pg">1</span></footer></section>
 <section class="slide n2">
-<header><h1>טבלת מעקב עם שני משתנים — בואו ננסה</h1></header>
+<header><h1>הטבלה המלאה, והפלט לעומתה</h1></header>
+<main class="big">
+<div class="area"><table><tr><th>i</th><th>word[i]</th><th>vowels</th></tr><tr><td>לפני הלולאה</td><td>—</td><td>0</td></tr><tr><td>0</td><td>k</td><td>0</td></tr><tr><td>1</td><td>i</td><td>1</td></tr><tr><td>2</td><td>w</td><td>1</td></tr><tr><td>3</td><td>i</td><td>2</td></tr></table></div>
+<ul><li><code>word = &quot;kiwi&quot;</code> — אותו קוד שבשקף הקודם.</li><li><b>הפלט</b> (מה ש-<code>print</code> מדפיס בסוף) <b>הוא לא שורה בטבלה</b> — הוא רק התוצאה הסופית, כאן <code>2</code>. הטבלה עוקבת אחרי הדרך לשם.</li></ul>
+</main>
+<footer>מפגש P2 – מחרוזות ולולאות<span class="pg">2</span></footer></section>
+<section class="slide n3">
+<header><h1>טבלת מעקב עם שני משתנים</h1></header>
 <main class="small">
-<div class="area"><div class="pair" style="grid-template-columns:1.7fr 1fr"><pre class="src" style="font-size:31px">text = &quot;a big dog&quot;
+<div class="area"><pre class="src" style="font-size:28px">text = &quot;a big dog&quot;
 result = &quot;&quot;
 count = 0
+
 for i in range(len(text)):
     if text[i] == &quot; &quot;:
         result = result + &quot;_&quot;
@@ -60,15 +65,18 @@ for i in range(len(text)):
         result = result + text[i]
 
 print(result)
-print(count)</pre><pre class="out" style="font-size:31px">i=0 a &quot;a&quot; 0
-i=1 ? ? ?
-i=2 ? ? ?
-i=3 ? ? ?
-i=4 ? ? ?</pre></div></div>
-<ul><li>השלימו בזוגות (3 דק&#x27;) — כל שורה: <code>i</code>, התו, <code>result</code>, <code>count</code>. <code>result</code> משתנה כמעט תמיד, <code>count</code> רק כשיש רווח.</li></ul>
+print(count)</pre></div>
+<ul><li>כאן יש שני משתנים: <code>result</code> ו-<code>count</code>. בשקף הבא תשלימו יחד בזוגות את 5 הסיבובים הראשונים.</li></ul>
 </main>
-<footer>מפגש P2 – מחרוזות ולולאות<span class="pg">2</span></footer></section>
-<section class="slide n3">
+<footer>מפגש P2 – מחרוזות ולולאות<span class="pg">3</span></footer></section>
+<section class="slide n4">
+<header><h1>השלימו: 5 הסיבובים הראשונים בלבד</h1></header>
+<main class="big">
+<div class="area"><table><tr><th>i</th><th>text[i]</th><th>result</th><th>count</th></tr><tr><td>לפני הלולאה</td><td>—</td><td>&quot;&quot;</td><td>0</td></tr><tr><td>0</td><td>a</td><td>&quot;a&quot;</td><td>0</td></tr><tr><td>1</td><td>?</td><td>?</td><td>?</td></tr><tr><td>2</td><td>?</td><td>?</td><td>?</td></tr><tr><td>3</td><td>?</td><td>?</td><td>?</td></tr><tr><td>4</td><td>?</td><td>?</td><td>?</td></tr></table></div>
+<ul><li>השלימו רק <code>i = 0</code> עד <code>i = 4</code> (לא עד הסוף), בזוגות — 3 דקות.</li><li><code>result</code> משתנה <b>בכל סיבוב</b>; <code>count</code> משתנה <b>רק</b> כשיש רווח.</li></ul>
+</main>
+<footer>מפגש P2 – מחרוזות ולולאות<span class="pg">4</span></footer></section>
+<section class="slide n5">
 <header><h1>מהקוד למילים: מה הוא עושה, ואיך משנים אותו</h1></header>
 <main class="small">
 <div class="area"><div class="pair" style="grid-template-columns:1.7fr 1fr"><pre class="src" style="font-size:27px">text = &quot;a big dog&quot;
@@ -84,10 +92,10 @@ for i in range(len(text)):
 print(result)
 print(count)</pre><pre class="out" style="font-size:27px">a_big_dog
 2</pre></div></div>
-<ul><li>הסבירו במשפט אחד: מה התפקיד של <code>result</code>? ומה התפקיד של <code>count</code>?</li><li>שינוי: להוסיף <code>stars = stars + &quot;*&quot;</code> בתוך ה-<code>if</code>, כדי לבנות גם <code>stars</code> — כוכבית על כל רווח שהוחלף.</li></ul>
+<ul><li>הסבירו במשפט אחד: מה התפקיד של <code>result</code>? ומה התפקיד של <code>count</code>?</li><li>שינוי: שכל רווח יוחלף ב<b>שני</b> קווים תחתיים במקום אחד — <code>result = result + &quot;__&quot;</code>.</li></ul>
 </main>
-<footer>מפגש P2 – מחרוזות ולולאות<span class="pg">3</span></footer></section>
-<section class="slide n4">
+<footer>מפגש P2 – מחרוזות ולולאות<span class="pg">5</span></footer></section>
+<section class="slide n6">
 <header><h1>באג לוגי: לא קורס, אבל טועה</h1></header>
 <main class="mid">
 <div class="area"><div class="pair" style="grid-template-columns:1fr 1fr"><pre class="src" style="font-size:38px">word = &quot;banana&quot;
@@ -98,8 +106,8 @@ for ch in word:
 print(count)</pre><pre class="out" style="font-size:38px">1</pre></div></div>
 <ul><li>התוכנית <b>לא קורסת</b> — היא מדפיסה <code>1</code> במקום <code>3</code>. זה באג לוגי, לא שגיאת ריצה.</li><li><code>count = 1</code> בתוך הלולאה <b>קובע</b> את הערך מחדש כל פעם, במקום להוסיף לו — לכן התוצאה האחרונה &quot;מנצחת&quot;.</li><li>שאלה: איך מתקנים שורה אחת כדי שהספירה תהיה נכונה?</li></ul>
 </main>
-<footer>מפגש P2 – מחרוזות ולולאות<span class="pg">4</span></footer></section>
-<section class="slide n5">
+<footer>מפגש P2 – מחרוזות ולולאות<span class="pg">6</span></footer></section>
+<section class="slide n7">
 <header><h1>לולאת while שמתקדמת יותר ממקום אחד</h1></header>
 <main class="small">
 <div class="area"><div class="pair" style="grid-template-columns:1.7fr 1fr"><pre class="src" style="font-size:27px">text = &quot;abcdef&quot;
@@ -116,4 +124,4 @@ while i &lt; len(text):
 print(result)</pre><pre class="out" style="font-size:27px">badcfe</pre></div></div>
 <ul><li>בכל סיבוב מוסיפים <b>שני</b> תווים ל-<code>result</code>, בסדר הפוך (קודם <code>text[i+1]</code>, ואז <code>text[i]</code>) — ואז מתקדמים 2 מקומות.</li><li>שאלה: אם המחרוזת מכילה 6 תווים, כמה סיבובים תרוץ הלולאה הזאת?</li></ul>
 </main>
-<footer>מפגש P2 – מחרוזות ולולאות<span class="pg">5</span></footer></section></body></html>
+<footer>מפגש P2 – מחרוזות ולולאות<span class="pg">7</span></footer></section></body></html>

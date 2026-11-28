@@ -1,16 +1,16 @@
 # Strings quiz Q1 (lessons 7.1–8.7, comprehension-first format) — answer key
 
-**Status:** Built, awaiting teacher approval 🔶 (through three rounds of pedagogical review on 28 Nov 2026 — see "Why
-this format" below for all three)
-**Given:** Sun 29 Nov 2026 (P2), 25 minutes, paper, no computer, after a 40-minute loops-in-depth review and a practice
-block. Student sheet: [`strings-quiz-he.md`](../assessment/strings-quiz-he.md) (4 pages). Practice version for the
-students (Mashov): [`strings-quiz-mock-he.md`](../assessment/strings-quiz-mock-he.md) (4 pages) with
+**Status:** Approved 🔶→✅ (through four rounds of pedagogical review on 28 Nov 2026 — round 4 approved the content,
+algorithm, input string and 75/25 split as final; see "Why this format" below for all four)
+**Given:** Sun 29 Nov 2026 (P2), **40 minutes**, paper, no computer, after a 40-minute loops-in-depth review. Student
+sheet: [`strings-quiz-he.md`](../assessment/strings-quiz-he.md) (5 pages). Practice version for the students (Mashov):
+[`strings-quiz-mock-he.md`](../assessment/strings-quiz-mock-he.md) (5 pages) with
 [answers](L04-string-algorithms-and-cipher-quiz-mock-answers.md).
 **Solutions (run, Python 3.14):** [`StringsQuiz_Solution.py`](solutions/StringsQuiz_Solution.py). Plain code only: no
 functions, no lists, no `break`. Uses `int()` for Q2c — confirmed already taught (Python A review, `u1`) and used
 within this unit's own teacher materials.
 
-## Why this format (three rounds)
+## Why this format (four rounds)
 
 **Round 1** replaced an earlier 4-question loop-mix format (each `for`/`while` × trace-debug/write-code) that tested
 isolated mechanisms — counting, searching, replacing — as disconnected exercises, with one substantial algorithm
@@ -22,16 +22,28 @@ wrong answer; replaced the independent-coding question with three scaffolded ste
 one of irregular run lengths (`"AaabbCaac"`, not `"AAbbAAcc"`) so it can't be pattern-matched; targeted a five-tier
 achievement curve (struggling ≈50%, average ≈70%, good ≈80%, excellent ≈90%, mastery ≈100%).
 
-**Round 3** (this version) is a conditional approval with four corrections — **the main algorithm, input string, point
-split (75/25) and Q1/Q2 structure are unchanged and must stay unchanged**:
-1. The trace table now gives **two** rows for free (before the loop, and `i = 1`), not just one — scaffolding so a
+**Round 3** was a conditional approval with four corrections — the main algorithm, input string, point split (75/25)
+and Q1/Q2 structure stayed unchanged throughout:
+1. The trace table gives **two** rows for free (before the loop, and `i = 1`), not just one — scaffolding so a
    struggling student has a second worked example before being asked to continue alone.
 2. The algorithm is shown **with line numbers**, and is **repeated** (still numbered) right before question ה/ו so
    students modifying/debugging it don't have to flip back a page.
 3. The logical-bug question is split into **explain (3 pts) and write the corrected line (2 pts)** — previously one
    5-point question that only asked for an explanation.
-4. The page count is reduced from **6 pages to 4** (see "Layout" below) without shrinking the trace table or removing
-   writing space.
+4. The page count was reduced from 6 pages to 4.
+
+**Round 4** approved all content (algorithm, input string, questions, difficulty, point allocation) as final, with
+five corrections purely about presentation and pacing, not content:
+1. **Duration changed from 25 to 40 minutes** (both PDFs) — no questions added, no difficulty increased.
+2. Handwriting space increased to **≥4 lines** for the logical-bug explanation (ו) and for Q2ב/Q2ג's "what you
+   add/change" boxes.
+3. **The page-count target was relaxed: 4 pages is no longer required, 5 is fine** if that's what proper trace-table
+   size and writing space need — round 3's compression (removing the page break before ו) was reversed so the
+   complete logical-bug question (code + both parts) stays together on one page.
+4. **Error-carried-forward (ECF) marking made explicit** (see "Marking policy" below) — a student should not be
+   penalized twice for one conceptual mistake carried consistently through later, otherwise-correct steps.
+5. The achievement targets are restated as **exact** figures (not "≈"): struggling 50%, average 70%, good 80%,
+   excellent 90%, complete mastery 100% — understood as calibration targets for question design, not promised grades.
 
 ## Point table (100, unchanged from round 2)
 
@@ -49,26 +61,40 @@ split (75/25) and Q1/Q2 structure are unchanged and must stay unchanged**:
 | Q2ג — advanced modification (numeric sum) | 10 |
 | **Q2 total** | **25** |
 
-## Timing (teacher pacing guide, sums to 25 min)
+## Timing (teacher pacing guide, sums to 40 min)
 
 | Part | Minutes |
 |---|---|
-| Q1א trace table (2 rows free, 7 to fill) | 5 |
-| Q1ב output | 1 |
-| Q1ג variable roles | 2 |
-| Q1ד general purpose | 3 |
-| Q1ה modify | 3 |
-| Q1ו logical bug (explain + correct) | 3 |
-| Q2א–ג construct | 8 |
+| Q1א trace table (2 rows free, 7 to fill) | 8 |
+| Q1ב output | 2 |
+| Q1ג variable roles | 3 |
+| Q1ד general purpose | 5 |
+| Q1ה modify | 5 |
+| Q1ו logical bug (explain + correct) | 5 |
+| Q2א–ג construct | 12 |
 
-## Layout (4 pages)
+## Layout (5 pages — round 4 relaxed the earlier 4-page target)
 
-Page 1: title, instructions, method table. Page 2: the numbered algorithm, trace table, output, variable roles,
-general purpose, the repeated numbered algorithm, and the modify question (ה) — these flow together without a forced
-page break so the page is used efficiently; Word may still carry the tail onto page 3 depending on handwriting font,
-which is fine. Page 3 (or the tail of 2): the logical-bug question (ו). Page 4: all of Q2 (א/ב/ג together). If your
-printer paginates slightly differently, that's expected — the content order and page target (not the exact break
-points) is what matters.
+Page 1: title, instructions, method table. Page 2: the numbered algorithm, trace table, output. Page 3: variable
+roles, general purpose, the repeated numbered algorithm, and the modify question (ה). Page 4: the complete logical-bug
+question (ו) — code and both graded parts kept together on their own page (a page break was added before ו
+specifically for this). Page 5: all of Q2 (א/ב/ג together). If your printer paginates slightly differently that's
+fine — what matters is that ו never splits across a page boundary, and that every handwritten answer has at least the
+space shown in the student sheet.
+
+## Marking policy: error-carried-forward (ECF)
+
+Apply ECF throughout, not only to the trace table: if a student's mistake in an early step is then used
+**consistently and correctly** in a later, dependent step, do not penalize the later step for inheriting the earlier
+error. Examples:
+- **Q1א (trace table):** an error in one row carried consistently into later rows costs credit once (for the
+  conceptual mistake), not once per row — see the per-row scoring note below.
+- **Q1ד (general purpose):** if a student's row in Q1א was already (consistently) wrong, judge Q1ד against *their*
+  (wrong) algorithm's behavior, not the correct one — if their explanation accurately describes what their own traced
+  version does, that is still worth credit for the *reasoning* even though the premise was wrong.
+- **Q2:** if Q2א has a small bug (e.g. an off-by-one in the increment) but Q2ב/Q2ג correctly build on top of that same
+  (buggy) Q2א logic, Q2ב/Q2ג should be graded on whether the *new* piece of logic is correct, not re-penalized for
+  Q2א's already-counted mistake.
 
 ## Q1 — the algorithm
 

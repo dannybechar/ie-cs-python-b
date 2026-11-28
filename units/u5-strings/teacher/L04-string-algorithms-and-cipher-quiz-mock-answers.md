@@ -1,16 +1,18 @@
 # Mock quiz — answers (release to students after they practise)
 
-Practice sheet: [`strings-quiz-mock-he.md`](../assessment/strings-quiz-mock-he.md) (4 pages). Verified code:
-[`StringsQuizMock_Solution.py`](solutions/StringsQuizMock_Solution.py) (Python 3.14). Same structure, point split and
-grading notes as the real quiz (Q1 75: 30/10/10/10/10/5, Q2 25: 10/5/10) — see
+Practice sheet: [`strings-quiz-mock-he.md`](../assessment/strings-quiz-mock-he.md) (5 pages, **40 minutes**). Verified
+code: [`StringsQuizMock_Solution.py`](solutions/StringsQuizMock_Solution.py) (Python 3.14). Same structure, point
+split, timing and grading notes as the real quiz (Q1 75: 30/10/10/10/10/5, Q2 25: 10/5/10; apply error-carried-forward
+marking) — see
 [`L04-string-algorithms-and-cipher-quiz-answer-key.md`](L04-string-algorithms-and-cipher-quiz-answer-key.md) for the
-full partial-credit scheme; it applies here too. **Round 3 changes from the previous practice version:** the
-algorithm's accumulator variable is renamed `initials` → `result` (matching the real quiz's naming), the trace table
-now gives the `i = 0` row for free in addition to "before the loop", the input assumptions are stated explicitly, the
-code has line numbers and is repeated before ה/ו, the logical bug is split into explain (3) + correct (2), and **Q2 is
-a genuinely different task from the real quiz** (groups of three characters stepped by 3, not pairs stepped by 2) —
-the previous practice Q2 was too close to the real quiz's Q2 with only the string changed, which a review flagged as
-unacceptable.
+full partial-credit scheme and marking policy; it applies here too. **Round 3 changes from the earlier practice
+version:** the algorithm's accumulator variable is renamed `initials` → `result` (matching the real quiz's naming),
+the trace table gives the `i = 0` row for free in addition to "before the loop", the input assumptions are stated
+explicitly, the code has line numbers and is repeated before ה/ו, the logical bug is split into explain (3) + correct
+(2), and **Q2 is a genuinely different task from the real quiz** (groups of three characters stepped by 3, not pairs
+stepped by 2). **Round 4** approved all content; its only changes were presentation/pacing: duration 25→40 minutes,
+more handwriting space for ו/ב/ג, the logical-bug question kept together on one page, and explicit error-carried-forward
+marking.
 
 ## Q1 — the algorithm
 

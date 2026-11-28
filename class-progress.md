@@ -9,27 +9,32 @@ Repository layout changed on 14 Nov 2026 (lessons/teacher/exercises/assessment p
 
 ## Where we are (28 Nov 2026)
 
-- **Update 28 Nov — P2 plan changed (teacher):** P2 (29 Nov) is now a full strings session, not strings+functions: 40-minute
-  loops-in-depth review deck, then practice, then the strings quiz Q1. **Quiz Q1 went through three rounds of
-  pedagogical review on 28 Nov.** Round 1 replaced a 4-question loop-mix format (isolated mechanisms, not algorithmic
-  thinking) with one substantial algorithm. Round 2 refined the achievement curve to five tiers (struggling ≈50%,
-  average ≈70%, good ≈80%, excellent ≈90%, mastery ≈100%), made the debug sub-question a **logical bug** (wrong
-  output, not a crash), and split the independent-coding question into three scaffolded steps. **Round 3** (current,
-  conditional approval) kept the same algorithm/string/75-25 split and corrected four things: a second free trace-table
-  row (`i = 1`) for scaffolding; line numbers on the algorithm, repeated before the modify/bug questions; the bug
-  question split into explain (3 pts) + write the corrected line (2 pts); and the page count cut from 6 to 4. The
-  **practice quiz's Q2 was flagged as "identical to the real quiz except for the string"** and rebuilt around a
-  different mechanic (groups of 3 characters stepped by 3, not pairs stepped by 2); its accumulator variable was also
-  renamed `initials` → `result` to match the real quiz. Current format: **Q1 (75 pts)** — one ~10-line undisclosed
-  algorithm (input deliberately irregular) via trace table (30) / output (10) / variable roles (10) / general purpose
-  (10, graded separately) / modify (10) / logical bug (5, split 3+2). **Q2 (25 pts)** — complete given code (10) /
-  extend it (5) / harder modification needing `int()` (10, confirmed already taught). See the unit README and the
-  answer key's "Why this format" section for the full rationale and the explicit partial-credit scheme.
-  The loops-review deck was rebuilt a third time too: its slide-2/3 and slide-5 examples were structurally identical
-  to the quiz's hidden algorithms (same shape, different string) — flagged as too revealing. Every deck example is now
-  a genuinely different algorithm, and every slide's code was verified to render at ≥26px.
+- **Update 28 Nov — P2 plan changed (teacher):** P2 (29 Nov) is now a full strings session, not strings+functions: a
+  40-minute loops-in-depth review deck, then the strings quiz Q1 — **now 40 minutes too** (round 4, was 25; absorbs
+  what used to be a separate practice block, so P2 is review(40) + quiz(40) with a short buffer, not review+practice+quiz).
+  **Quiz Q1 went through four rounds of pedagogical review on 28 Nov**, approved as final after round 4. Round 1
+  replaced a 4-question loop-mix format (isolated mechanisms, not algorithmic thinking) with one substantial algorithm.
+  Round 2 set the achievement curve (struggling 50%, average 70%, good 80%, excellent 90%, mastery 100%), made the
+  debug sub-question a **logical bug** (wrong output, not a crash), and split the independent-coding question into
+  three scaffolded steps. Round 3 added a second free trace-table row (`i = 1`), line numbers repeated before the
+  modify/bug questions, split the bug question into explain (3) + correct (2), cut the page count 6→4, and (practice
+  quiz only) replaced a Q2 flagged as "identical to the real quiz except for the string" with groups of 3 characters
+  stepped by 3 (renaming `initials`→`result` to match the real quiz). **Round 4 approved the content as final**,
+  correcting only presentation: duration 25→40 min; ≥4 handwritten lines for the bug explanation and Q2ב/Q2ג; the
+  page-count target relaxed 4→5 pages so the logical-bug question (code + both parts) stays on one page; explicit
+  error-carried-forward marking. Current format: **Q1 (75 pts)** — one ~10-line undisclosed algorithm (input
+  deliberately irregular) via trace table (30) / output (10) / variable roles (10) / general purpose (10, graded
+  separately) / modify (10) / logical bug (5, split 3+2). **Q2 (25 pts)** — complete given code (10) / extend it (5) /
+  harder modification needing `int()` (10, confirmed already taught). See the unit README and the answer key's "Why
+  this format" section for the full rationale, the partial-credit scheme and the ECF marking policy.
+  The loops-review deck was rebuilt a fourth time: slide 3 referenced an uninitialized `stars` variable (replaced with
+  a clean "double the underscore" modify task); slide 1 needed a real completed trace table (not a text summary) with
+  output shown separately from the trace; slide 2 needed to explicitly cover only its first 5 iterations with
+  corrected wording (`result` changes every iteration, `count` only on a space). Restoring real tables crushed the
+  code font back below 26px (a table's layout cost doesn't scale down with content), so slides 1 and 2 were each split
+  into a code slide + a table slide — **the deck is now 7 slides**, still 40 minutes, every slide's code still ≥26px.
   Built: `units/u5-strings/teacher/p2-loops-review-source-slides.md` + `lessons/L04-string-algorithms-and-cipher/p2-loops-review-slides-he.pdf`
-  (5 slides), revised `units/u5-strings/assessment/strings-quiz-he.md` + mock + answer keys. **Lessons 4.1–4.2 Functions no
+  (7 slides), revised `units/u5-strings/assessment/strings-quiz-he.md` + mock + answer keys. **Lessons 4.1–4.2 Functions no
   longer fits in P2** — it moves to P3 (6 Dec), which pushes every later row of the exam-first table
   ([`docs/plan-to-mafmar-2027-03-17.md`](docs/plan-to-mafmar-2027-03-17.md)) back by one Sunday. **Needs the teacher's
   decision:** absorb the slack at P13 (14 Feb, already marked as slack), or compress two topics into one meeting
@@ -74,7 +79,7 @@ Repository layout changed on 14 Nov 2026 (lessons/teacher/exercises/assessment p
 | P | Sunday | Content | Quiz / test | Class |
 |---|---|---|---|:---:|
 | P1 | 22 Nov | Lessons 8.2–8.7 Strings | — | ✅ |
-| P2 | 29 Nov | Loops-in-depth review + practice (strings) | Quiz Q1 (strings) | ▶ |
+| P2 | 29 Nov | Loops-in-depth review (40 min, strings) | Quiz Q1 (strings, 40 min) | ▶ |
 | P3 | 6 Dec | Lessons 4.1–4.2 Functions (bumped from P2, 28 Nov) | — | ⏳ |
 | P4 | 13 Dec | Lessons 4.4–4.5 Functions | — | ⏳ |
 | P5 | 20 Dec | Lessons 4.3, 4.6 (trimmed) + mixed lab | Quiz Q2 | ⏳ |

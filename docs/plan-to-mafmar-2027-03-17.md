@@ -50,7 +50,7 @@ Phases: **A** teach the exam material (P1–P10) · **B** full-scope tests and g
 | # | Sunday | Content | Quiz / test | Built |
 |---:|---|---|---|---|
 | P1 | 22 Nov | Lessons 8.2–8.7: exam review of the strings topics in the מיקוד (5-slide deck + five-question lab; index vs content loops; the strings block is complete) | — | ✅ taught 22 Nov |
-| P2 | 29 Nov | 40-minute loops-in-depth review (trace tables, explain+modify, one logical bug, a stepped `while` loop — all different examples from the quiz's own algorithms), then practice | **Quiz Q1** (25 min, strings, 4 printed pages — one ~10-line algorithm via trace/output/variable-roles/purpose/modify/logical-bug(3+2) for 75%, a 3-step scaffolded `while` construction for 25%) | 🔶 |
+| P2 | 29 Nov | 40-minute loops-in-depth review (trace tables, explain+modify, one logical bug, a stepped `while` loop — all different examples from the quiz's own algorithms) | **Quiz Q1** (40 min, strings, 5 printed pages — one ~10-line algorithm via trace/output/variable-roles/purpose/modify/logical-bug(3+2) for 75%, a 3-step scaffolded `while` construction for 25%) | ✅ approved |
 | P3 | 6 Dec | Lessons 4.1–4.2: functions with parameters and `return`; the four kinds | — | 🔶 |
 | P4 | 13 Dec | Lessons 4.4–4.5: returning functions, loops (`for`, `while`) inside functions | — | 🔶 |
 | P5 | 20 Dec | Lessons 4.3, 4.6 trimmed: local variables, `global` briefly, then a mixed functions + strings lab | **Quiz Q2** (15 min, functions) | 🔶 |
@@ -67,7 +67,8 @@ Phases: **A** teach the exam material (P1–P10) · **B** full-scope tests and g
 | P16 | 7 Mar | — | **Rehearsal R2**: a second past exam or a mock | ❌ |
 | P17 | 14 Mar | Review of R2, aids sheet, logistics, quick-fire questions per chapter, Q&A. **No new material** | None | ❌ |
 
-**28 Nov 2026 reshuffle:** splitting Quiz Q1 out of P2 (into its own 40-minute review + practice + quiz meeting) pushed
+**28 Nov 2026 reshuffle:** splitting Quiz Q1 out of P2 (into its own meeting: a 40-minute review followed by the
+40-minute quiz, no separate practice block after the quiz grew to 40 minutes in round 4) pushed
 every later row down by one Sunday. Rule 5's own contingency ("if a Sunday is lost: drop P13 first") absorbs it: the old
 P13 ("flex: second gap closing") is the row that was dropped; the old P11/P12 (T2 feedback + gap closing, then
 exam-style + Quiz Q5) became the new P12/P13. No other content was cut.
@@ -104,7 +105,7 @@ There are about 11–14 Sundays left in the school year, so merging will be need
 
 | Item | For | Status |
 |---|---|---|
-| Quizzes Q1–Q5 with keys | P2, P5, P7, P10, P13 | Q1 built (comprehension-first format, three rounds of 28 Nov pedagogical revision, conditionally approved); Q2–Q5 not built |
+| Quizzes Q1–Q5 with keys | P2, P5, P7, P10, P13 | Q1 built and approved (comprehension-first format, four rounds of 28 Nov pedagogical revision); Q2–Q5 not built |
 | Tests T1, T2 with keys | P8, P11 | Not built |
 | Mixed labs and gap-closing stations | P8, P11–P13 | Not built |
 | Exam-style practice sheets: loops by index vs by content, `while`, functions with return, prompt writing | P5, P13 | P2's loops-review deck built; the rest not built |

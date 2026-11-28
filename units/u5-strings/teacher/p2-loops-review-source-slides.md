@@ -1,23 +1,21 @@
-# P2 (29 Nov 2026) loops-in-depth review deck — 5 slides, 40 minutes
+# P2 (29 Nov 2026) loops-in-depth review deck — 7 slides, 40 minutes
 
-Opens P2, before the strings quiz Q1. Revised 28 Nov 2026 (third pass, after the quiz's own third pedagogical review
-revision) so none of the deck's worked examples are the quiz's or practice quiz's actual algorithms — a previous
-version used an adjacent-duplicate-removal example ("aabcc") that was structurally identical to the real quiz's
-hidden algorithm, which a review flagged as too revealing. Every example here is a different algorithm from both the
-real and practice quiz, chosen to teach the same transferable skills: filling a multi-variable trace table,
-explaining an algorithm in words, making a one-line targeted modification, spotting one logical bug (not a crash),
-and writing a `while` loop that advances by more than one position. Build:
+Opens P2, before the strings quiz Q1. Revised 28 Nov 2026 (fourth pass). Every example here is a different algorithm
+from both the real and practice quiz (space-to-underscore, an overwrite-vs-increment bug, a pair-swap `while` loop) —
+none of them share the quiz's hidden mechanisms, even with different strings. Build:
 `python -X utf8 tools/live-deck/build_deck.py units/u5-strings/teacher/p2-loops-review-source-slides.md deck.html --footer "מפגש P2 – מחרוזות ולולאות" --no-title`
 
 No timers on the slides; the teacher time is noted per slide and sums to 40 minutes. Practice and the quiz follow.
-Code font size on every slide is checked to render at ≥26px.
+Code font size on every slide is checked to render at ≥26px against the generated HTML. **A real HTML table's layout
+cost is fixed regardless of row count, so pairing one with more than a few lines of code can crush the code font well
+below the floor — the fix here is a dedicated slide for the table, not a smaller font**, for slides 2 and 4.
 
 ### Slide 1 — טבלת מעקב: איך עוקבים אחרי משתנה בלולאה
 
-No timer on the slide (teacher time: 8 minutes)
+No timer on the slide (teacher time: 6 minutes)
 
 - טבלת מעקב: כל שורה סיבוב אחד, כל עמודה משתנה. רושמים את הערך **אחרי** כל סיבוב — גם אם לא השתנה.
-- בבוחן: טבלת מעקב שווה יותר נקודות מכל שאלה אחרת — המיומנות המרכזית של היום.
+- בשקף הבא: הטבלה המלאה עבור הקוד הזה.
 ```python
 word = "kiwi"
 vowels = 0
@@ -28,22 +26,31 @@ for i in range(len(word)):
 
 print(vowels)
 ```
-```text
-i=0 word[i]=k vowels=0
-i=1 word[i]=i vowels=1
-i=2 word[i]=w vowels=1
-i=3 word[i]=i vowels=2
-```
 
-### Slide 2 — טבלת מעקב עם שני משתנים — בואו ננסה
+### Slide 2 — הטבלה המלאה, והפלט לעומתה
 
-No timer on the slide (teacher time: 8 minutes)
+No timer on the slide (teacher time: 4 minutes)
 
-- השלימו בזוגות (3 דק') — כל שורה: `i`, התו, `result`, `count`. `result` משתנה כמעט תמיד, `count` רק כשיש רווח.
+- `word = "kiwi"` — אותו קוד שבשקף הקודם.
+- **הפלט** (מה ש-`print` מדפיס בסוף) **הוא לא שורה בטבלה** — הוא רק התוצאה הסופית, כאן `2`. הטבלה עוקבת אחרי הדרך לשם.
+| i | word[i] | vowels |
+|---|---|---|
+| לפני הלולאה | — | 0 |
+| 0 | k | 0 |
+| 1 | i | 1 |
+| 2 | w | 1 |
+| 3 | i | 2 |
+
+### Slide 3 — טבלת מעקב עם שני משתנים
+
+No timer on the slide (teacher time: 5 minutes)
+
+- כאן יש שני משתנים: `result` ו-`count`. בשקף הבא תשלימו יחד בזוגות את 5 הסיבובים הראשונים.
 ```python
 text = "a big dog"
 result = ""
 count = 0
+
 for i in range(len(text)):
     if text[i] == " ":
         result = result + "_"
@@ -54,20 +61,28 @@ for i in range(len(text)):
 print(result)
 print(count)
 ```
-```text
-i=0 a "a" 0
-i=1 ? ? ?
-i=2 ? ? ?
-i=3 ? ? ?
-i=4 ? ? ?
-```
 
-### Slide 3 — מהקוד למילים: מה הוא עושה, ואיך משנים אותו
+### Slide 4 — השלימו: 5 הסיבובים הראשונים בלבד
 
-No timer on the slide (teacher time: 8 minutes)
+No timer on the slide (teacher time: 6 minutes)
+
+- השלימו רק `i = 0` עד `i = 4` (לא עד הסוף), בזוגות — 3 דקות.
+- `result` משתנה **בכל סיבוב**; `count` משתנה **רק** כשיש רווח.
+| i | text[i] | result | count |
+|---|---|---|---|
+| לפני הלולאה | — | "" | 0 |
+| 0 | a | "a" | 0 |
+| 1 | ? | ? | ? |
+| 2 | ? | ? | ? |
+| 3 | ? | ? | ? |
+| 4 | ? | ? | ? |
+
+### Slide 5 — מהקוד למילים: מה הוא עושה, ואיך משנים אותו
+
+No timer on the slide (teacher time: 7 minutes)
 
 - הסבירו במשפט אחד: מה התפקיד של `result`? ומה התפקיד של `count`?
-- שינוי: להוסיף `stars = stars + "*"` בתוך ה-`if`, כדי לבנות גם `stars` — כוכבית על כל רווח שהוחלף.
+- שינוי: שכל רווח יוחלף ב**שני** קווים תחתיים במקום אחד — `result = result + "__"`.
 ```python
 text = "a big dog"
 result = ""
@@ -87,9 +102,9 @@ a_big_dog
 2
 ```
 
-### Slide 4 — באג לוגי: לא קורס, אבל טועה
+### Slide 6 — באג לוגי: לא קורס, אבל טועה
 
-No timer on the slide (teacher time: 8 minutes)
+No timer on the slide (teacher time: 6 minutes)
 
 - התוכנית **לא קורסת** — היא מדפיסה `1` במקום `3`. זה באג לוגי, לא שגיאת ריצה.
 - `count = 1` בתוך הלולאה **קובע** את הערך מחדש כל פעם, במקום להוסיף לו — לכן התוצאה האחרונה "מנצחת".
@@ -106,9 +121,9 @@ print(count)
 1
 ```
 
-### Slide 5 — לולאת while שמתקדמת יותר ממקום אחד
+### Slide 7 — לולאת while שמתקדמת יותר ממקום אחד
 
-No timer on the slide (teacher time: 8 minutes)
+No timer on the slide (teacher time: 6 minutes)
 
 - בכל סיבוב מוסיפים **שני** תווים ל-`result`, בסדר הפוך (קודם `text[i+1]`, ואז `text[i]`) — ואז מתקדמים 2 מקומות.
 - שאלה: אם המחרוזת מכילה 6 תווים, כמה סיבובים תרוץ הלולאה הזאת?

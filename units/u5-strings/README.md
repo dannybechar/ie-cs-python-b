@@ -177,34 +177,40 @@ decode); a 10-slide deck (five pairs: content slide, then a code-examples slide 
 
 **Exam-review edition of Lessons 8.2–8.7 (built 20 Nov 2026; this is the edition for P1, Sun 22 Nov):** a 5-slide consolidation of exactly the strings material of the Ministry's מיקוד (chapter 5), then a five-question paper lab; it closes the strings block and prepares Quiz Q1 on 29 Nov. Out of scope on purpose: `startswith`, `endswith`, `isalpha`, `isnumeric`, `ord`, `chr`, `split`, `join`.
 
-**P2 (29 Nov 2026) plan (revised 28 Nov 2026 — replaces the 25 Nov quiz-only plan):** 40-minute loops-in-depth review deck,
-then practice, then the strings quiz Q1.
+**P2 (29 Nov 2026) plan (revised 28 Nov 2026, duration updated again after round 4):** a 40-minute loops-in-depth
+review deck, then the 40-minute strings quiz Q1 — the quiz grew from 25 to 40 minutes in round 4, which absorbed what
+was previously a separate practice block.
 
-**Quiz Q1 format (three rounds of pedagogical review, all on 28 Nov 2026):** round 1 replaced an earlier four-question
+**Quiz Q1 format (four rounds of pedagogical review, all on 28 Nov 2026):** round 1 replaced an earlier four-question
 loop-mix format (tested isolated mechanisms, not algorithmic thinking) with one substantial algorithm. Round 2 refined
-that for a smoother achievement curve (struggling ≈50%, average ≈70%, good ≈80%, excellent ≈90%, full mastery ≈100%),
-a logical (not crash) bug, and a scaffolded Q2. **Round 3 (current, conditional approval with corrections)** keeps the
-same algorithm, input string and 75/25 point split, and adds: a second free trace-table row (`i = 1`) as scaffolding;
-line numbers on the algorithm, repeated before the modify/bug questions so students don't flip pages; the logical-bug
-question split into explain (3 pts) + write the corrected line (2 pts); the page count cut from 6 to 4 without losing
-writing space; and (practice quiz only) a genuinely different Q2 — the previous practice Q2 was flagged as "identical
-to the real quiz except for the string," so it now uses groups of 3 characters stepped by 3, not pairs stepped by 2.
+that for a smoother achievement curve, a logical (not crash) bug, and a scaffolded Q2. Round 3 added a second free
+trace-table row, line numbers repeated before the modify/bug questions, split the logical-bug question into explain
+(3 pts) + correct the line (2 pts), and (practice quiz only) replaced Q2 with a genuinely different task (groups of 3
+characters stepped by 3, not pairs stepped by 2 — the previous version was "identical to the real quiz except for the
+string"). **Round 4 approved the content, algorithm, input string and 75/25 split as final**, with presentation-only
+corrections: duration 25→40 minutes; ≥4 handwritten lines for the logical-bug explanation and Q2ב/Q2ג; the page-count
+target relaxed from 4 to 5 pages so the logical-bug question stays complete on one page; and explicit
+error-carried-forward marking. Exact achievement targets: struggling 50%, average 70%, good 80%, excellent 90%,
+complete mastery 100%.
 **Q1 (75 pts):** one ~10-line Python algorithm (not disclosed, input irregular so it can't be pattern-matched) via a
 trace table (30), exact output (10), variable roles (10, easier), general purpose (10, harder, graded separately), a
 one-line modification (10), and the logical bug (5, split 3+2). **Q2 (25 pts):** complete given code (10), extend it
 (5), a harder modification needing `int()` (10). See
 [`L04-string-algorithms-and-cipher-quiz-answer-key.md`](teacher/L04-string-algorithms-and-cipher-quiz-answer-key.md)
-("Why this format") for the full rationale and an explicit partial-credit scheme.
+("Why this format") for the full rationale, the explicit partial-credit scheme and the error-carried-forward policy.
 
-The review deck was also rebuilt a third time: its slide-2/3 and slide-5 worked examples were structurally identical
-to the quiz's hidden algorithms (same adjacent-character-comparison shape, or the same paired-extraction shape) even
-though the concrete strings differed — a review flagged this as too revealing. Every deck example is now a different
-algorithm from both the real and practice quiz (space-to-underscore replacement, an overwrite-vs-increment bug, a
-pair-swap `while` loop), and every slide's code renders at ≥26px (checked against the generated HTML, not just by eye).
+The review deck was rebuilt a fourth time too: slide 3's `stars` variable was used without being initialized (fixed by
+replacing that modify task with doubling the underscore instead), slide 1's trace table needed to be a real table
+(init row + all 4 iterations, output shown separately from the trace), and slide 2 needed to cover (and explicitly
+say it covers) only its first 5 iterations with corrected wording (`result` changes every iteration, `count` only on
+a space). Restoring real tables crushed the code font back below 26px (a table's layout cost is fixed regardless of
+row count), so slides 1 and 2 were each split into a code slide + a table slide — the deck is now **7 slides**. Every
+slide's code still renders at ≥26px (checked against the generated HTML, not by eye), and no example matches the real
+or practice quiz's hidden algorithm.
 
 | For | File | What it is |
 |---|---|---|
-| Teacher | [`p2-loops-review-slides-he.pdf`](lessons/L04-string-algorithms-and-cipher/p2-loops-review-slides-he.pdf), [`p2-loops-review-source-slides.md`](teacher/p2-loops-review-source-slides.md) | 5-slide deck (40 min): a worked trace table (1 variable), a guided "you try" trace table (2 variables), explaining + modifying a space-to-underscore algorithm, a logical (overwrite) bug, and a pair-swapping `while` loop — none of them the quiz's own algorithms |
+| Teacher | [`p2-loops-review-slides-he.pdf`](lessons/L04-string-algorithms-and-cipher/p2-loops-review-slides-he.pdf), [`p2-loops-review-source-slides.md`](teacher/p2-loops-review-source-slides.md) | 7-slide deck (40 min): a worked trace table (1 variable) split into a code slide + a table slide, a guided "first 5 iterations" trace table (2 variables) likewise split, explaining + modifying a space-to-underscore algorithm, a logical (overwrite) bug, and a pair-swapping `while` loop — none of them the quiz's own algorithms |
 | Student | [`strings-quiz-mock-he.md`](assessment/strings-quiz-mock-he.md), [`StringsQuizMock_Starter.py`](exercises/StringsQuizMock_Starter.py) | Practice quiz (zipped for Mashov, no solutions) |
 | Teacher | [`strings-quiz-he.md`](assessment/strings-quiz-he.md) | The real quiz (different algorithm, same shape) |
 | Teacher | [`L04-string-algorithms-and-cipher-quiz-answer-key.md`](teacher/L04-string-algorithms-and-cipher-quiz-answer-key.md), [`StringsQuiz_Solution.py`](teacher/solutions/StringsQuiz_Solution.py) | Answers, accepted variants, rubric, marking sheet, verified code |
