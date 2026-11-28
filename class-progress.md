@@ -10,21 +10,24 @@ Repository layout changed on 14 Nov 2026 (lessons/teacher/exercises/assessment p
 ## Where we are (28 Nov 2026)
 
 - **Update 28 Nov — P2 plan changed (teacher):** P2 (29 Nov) is now a full strings session, not strings+functions: 40-minute
-  loops-in-depth review deck, then practice, then the strings quiz Q1. **Quiz Q1 format revised three times on 28 Nov**,
-  after two rounds of pedagogical review — round 1 replaced a 4-question loop-mix format (isolated mechanisms, not
-  algorithmic thinking) with one substantial algorithm; round 2 (current) refined the achievement curve to five tiers
-  (struggling ≈50%, average ≈70%, good ≈80%, excellent ≈90%, mastery ≈100%) and fixed two issues: the debug
-  sub-question is now a **logical bug** (wrong output, not a crash), and the independent-coding question is now three
-  scaffolded steps instead of one open task. Current format: **Q1 (75 pts)** — one ~9-line undisclosed algorithm
-  (input deliberately irregular, not pattern-matchable) via trace table (30) / output (10) / variable roles (10) /
-  general purpose (10, graded separately from variable roles) / modify (10) / logical bug (5). **Q2 (25 pts)** —
-  complete given code (10) / extend it (5) / harder modification needing `int()` (10, confirmed already taught). The
-  practice quiz uses a different algorithm (word initials vs. the real quiz's consecutive-duplicate removal) of
-  matched difficulty, not the same one with swapped strings. See the unit README and the answer key's "Why this
-  format" section for the full rationale.
-  Also rebuilt the loops-review deck (it still rehearsed the previous format's "hand-write `.find()`/`.count()`/
-  `.replace()`" skill, now irrelevant) to practice trace tables, explain+modify, one bug, and a stepped `while` loop —
-  exactly what the quiz now tests.
+  loops-in-depth review deck, then practice, then the strings quiz Q1. **Quiz Q1 went through three rounds of
+  pedagogical review on 28 Nov.** Round 1 replaced a 4-question loop-mix format (isolated mechanisms, not algorithmic
+  thinking) with one substantial algorithm. Round 2 refined the achievement curve to five tiers (struggling ≈50%,
+  average ≈70%, good ≈80%, excellent ≈90%, mastery ≈100%), made the debug sub-question a **logical bug** (wrong
+  output, not a crash), and split the independent-coding question into three scaffolded steps. **Round 3** (current,
+  conditional approval) kept the same algorithm/string/75-25 split and corrected four things: a second free trace-table
+  row (`i = 1`) for scaffolding; line numbers on the algorithm, repeated before the modify/bug questions; the bug
+  question split into explain (3 pts) + write the corrected line (2 pts); and the page count cut from 6 to 4. The
+  **practice quiz's Q2 was flagged as "identical to the real quiz except for the string"** and rebuilt around a
+  different mechanic (groups of 3 characters stepped by 3, not pairs stepped by 2); its accumulator variable was also
+  renamed `initials` → `result` to match the real quiz. Current format: **Q1 (75 pts)** — one ~10-line undisclosed
+  algorithm (input deliberately irregular) via trace table (30) / output (10) / variable roles (10) / general purpose
+  (10, graded separately) / modify (10) / logical bug (5, split 3+2). **Q2 (25 pts)** — complete given code (10) /
+  extend it (5) / harder modification needing `int()` (10, confirmed already taught). See the unit README and the
+  answer key's "Why this format" section for the full rationale and the explicit partial-credit scheme.
+  The loops-review deck was rebuilt a third time too: its slide-2/3 and slide-5 examples were structurally identical
+  to the quiz's hidden algorithms (same shape, different string) — flagged as too revealing. Every deck example is now
+  a genuinely different algorithm, and every slide's code was verified to render at ≥26px.
   Built: `units/u5-strings/teacher/p2-loops-review-source-slides.md` + `lessons/L04-string-algorithms-and-cipher/p2-loops-review-slides-he.pdf`
   (5 slides), revised `units/u5-strings/assessment/strings-quiz-he.md` + mock + answer keys. **Lessons 4.1–4.2 Functions no
   longer fits in P2** — it moves to P3 (6 Dec), which pushes every later row of the exam-first table

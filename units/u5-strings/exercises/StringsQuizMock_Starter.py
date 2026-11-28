@@ -4,28 +4,28 @@
 
 # --- Q1: the original program (check your trace table and output) ---
 text = "a big day"
-initials = text[0].upper()
+result = text[0].upper()
 count = 1
 for i in range(len(text) - 1):
     if text[i] == " ":
-        initials = initials + text[i + 1].upper()
+        result = result + text[i + 1].upper()
         count = count + 1
-print(initials)
+print(result)
 print(count)
 
 # --- Q1 e: paste your changed version here and check it prints A.B.D ---
 
 
-# --- Q2 a: fill in the two blank lines (expected: mnpq) ---
-text = "m1n6p4q9"
-letters = ""
+# --- Q2 a: fill in the two blank lines (expected: ace) ---
+text = "ab3cd5ef2"
+result = ""
 i = 0
 while i < len(text):
     pass  # replace with your two lines
-    i = i + 2
-print(letters)
+    i = i + 3
+print(result)
 
-# --- Q2 b: add a digits string here (expected: mnpq / 1649) ---
+# --- Q2 b: both letters of each group (expected: abcdef) ---
 
 
-# --- Q2 c: add a numeric total here instead of digits (expected: mnpq / 20) ---
+# --- Q2 c: add a numeric total of the digits (expected: abcdef / 10) ---

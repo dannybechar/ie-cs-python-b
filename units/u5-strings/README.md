@@ -180,24 +180,31 @@ decode); a 10-slide deck (five pairs: content slide, then a code-examples slide 
 **P2 (29 Nov 2026) plan (revised 28 Nov 2026 — replaces the 25 Nov quiz-only plan):** 40-minute loops-in-depth review deck,
 then practice, then the strings quiz Q1.
 
-**Quiz Q1 format (revised twice on 28 Nov 2026, after two rounds of pedagogical review):** round 1 replaced an earlier
-four-question loop-mix format (tested isolated mechanisms, not algorithmic thinking) with one substantial algorithm.
-Round 2 (current) refined that for a smoother achievement curve (struggling ≈50%, average ≈70%, good ≈80%, excellent
-≈90%, full mastery ≈100%) and two correctness fixes. **Q1 (75 pts)** gives one ~9-line Python algorithm (not disclosed
-to students, input deliberately irregular so it can't be pattern-matched) assessed via a trace table (30), the exact
-output (10), variable roles (10, easier), the algorithm's general purpose (10, harder — graded separately from
-variable roles so partial understanding still earns credit), a targeted one-line modification (10), and **one logical
-bug that runs to completion but prints the wrong answer** (5 — not a crash; a crash tests less than reasoning about
-wrong output). **Q2 (25 pts)** is one `while`-loop task broken into three scaffolded, independently-gradable steps:
-complete partially-written code (10), extend it (5), then a harder modification requiring `int()` conversion (10).
-The practice quiz uses a **different algorithm** of matched difficulty (word initials, not the real quiz's
-consecutive-duplicate removal) so practising cannot just memorize answer patterns — see
+**Quiz Q1 format (three rounds of pedagogical review, all on 28 Nov 2026):** round 1 replaced an earlier four-question
+loop-mix format (tested isolated mechanisms, not algorithmic thinking) with one substantial algorithm. Round 2 refined
+that for a smoother achievement curve (struggling ≈50%, average ≈70%, good ≈80%, excellent ≈90%, full mastery ≈100%),
+a logical (not crash) bug, and a scaffolded Q2. **Round 3 (current, conditional approval with corrections)** keeps the
+same algorithm, input string and 75/25 point split, and adds: a second free trace-table row (`i = 1`) as scaffolding;
+line numbers on the algorithm, repeated before the modify/bug questions so students don't flip pages; the logical-bug
+question split into explain (3 pts) + write the corrected line (2 pts); the page count cut from 6 to 4 without losing
+writing space; and (practice quiz only) a genuinely different Q2 — the previous practice Q2 was flagged as "identical
+to the real quiz except for the string," so it now uses groups of 3 characters stepped by 3, not pairs stepped by 2.
+**Q1 (75 pts):** one ~10-line Python algorithm (not disclosed, input irregular so it can't be pattern-matched) via a
+trace table (30), exact output (10), variable roles (10, easier), general purpose (10, harder, graded separately), a
+one-line modification (10), and the logical bug (5, split 3+2). **Q2 (25 pts):** complete given code (10), extend it
+(5), a harder modification needing `int()` (10). See
 [`L04-string-algorithms-and-cipher-quiz-answer-key.md`](teacher/L04-string-algorithms-and-cipher-quiz-answer-key.md)
-("Why this format") for the full rationale.
+("Why this format") for the full rationale and an explicit partial-credit scheme.
+
+The review deck was also rebuilt a third time: its slide-2/3 and slide-5 worked examples were structurally identical
+to the quiz's hidden algorithms (same adjacent-character-comparison shape, or the same paired-extraction shape) even
+though the concrete strings differed — a review flagged this as too revealing. Every deck example is now a different
+algorithm from both the real and practice quiz (space-to-underscore replacement, an overwrite-vs-increment bug, a
+pair-swap `while` loop), and every slide's code renders at ≥26px (checked against the generated HTML, not just by eye).
 
 | For | File | What it is |
 |---|---|---|
-| Teacher | [`p2-loops-review-slides-he.pdf`](lessons/L04-string-algorithms-and-cipher/p2-loops-review-slides-he.pdf), [`p2-loops-review-source-slides.md`](teacher/p2-loops-review-source-slides.md) | 5-slide deck (40 min), rebuilt 28 Nov 2026 to rehearse exactly what Quiz Q1 tests: a worked trace table (1 variable), a guided "you try" trace table (2 variables, adjacent-character comparison), explaining + modifying that same algorithm, one off-by-one bug, and a `while` loop that steps by more than one position |
+| Teacher | [`p2-loops-review-slides-he.pdf`](lessons/L04-string-algorithms-and-cipher/p2-loops-review-slides-he.pdf), [`p2-loops-review-source-slides.md`](teacher/p2-loops-review-source-slides.md) | 5-slide deck (40 min): a worked trace table (1 variable), a guided "you try" trace table (2 variables), explaining + modifying a space-to-underscore algorithm, a logical (overwrite) bug, and a pair-swapping `while` loop — none of them the quiz's own algorithms |
 | Student | [`strings-quiz-mock-he.md`](assessment/strings-quiz-mock-he.md), [`StringsQuizMock_Starter.py`](exercises/StringsQuizMock_Starter.py) | Practice quiz (zipped for Mashov, no solutions) |
 | Teacher | [`strings-quiz-he.md`](assessment/strings-quiz-he.md) | The real quiz (different algorithm, same shape) |
 | Teacher | [`L04-string-algorithms-and-cipher-quiz-answer-key.md`](teacher/L04-string-algorithms-and-cipher-quiz-answer-key.md), [`StringsQuiz_Solution.py`](teacher/solutions/StringsQuiz_Solution.py) | Answers, accepted variants, rubric, marking sheet, verified code |

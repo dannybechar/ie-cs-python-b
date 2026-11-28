@@ -1,24 +1,28 @@
 # Mock quiz — answers (release to students after they practise)
 
-Practice sheet: [`strings-quiz-mock-he.md`](../assessment/strings-quiz-mock-he.md). Verified code:
-[`StringsQuizMock_Solution.py`](solutions/StringsQuizMock_Solution.py) (Python 3.14). Same structure, same point split
-as the real quiz (Q1 75: 30/10/10/10/10/5, Q2 25: 10/5/10) — see
+Practice sheet: [`strings-quiz-mock-he.md`](../assessment/strings-quiz-mock-he.md) (4 pages). Verified code:
+[`StringsQuizMock_Solution.py`](solutions/StringsQuizMock_Solution.py) (Python 3.14). Same structure, point split and
+grading notes as the real quiz (Q1 75: 30/10/10/10/10/5, Q2 25: 10/5/10) — see
 [`L04-string-algorithms-and-cipher-quiz-answer-key.md`](L04-string-algorithms-and-cipher-quiz-answer-key.md) for the
-accepted variants and what to look for; they apply here too. The algorithm here (word initials) is deliberately
-**not** the real quiz's algorithm (consecutive-duplicate removal) — different mechanism, comparable difficulty, so
-practising this does not hand you the real quiz's answers.
+full partial-credit scheme; it applies here too. **Round 3 changes from the previous practice version:** the
+algorithm's accumulator variable is renamed `initials` → `result` (matching the real quiz's naming), the trace table
+now gives the `i = 0` row for free in addition to "before the loop", the input assumptions are stated explicitly, the
+code has line numbers and is repeated before ה/ו, the logical bug is split into explain (3) + correct (2), and **Q2 is
+a genuinely different task from the real quiz** (groups of three characters stepped by 3, not pairs stepped by 2) —
+the previous practice Q2 was too close to the real quiz's Q2 with only the string changed, which a review flagged as
+unacceptable.
 
 ## Q1 — the algorithm
 
 ```python
 text = "a big day"
-initials = text[0].upper()
+result = text[0].upper()
 count = 1
 for i in range(len(text) - 1):
     if text[i] == " ":
-        initials = initials + text[i + 1].upper()
+        result = result + text[i + 1].upper()
         count = count + 1
-print(initials)
+print(result)
 print(count)
 ```
 
@@ -26,17 +30,18 @@ It builds the initials of every word in a (space-separated) sentence, capitalize
 
 ### א. Completed trace table
 
-`text = "a big day"`: `a ␣ b i g ␣ d a y`, indices 0–8.
+`text = "a big day"`: `a " " b i g " " d a y`, indices 0–8. Rows "before" and `i = 0` are given; grade the remaining 7
+rows (`i = 1`–`7`) the same way as the real quiz's א (≈4 pts/row fully correct, ≈1 pt/cell partial).
 
-| `i` | `text[i]` | `text[i+1]` | `initials` | `count` |
+| `i` | `text[i]` | `text[i+1]` | `result` | `count` |
 |:---:|:---:|:---:|:---:|:---:|
 | before the loop | — | — | `"A"` | `1` |
-| `0` | `a` | `␣` | `"A"` | `1` |
-| `1` | `␣` | `b` | `"AB"` | `2` |
+| `0` | `a` | `" "` | `"A"` | `1` |
+| `1` | `" "` | `b` | `"AB"` | `2` |
 | `2` | `b` | `i` | `"AB"` | `2` |
 | `3` | `i` | `g` | `"AB"` | `2` |
-| `4` | `g` | `␣` | `"AB"` | `2` |
-| `5` | `␣` | `d` | `"ABD"` | `3` |
+| `4` | `g` | `" "` | `"AB"` | `2` |
+| `5` | `" "` | `d` | `"ABD"` | `3` |
 | `6` | `d` | `a` | `"ABD"` | `3` |
 | `7` | `a` | `y` | `"ABD"` | `3` |
 
@@ -49,86 +54,87 @@ ABD
 
 ### ג. Variable roles
 
-`initials` holds the capitalized first letter of every word found so far. `count` holds how many words have been
-found (including the first one, counted before the loop starts).
+`result` holds the capitalized first letter of every word found so far. `count` holds how many words have been found
+(including the first one, counted before the loop starts).
 
 ### ד. General algorithm purpose
 
-For any non-empty sentence (words separated by single spaces), the program builds the capitalized initials of every
-word, in order, and counts how many words there are.
+For any sentence meeting the stated assumptions (non-empty, no leading/trailing space, exactly one space between
+words), the program builds the capitalized initials of every word, in order, and counts how many words there are.
 
 ### ה. Modify
 
-Add **one line**, `initials = initials + "."`, right before the existing append line inside the `if` branch:
+Add **one line**, `result = result + "."`, right before the existing append line inside the `if` branch (after line 5
+in the numbered listing):
 
 ```python
     if text[i] == " ":
-        initials = initials + "."                      # the line to add
-        initials = initials + text[i + 1].upper()
+        result = result + "."                      # the line to add
+        result = result + text[i + 1].upper()
         count = count + 1
 ```
 
-(Or combine both into one line: `initials = initials + "." + text[i + 1].upper()`.) Verified output after the change:
+(Or combine both into one line: `result = result + "." + text[i + 1].upper()`.) Verified output after the change:
 `A.B.D`.
 
 ### ו. Logical bug
 
-If `count` starts at `0` instead of `1`, the final `count` printed is `2`, not `3` — one less than the real number of
-words. The reason: the **first** word's initial is already placed into `initials` **before the loop starts** (it's
-never detected by the `if text[i] == " "` check inside the loop, since there's no space before the first word), so it
-is never counted by the loop either. Starting `count` at `1` accounts for that first word; starting it at `0`
-undercounts by exactly one, every time.
+**Explain (3 pts):** if `count` starts at `0` instead of `1`, the final `count` printed is `2`, not `3` — one less
+than the real number of words. The reason: the **first** word's initial is already placed into `result` **before the
+loop starts** (it's never detected by the `if text[i] == " "` check inside the loop, since there's no space before
+the first word), so it is never counted by the loop either. Starting `count` at `1` accounts for that first word.
 
-## Q2 — progressive construction
+**Correct the line (2 pts):** `count = 1`.
+
+## Q2 — progressive construction (a different task from the real quiz)
 
 ```python
-text = "m1n6p4q9"
+text = "ab3cd5ef2"
 ```
+
+Three groups of three characters each (two letters, one digit): `"ab3"`, `"cd5"`, `"ef2"`.
 
 ### א. Complete the code
 
 ```python
-letters = ""
+result = ""
 i = 0
 while i < len(text):
-    letters = letters + text[i]
-    i = i + 2
-print(letters)
+    result = result + text[i]
+    i = i + 3
+print(result)
 ```
 
-Output: `mnpq`.
+Output: `ace` (the first letter of each group).
 
 ### ב. Extend
 
 ```python
-letters = ""
-digits = ""
+result = ""
 i = 0
 while i < len(text):
-    letters = letters + text[i]
-    digits = digits + text[i + 1]
-    i = i + 2
-print(letters)
-print(digits)
+    result = result + text[i] + text[i + 1]
+    i = i + 3
+print(result)
 ```
 
-Output: `mnpq` / `1649`.
+Output: `abcdef` (both letters of each group, in order).
 
 ### ג. Advanced modification
 
 ```python
-letters = ""
+result = ""
 total = 0
 i = 0
 while i < len(text):
-    letters = letters + text[i]
-    total = total + int(text[i + 1])
-    i = i + 2
-print(letters)
+    result = result + text[i] + text[i + 1]
+    total = total + int(text[i + 2])
+    i = i + 3
+print(result)
 print(total)
 ```
 
-Output: `mnpq` / `20` (1 + 6 + 4 + 9 = 20).
+Output: `abcdef` / `10` (3 + 5 + 2 = 10).
 
-Common mistakes: using a `for` loop instead of completing the given `while`; forgetting `int(...)` in part ג and
-either crashing (`TypeError`) or summing characters as if they were a string.
+Common mistakes: stepping by 2 instead of 3 (a habit from other string problems — remind students the step must
+match the group size); forgetting `int(...)` in part ג.
