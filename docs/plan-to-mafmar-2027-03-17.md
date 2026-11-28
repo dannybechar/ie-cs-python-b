@@ -45,7 +45,7 @@ Lessons 8.2–8.7 were **not** taught on 15 Nov, so they open the plan. Exam len
 
 ## 4. The plan
 
-Phases: **A** teach the exam material (P1–P9) · **B** full-scope tests and gap closing (P10–P13) · **C** rehearsal and final preparation (P14–P17).
+Phases: **A** teach the exam material (P1–P10) · **B** full-scope tests and gap closing (P11–P13) · **C** rehearsal and final preparation (P14–P17).
 
 | # | Sunday | Content | Quiz / test | Built |
 |---:|---|---|---|---|
@@ -72,9 +72,9 @@ every later row down by one Sunday. Rule 5's own contingency ("if a Sunday is lo
 P13 ("flex: second gap closing") is the row that was dropped; the old P11/P12 (T2 feedback + gap closing, then
 exam-style + Quiz Q5) became the new P12/P13. No other content was cut.
 
-Totals: 10 meetings of new teaching (P1–P7, P9–P10, plus the consolidation P5), 2 tests, 5 quizzes, 2 full rehearsals,
-3 review and gap-closing meetings. **It fits exactly now:** the one meeting of slack (the old P13) is used up by this
-reshuffle — a second lost Sunday needs rule 5's next fallback (shrink T2, fold P13's quiz into P12).
+Totals: 9 meetings of new teaching (P1–P7, P9–P10), 2 tests, 5 quizzes, 2 full rehearsals, 3 review and gap-closing
+meetings. **It fits exactly now:** the one meeting of slack (the old P13) is used up by this reshuffle — a second lost
+Sunday needs rule 5's next fallback (shrink T2, fold P13's quiz into P12).
 
 ## 5. Rules of the plan
 
