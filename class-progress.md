@@ -7,9 +7,18 @@ Status: ✅ taught · ▶ next · ⏭ skipped for now (to be taught later) · �
 
 Repository layout changed on 14 Nov 2026 (lessons/teacher/exercises/assessment per unit): file names mentioned below may use the old flat `m<K>-…` names; see [`units/README.md`](units/README.md).
 
-## Where we are (25 Nov 2026)
+## Where we are (28 Nov 2026)
 
-- **Update 25 Nov:** Lessons 8.2–8.7 were taught on 22 Nov (P1, teacher confirmed); the strings block is complete. Next meeting P2 (29 Nov) opens with the strings quiz Q1, then Lessons 4.1–4.2 Functions. Quiz Q1 and a student mock quiz (for Mashov) are built and approved: `units/u5-strings/assessment/`.
+- **Update 28 Nov — P2 plan changed (teacher):** P2 (29 Nov) is now a full strings session, not strings+functions: 40-minute
+  loops-in-depth review deck, then practice, then the strings quiz Q1 (revised to a loop-mix format: `for`/`while` ×
+  trace-debug/write-code, 4 questions, each a/b/c-scored 10/10/5 to target ≈50/75/95% for weak/medium/excellent students).
+  Built: `units/u5-strings/teacher/p2-loops-review-source-slides.md` + `lessons/L04-string-algorithms-and-cipher/p2-loops-review-slides-he.pdf`
+  (5 slides), revised `units/u5-strings/assessment/strings-quiz-he.md` + mock + answer keys. **Lessons 4.1–4.2 Functions no
+  longer fits in P2** — it moves to P3 (6 Dec), which pushes every later row of the exam-first table
+  ([`docs/plan-to-mafmar-2027-03-17.md`](docs/plan-to-mafmar-2027-03-17.md)) back by one Sunday. **Needs the teacher's
+  decision:** absorb the slack at P13 (14 Feb, already marked as slack), or compress two topics into one meeting
+  somewhere, so the schedule still ends by 14 Mar.
+- **25 Nov:** Lessons 8.2–8.7 were taught on 22 Nov (P1, teacher confirmed); the strings block is complete.
 
 ## Earlier status (18 Nov 2026)
 
@@ -49,17 +58,24 @@ Repository layout changed on 14 Nov 2026 (lessons/teacher/exercises/assessment p
 | P | Sunday | Content | Quiz / test | Class |
 |---|---|---|---|:---:|
 | P1 | 22 Nov | Lessons 8.2–8.7 Strings | — | ✅ |
-| P2 | 29 Nov | Lessons 4.1–4.2 Functions | Quiz Q1 (strings) | ▶ |
-| P3 | 6 Dec | Lessons 4.4–4.5 Functions | — | ⏳ |
-| P4 | 13 Dec | Lessons 4.3, 4.6 (trimmed) + mixed lab | Quiz Q2 | ⏳ |
-| P5 | 20 Dec | Lessons 5.0–5.2 API | — | ⏳ |
-| P6 | 27 Dec | Lessons 6.1–6.2 API project | Quiz Q3 | ⏳ |
-| P7 | 3 Jan | Mixed lab | Test T1 | ⏳ |
-| P8 | 10 Jan | T1 feedback, Lessons 10.0–10.2 | — | ⏳ |
-| P9 | 17 Jan | Lessons 11.1–11.2 | Quiz Q4 | ⏳ |
-| P10 | 24 Jan | Mixed lab | Test T2 | ⏳ |
-| P11–P13 | 31 Jan, 7 Feb, 14 Feb | Gap closing, exam-style programs, flex | Quiz Q5 (7 Feb) | ⏳ |
+| P2 | 29 Nov | Loops-in-depth review + practice (strings) | Quiz Q1 (strings) | ▶ |
+| P3 | 6 Dec | Lessons 4.1–4.2 Functions (bumped from P2, 28 Nov) | — | ⏳ |
+| P4 | 13 Dec | Lessons 4.4–4.5 Functions | — | ⏳ |
+| P5 | 20 Dec | Lessons 4.3, 4.6 (trimmed) + mixed lab | Quiz Q2 | ⏳ |
+| P6 | 27 Dec | Lessons 5.0–5.2 API | — | ⏳ |
+| P7 | 3 Jan | Lessons 6.1–6.2 API project | Quiz Q3 | ⏳ |
+| P8 | 10 Jan | Mixed lab | Test T1 | ⏳ |
+| P9 | 17 Jan | T1 feedback, Lessons 10.0–10.2 | — | ⏳ |
+| P10 | 24 Jan | Lessons 11.1–11.2 | Quiz Q4 | ⏳ |
+| P11 | 31 Jan | Mixed lab | Test T2 | ⏳ |
+| P12–P13 | 7 Feb, 14 Feb | Gap closing, exam-style programs (was 3 flex meetings, P11–P13; shrunk to 2 — the slack is now used up) | Quiz Q5 (14 Feb) | ⏳ |
 | P14–P17 | 21 Feb, 28 Feb, 7 Mar, 14 Mar | Rehearsal R1, review, rehearsal R2, final light meeting | R1, R2 | ⏳ |
+
+**Provisional reshuffle (28 Nov 2026):** bumping Lessons 4.1–4.2 out of P2 pushes every later row down by one Sunday.
+This table absorbs it by shrinking the gap-closing/flex block from 3 meetings (old P11–P13) to 2 (new P12–P13) — the
+exact slack the plan ([`docs/plan-to-mafmar-2027-03-17.md`](docs/plan-to-mafmar-2027-03-17.md)) said was available for
+a lost Sunday. **The teacher should confirm this**, or choose a different meeting to compress instead; nothing after
+P2 has been taught yet, so no row here reflects a commitment.
 
 ## Exam coverage: done and still missing
 
@@ -68,12 +84,12 @@ Per focus chapter (✅ taught · ◐ partly · ⏳ not yet). "Missing" = still t
 | Focus ch. | Topic on the exam | Taught so far | Still missing |
 |---|---|---|---|
 | 1 | Algorithmic concepts, variables, conditions, `for`, `while` | ✅ Lessons 1.0–2.3 | exam-style practice (tests) |
-| 3 | Four kinds of function (with / without parameters, with / without return) | ⏳ | all of it (P2–P4) |
-| 4 | AI in code, API key (with functions), prompts, project | ⏳ | all of it (P5–P6); live run with a key |
+| 3 | Four kinds of function (with / without parameters, with / without return) | ⏳ | all of it (P3–P5) |
+| 4 | AI in code, API key (with functions), prompts, project | ⏳ | all of it (P6–P7); live run with a key |
 | 5 | Empty string, `+` `*`, `in`, slicing `[]` and `[::]`, `len` `find` `upper` `lower` `count` `replace` | ✅ Lessons 7.1–8.1 | — |
-| 5 | Loops: `for i in range(len(st))` vs `for ch in st` | ◐ Lessons 8.0–8.1 | index-vs-content practice (P1, P12) |
+| 5 | Loops: `for i in range(len(st))` vs `for ch in st` | ◐ Lessons 8.0–8.1; in-depth review + quiz Q1 on P2 | index-vs-content practice (P2, P13) |
 | 5 | Not on the exam: `startswith`, `endswith`, `isalpha`, `isnumeric` | taught in 8.0–8.1 (optional) | never examined |
-| 6 | Tokens; meaning map; self-attention | ⏳ | P8–P9 |
+| 6 | Tokens; meaning map; self-attention | ⏳ | P9–P10 |
 | 2, 7, 8, 9 | Not on the exam | — | after 17 Mar |
 
 ## How to update

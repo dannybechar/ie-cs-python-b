@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><meta charset="utf-8"><title>מפגש P2 – מחרוזות ולולאות</title><style>
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;direction:rtl}
+.slide{width:1280px;height:720px;position:relative;overflow:hidden;page-break-after:always;background:#f4f8ff;padding:28px 56px 52px}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:5px solid #2b6cb0;padding-bottom:8px;margin-bottom:14px}
+h1{margin:0;font-size:42px;color:#1a365d}
+.timer{background:#c53030;color:#fff;font-size:34px;font-weight:bold;padding:6px 20px;border-radius:30px}
+main{display:flex;flex-direction:column;gap:12px}
+.lead{margin:0;font-size:34px;color:#222;line-height:1.35}
+code{font-family:"Courier New",monospace;direction:ltr;unicode-bidi:isolate;display:inline-block;background:#e2e8f0;padding:0 6px;border-radius:5px;font-weight:bold}
+pre{font-family:"Courier New",monospace;font-weight:bold;direction:ltr;text-align:left;unicode-bidi:isolate;margin:0;padding:12px 18px;border-radius:10px;white-space:pre-wrap}
+.src{background:#fff;border:3px solid #2b6cb0;color:#111}
+.out{background:#1a202c;color:#9ae6b4}
+
+.area{display:flex;flex-direction:column;gap:10px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;direction:ltr}
+.lab{font-size:26px;font-weight:bold;color:#c53030}
+.area.two .lab{direction:rtl}
+ul,ol{margin:0;padding-right:40px;font-size:32px;line-height:1.4;color:#222}
+table{border-collapse:collapse;font-size:34px;width:100%}
+td,th{border:2px solid #4a5568;padding:8px 14px}th{background:#bee3f8}td{background:#fff}
+.boxes{display:flex;direction:ltr;gap:10px;justify-content:center;margin:6px 0 8px}
+.bx{width:110px;height:130px;border:4px solid #2b6cb0;background:#fff;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4px;font-family:"Courier New",monospace}
+.bx b{font-size:56px}.up{color:#2b6cb0;font-size:28px;font-weight:bold}.dn{color:#c05621;font-size:28px;font-weight:bold}
+footer{position:absolute;left:0;right:0;bottom:0;height:40px;background:#1a365d;color:#fff;font-size:20px;display:flex;justify-content:center;align-items:center}
+.pg{position:absolute;left:20px}
+.titlebox{text-align:center;padding-top:50px}
+.titlebox h1{font-size:76px;margin:10px 0}.titlebox h2{font-size:44px;color:#2b6cb0;margin:0}
+.robot{font-size:130px}.card{display:inline-block;margin-top:24px;background:#fff;border:5px solid #2b6cb0;border-radius:16px;padding:10px 60px;font:bold 60px "Courier New",monospace;direction:ltr}
+.n1{background:linear-gradient(#e6f0ff,#fff)}
+</style><body><section class="slide n1">
+<header><h1>שתי לולאות על מחרוזת: <code>for ch</code> ו-<code>for i</code></h1></header>
+<main class="small">
+<div class="area"><div class="pair" style="grid-template-columns:1fr 1fr"><pre class="src" style="font-size:18px">text = &quot;octopus&quot;
+for ch in text:
+    print(ch)
+for i in range(len(text)):
+    print(i, text[i])</pre><pre class="out" style="font-size:18px">o
+c
+t
+o
+p
+u
+s
+0 o
+1 c
+2 t
+3 o
+4 p
+5 u
+6 s</pre></div></div>
+<ul><li><code>for ch in text:</code> — עובר על <b>התווים</b>. טוב כשלא חשוב איפה התו, רק מה הוא.</li><li><code>for i in range(len(text)):</code> — עובר על <b>המקומות</b>. טוב כשצריך את האינדקס: שכן, דילוג, &quot;המקום האחרון&quot;.</li><li>שתי הלולאות עוברות על כל אורך המחרוזת — אותו תוכן, שתי זוויות.</li><li>שאלה: אם צריך רק לספור כמה פעמים מופיעה אות, איזו משתי הלולאות קלה יותר?</li></ul>
+</main>
+<footer>מפגש P2 – מחרוזות ולולאות<span class="pg">1</span></footer></section>
+<section class="slide n2">
+<header><h1>אותה לולאה, הפעם <code>while</code></h1></header>
+<main class="small">
+<div class="area"><div class="pair" style="grid-template-columns:1fr 1fr"><pre class="src" style="font-size:37px">text = &quot;octopus&quot;
+i = 0
+while i &lt; len(text):
+    print(i, text[i])
+    i = i + 1</pre><pre class="out" style="font-size:37px">0 o
+1 c
+2 t
+3 o
+4 p
+5 u
+6 s</pre></div></div>
+<ul><li><code>while</code> לא סופר בשבילנו: <code>i = 0</code> לפני הלולאה, <code>i = i + 1</code> <b>בתוך</b> הלולאה — בלעדיו, לולאה שלא נגמרת.</li><li><code>for</code> בוחר את המקומות בעצמו; ב-<code>while</code> יש יותר שליטה, ויותר סיכון לבאג.</li><li>שאלה: אם נמחק את <code>i = i + 1</code>, מה קורה כשמריצים?</li></ul>
+</main>
+<footer>מפגש P2 – מחרוזות ולולאות<span class="pg">2</span></footer></section>
+<section class="slide n3">
+<header><h1>סופרים ובונים מחרוזת חדשה בלולאה</h1></header>
+<main class="small">
+<div class="area"><div class="pair" style="grid-template-columns:1.7fr 1fr"><pre class="src" style="font-size:20px">text = &quot;giraffe&quot;
+count = 0
+for ch in text:
+    if ch == &quot;f&quot;:
+        count = count + 1
+print(count)
+
+new_text = &quot;&quot;
+i = 0
+while i &lt; len(text):
+    if text[i] != &quot;a&quot;:
+        new_text = new_text + text[i]
+    i = i + 1
+print(new_text)</pre><pre class="out" style="font-size:20px">2
+girffe</pre></div></div>
+<ul><li>סופרים: <code>count</code> מתחיל ב-0, ועולה ב-1 כשהתנאי מתקיים.</li><li>בונים מחרוזת חדשה: <code>new_text</code> מתחיל ב-<code>&quot;&quot;</code>, מצטרף אליו תו בכל סיבוב — <code>new_text = new_text + ...</code>, לא <code>new_text = text[i]</code> (דריסה).</li><li>שאלה: מה ההבדל בין <code>new_text = &quot;z&quot;</code> ל-<code>new_text + &quot;z&quot;</code>?</li></ul>
+</main>
+<footer>מפגש P2 – מחרוזות ולולאות<span class="pg">3</span></footer></section>
+<section class="slide n4">
+<header><h1>מה הפעולות המוכנות עושות, ואיך לכתוב את זה בעצמנו</h1></header>
+<main class="mid">
+<div class="area"><div class="pair" style="grid-template-columns:1fr 1fr"><pre class="src" style="font-size:21px">text = &quot;tangerine&quot;
+found = -1
+for i in range(len(text)):
+    if text[i] == &quot;g&quot; and found == -1:
+        found = i
+print(found)
+print(text.find(&quot;g&quot;))</pre><pre class="out" style="font-size:21px">3
+3</pre></div></div>
+<ul><li><code>.find(sub)</code> נותן את המקום הראשון של <code>sub</code>, או <code>-1</code> אם אין. <code>.count(sub)</code> נותן כמה פעמים <code>sub</code> מופיע. <code>.replace(old, new)</code> מחזיר מחרוזת חדשה עם ההחלפה.</li><li>בבוחן אסור להשתמש בחלק מהפעולות האלה בחלק מהשאלות — צריך לכתוב בעצמנו את מה שהן עושות, בלולאה.</li><li>&quot;המקום הראשון&quot; בלולאה: משתנה <code>found = -1</code>, ומעדכנים אותו <b>רק אם הוא עדיין -1</b> (כלומר רק בפעם הראשונה).</li><li>שאלה: אם נרצה את המקום ה<b>אחרון</b>, ולא הראשון, מה צריך לשנות בקוד הזה?</li></ul>
+</main>
+<footer>מפגש P2 – מחרוזות ולולאות<span class="pg">4</span></footer></section>
+<section class="slide n5">
+<header><h1>באגים נפוצים בלולאות על מחרוזות</h1></header>
+<main class="mid">
+<div class="area"><pre class="src" style="font-size:23px">word = &quot;cactus&quot;
+for i in range(len(word) + 1):
+    print(word[i])</pre><pre class="out" style="font-size:23px">c
+a
+c
+t
+u
+s
+Traceback (most recent call last):
+IndexError: string index out of range</pre></div>
+<ul><li><b>טווח שגוי:</b> <code>range(len(text) + 1)</code> → <code>IndexError</code>; תיקון: <code>range(len(text))</code>.</li><li><b>לולאה שלא נגמרת:</b> <code>while</code> בלי <code>i = i + 1</code> בתוך הלולאה.</li><li><b>&quot;לא השתנה&quot;:</b> <code>.replace()</code> מחזיר עותק; בלי שמירה — כלום לא השתנה.</li></ul>
+</main>
+<footer>מפגש P2 – מחרוזות ולולאות<span class="pg">5</span></footer></section></body></html>

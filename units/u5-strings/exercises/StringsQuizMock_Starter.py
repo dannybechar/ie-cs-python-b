@@ -1,30 +1,31 @@
-# Mock quiz - strings block. Solve on paper first, then type your answers here and run.
-# Q1: check every line of part a and part b. Q2: run the buggy code, then fix it.
+# Mock quiz - strings + loops block. Solve on paper first, then type your answers here and run.
+# Q1-Q2: check every traced/debugged line. Q3-Q4: write the loop yourself, do not use the forbidden method.
 
-# --- Q1 ---
-word = "elephant"
-print(word[1:4])
-print(word[-3:])
-print(word[::2])
-print(word.find("ph"))
-print("ha" in word)
-print(word.replace("e", "E"))
+# --- Q1 a ---
+word = "AvocAdo"
 
-word = "elephant"
-word.upper()
-print(word)
+# --- Q1 b (crashes: find the error, then fix) ---
+word = "pepper"
+for i in range(len(word) + 1):
+    print(word[i])
 
-# --- Q2 a (crashes: find the error, then fix) ---
-name = "Daniel"
-print("Last letter:", name[len(name)])
+# --- Q1 c ---
+word = "pepper"
 
-# --- Q2 b (wrong output: fix so it prints na na na) ---
-song = "la la la"
-song.replace("la", "na")
-print(song)
+# --- Q2 a ---
+text = "kokomo"
 
-# --- Q3: write your code here ---
-code = "ab-2045-xy"
+# --- Q2 b (runs forever: find the bug, then fix) ---
+text = "lantern"
+i = 0
+while i < len(text):
+    print(text[i])
 
-# --- Q4: write your three pieces of code here ---
-sentence = "Strings are fun"
+# --- Q2 c ---
+text = "kokomo"
+
+# --- Q3: write your three loops here ---
+text = "kalamazoo"
+
+# --- Q4: write your three loops here ---
+text = "popsicle"

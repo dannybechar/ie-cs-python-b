@@ -2,7 +2,9 @@
 
 Source of scope: [`ministry-source/focus-python-b-tashpaz-he.pdf`](ministry-source/focus-python-b-tashpaz-he.pdf) (the תשפ"ז focus document; red = not on the exam).
 Course status: [`../class-progress.md`](../class-progress.md), [`../course-map.md`](../course-map.md), numbering: [`official-numbering.md`](official-numbering.md).
-Status: **draft, written 18 Nov 2026, waiting for the teacher's approval.** Meeting day (Sundays), "no closures known", "Lessons 8.2–8.7 not yet taught",
+Status: **approved by the teacher 18 Nov 2026; table revised 28 Nov 2026** (P2 split: the teacher asked for a 40-minute
+loops-in-depth review + practice before Quiz Q1, which no longer leaves room for Lessons 4.1–4.2 in the same meeting —
+see the note after the table). Meeting day (Sundays), "no closures known", "Lessons 8.2–8.7 not yet taught",
 "non-exam blocks after the exam" and "teach only focus items, keep the rest optional" are the teacher's answers of 18 Nov 2026.
 
 ## 1. What is on the exam (from the focus document)
@@ -47,33 +49,41 @@ Phases: **A** teach the exam material (P1–P9) · **B** full-scope tests and ga
 
 | # | Sunday | Content | Quiz / test | Built |
 |---:|---|---|---|---|
-| P1 | 22 Nov | Lessons 8.2–8.7: exam review of the strings topics in the מיקוד (5-slide deck + five-question lab; index vs content loops; the strings block is complete) | — | 🔶 |
-| P2 | 29 Nov | Lessons 4.1–4.2: functions with parameters and `return`; the four kinds | **Quiz Q1** (10 min, strings) | 🔶 |
-| P3 | 6 Dec | Lessons 4.4–4.5: returning functions, loops (`for`, `while`) inside functions | — | 🔶 |
-| P4 | 13 Dec | Lessons 4.3, 4.6 trimmed: local variables, `global` briefly, then a mixed functions + strings lab | **Quiz Q2** (15 min, functions) | 🔶 |
-| P5 | 20 Dec | Lessons 5.0–5.2: what an API is, the key, the call, prompts, f-strings | — | 🔶 (live run with a real key needed) |
-| P6 | 27 Dec | Lessons 6.1–6.2: the "Balanced Day" project (conditions, loops, functions, API) | **Quiz Q3** (15 min, API and prompts) | 🔶 |
-| P7 | 3 Jan | Mixed lab on chapters 1, 3, 4, 5 | **Test T1** (45 min, loops, strings, functions) | ❌ to build |
-| P8 | 10 Jan | T1 feedback (15 min), then Lessons 10.0–10.2: tokens | — | 🔶 |
-| P9 | 17 Jan | Lessons 11.1–11.2: meaning map, self-attention, context | **Quiz Q4** (10 min, language model) | 🔶 |
-| P10 | 24 Jan | Mixed lab across all chapters | **Test T2** (60 min, full scope, mafmar format) | ❌ to build |
-| P11 | 31 Jan | T2 feedback and gap closing by weak topic | Short retake quizzes by topic | ❌ to build |
-| P12 | 7 Feb | Exam-style programs: loops + strings + functions (index vs content, `while`) | **Quiz Q5** (15 min, strings and loops) | ❌ to build |
-| P13 | 14 Feb | Flex: second gap closing, or exam-style API / prompt practice | — | ❌ to build |
+| P1 | 22 Nov | Lessons 8.2–8.7: exam review of the strings topics in the מיקוד (5-slide deck + five-question lab; index vs content loops; the strings block is complete) | — | ✅ taught 22 Nov |
+| P2 | 29 Nov | 40-minute loops-in-depth review (`for`/`while` over a string, hand-writing `.find()`/`.count()`/`.replace()`), then practice | **Quiz Q1** (25 min, strings — revised loop-mix format: `for`/`while` × trace-debug/write-code) | 🔶 |
+| P3 | 6 Dec | Lessons 4.1–4.2: functions with parameters and `return`; the four kinds | — | 🔶 |
+| P4 | 13 Dec | Lessons 4.4–4.5: returning functions, loops (`for`, `while`) inside functions | — | 🔶 |
+| P5 | 20 Dec | Lessons 4.3, 4.6 trimmed: local variables, `global` briefly, then a mixed functions + strings lab | **Quiz Q2** (15 min, functions) | 🔶 |
+| P6 | 27 Dec | Lessons 5.0–5.2: what an API is, the key, the call, prompts, f-strings | — | 🔶 (live run with a real key needed) |
+| P7 | 3 Jan | Lessons 6.1–6.2: the "Balanced Day" project (conditions, loops, functions, API) | **Quiz Q3** (15 min, API and prompts) | 🔶 |
+| P8 | 10 Jan | Mixed lab on chapters 1, 3, 4, 5 | **Test T1** (45 min, loops, strings, functions) | ❌ to build |
+| P9 | 17 Jan | T1 feedback (15 min), then Lessons 10.0–10.2: tokens | — | 🔶 |
+| P10 | 24 Jan | Lessons 11.1–11.2: meaning map, self-attention, context | **Quiz Q4** (10 min, language model) | 🔶 |
+| P11 | 31 Jan | Mixed lab across all chapters | **Test T2** (60 min, full scope, mafmar format) | ❌ to build |
+| P12 | 7 Feb | T2 feedback and gap closing by weak topic | Short retake quizzes by topic | ❌ to build |
+| P13 | 14 Feb | Exam-style programs: loops + strings + functions (index vs content, `while`) | **Quiz Q5** (15 min, strings and loops) | ❌ to build |
 | P14 | 21 Feb | — | **Rehearsal R1**: a past mafmar exam under exam conditions | ❌ to obtain |
 | P15 | 28 Feb | Item-by-item review of R1; exam technique (reading the task, trace tables, time split) | — | ❌ |
 | P16 | 7 Mar | — | **Rehearsal R2**: a second past exam or a mock | ❌ |
 | P17 | 14 Mar | Review of R2, aids sheet, logistics, quick-fire questions per chapter, Q&A. **No new material** | None | ❌ |
 
-Totals: 9 meetings of new teaching (P1–P6, P8–P9, plus the consolidation P4), 2 tests, 5 quizzes, 2 full rehearsals, 4 review and gap-closing meetings, 1 flex.
-**It fits:** 9 meetings of teaching and 17 available leave 8 for assessment and review; P13 is the slack.
+**28 Nov 2026 reshuffle:** splitting Quiz Q1 out of P2 (into its own 40-minute review + practice + quiz meeting) pushed
+every later row down by one Sunday. Rule 5's own contingency ("if a Sunday is lost: drop P13 first") absorbs it: the old
+P13 ("flex: second gap closing") is the row that was dropped; the old P11/P12 (T2 feedback + gap closing, then
+exam-style + Quiz Q5) became the new P12/P13. No other content was cut.
+
+Totals: 10 meetings of new teaching (P1–P7, P9–P10, plus the consolidation P5), 2 tests, 5 quizzes, 2 full rehearsals,
+3 review and gap-closing meetings. **It fits exactly now:** the one meeting of slack (the old P13) is used up by this
+reshuffle — a second lost Sunday needs rule 5's next fallback (shrink T2, fold P13's quiz into P12).
 
 ## 5. Rules of the plan
 
 - **Exam-first order:** nothing out of scope is taught before 17 Mar. Functions come before the API (the API block uses functions).
 - **Trim, don't extend:** Lessons 4.3/4.6 and the language-model code are compressed; the official unit minutes of the trimmed blocks are not met before the exam.
 - **Optional, not removed:** `startswith`, `endswith`, `isalpha`, `isdigit`, the cipher and `split`/`join` stay in the files; they never appear in a quiz, test or rehearsal. No lesson file is edited without the teacher's decision.
-- **If a Sunday is lost:** drop P13 first; if a second is lost, make T2 a 45-minute test and fold P12's quiz into P11. If a third is lost, merge P15 into P16 (R2 as a half exam).
+- **If a Sunday is lost:** the slack (the old P13) was already used by the 28 Nov reshuffle above. If a Sunday is lost
+  now, make T2 a 45-minute test and fold P13's quiz into P12. If a second one is lost after that, merge P15 into P16
+  (R2 as a half exam).
 - **Past exams:** use only items inside the focus; older exams may include lists, `startswith`-style methods or other red items — replace or skip those. Check the aids sheet of the year.
 - **Quizzes are teacher-only:** students see tests and rehearsals on their page. A quiz is a **בוחן**, a test is a **מבחן**.
 
@@ -94,11 +104,11 @@ There are about 11–14 Sundays left in the school year, so merging will be need
 
 | Item | For | Status |
 |---|---|---|
-| Quizzes Q1–Q5 with keys | P2, P4, P6, P9, P12 | Not built |
-| Tests T1, T2 with keys | P7, P10 | Not built |
-| Mixed labs and gap-closing stations | P7, P10–P13 | Not built |
-| Exam-style practice sheets: loops by index vs by content, `while`, functions with return, prompt writing | P4, P12, P13 | Not built |
+| Quizzes Q1–Q5 with keys | P2, P5, P7, P10, P13 | Q1 built (loop-mix format); Q2–Q5 not built |
+| Tests T1, T2 with keys | P8, P11 | Not built |
+| Mixed labs and gap-closing stations | P8, P11–P13 | Not built |
+| Exam-style practice sheets: loops by index vs by content, `while`, functions with return, prompt writing | P5, P13 | P2's loops-review deck built; the rest not built |
 | Mock exam in mafmar format and keys (if past exams are unsuitable) | P14, P16 | Not built |
-| Decks for the meetings still pending regeneration (NotebookLM) | P2–P9 | Pending |
-| Update `course-map.md` and `class-progress.md` to this order | — | After approval |
-| Student page `docs/mafmar-plan-python-b-he.html` | — | After approval |
+| Decks for the meetings still pending regeneration (NotebookLM) | P3–P10 | Pending |
+| Update `course-map.md` and `class-progress.md` to this order | — | Done 28 Nov 2026 |
+| Student page `docs/mafmar-plan-python-b-he.html` | — | Needs the 28 Nov reshuffle applied |

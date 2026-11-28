@@ -1,48 +1,101 @@
-# Mock quiz (practice) - strings block. Full solutions, plain code, no functions.
+# Mock quiz (practice) - strings + loops block. Full solutions, plain code, no functions.
 print("=== Q1 a ===")
-word = "elephant"
-print(word[1:4])
-print(word[-3:])
-print(word[::2])
-print(word.find("ph"))
-print("ha" in word)
-print(word.replace("e", "E"))
-print("=== Q1 b ===")
-word = "elephant"
-word.upper()
-print(word)
-
-print("=== Q2 a (bug: IndexError) ===")
-name = "Daniel"
-print("Last letter:", name[len(name) - 1])
-print("=== Q2 b (bug: replace not saved) ===")
-song = "la la la"
-song = song.replace("la", "na")
-print(song)
-
-print("=== Q3 ===")
-code = "ab-2045-xy"
-place = code.find("-")
-print("Prefix:", code[:place])
-print("Rest:", code[place + 1:])
-print("Upper:", code.upper())
-print("Dashes:", code.count("-"))
-print("Has 2045:", "2045" in code)
-
-print("=== Q4 ===")
-sentence = "Strings are fun"
+word = "AvocAdo"
 count = 0
-for ch in sentence:
-    if ch.lower() == "s":
-        count += 1
-print("S count:", count)
-new = ""
-for ch in sentence:
-    if ch == "n":
-        new += "*"
+for ch in word.lower():
+    if ch == "a":
+        count = count + 1
+print(count)
+
+print("=== Q1 b (bug: IndexError, range(len(word) + 1)) ===")
+word = "pepper"
+for i in range(len(word)):
+    print(word[i])
+
+print("=== Q1 c ===")
+word = "pepper"
+found = -1
+for i in range(len(word)):
+    if word[i] == "e" and found == -1:
+        found = i
+print(found)
+
+print("=== Q2 a ===")
+text = "kokomo"
+i = 0
+total = 0
+while i < len(text) - 1:
+    if text[i:i + 2] == "ko":
+        total = total + 1
+    i = i + 1
+print(total)
+
+print("=== Q2 b (bug: missing i = i + 1, fixed here) ===")
+text = "lantern"
+i = 0
+while i < len(text):
+    print(text[i])
+    i = i + 1
+
+print("=== Q2 c ===")
+text = "kokomo"
+new_text = ""
+i = 0
+while i < len(text):
+    if text[i] == "o":
+        new_text = new_text + "0"
     else:
-        new += ch
-print("Stars:", new)
-for i in range(len(sentence)):
-    if sentence[i] == "r":
-        print("Place:", i)
+        new_text = new_text + text[i]
+    i = i + 1
+print(new_text)
+
+print("=== Q3 a ===")
+text = "kalamazoo"
+count = 0
+for ch in text:
+    if ch == "a":
+        count = count + 1
+print(count)
+
+print("=== Q3 b ===")
+text = "kalamazoo"
+found = -1
+for i in range(len(text)):
+    if text[i] == "z" and found == -1:
+        found = i
+print(found)
+
+print("=== Q3 c ===")
+text = "kalamazoo"
+count = 0
+for i in range(len(text) - 1):
+    if text[i:i + 2] == "oo":
+        count = count + 1
+print(count)
+
+print("=== Q4 a ===")
+text = "popsicle"
+i = 0
+while i < len(text):
+    print(text[i])
+    i = i + 1
+
+print("=== Q4 b ===")
+text = "popsicle"
+i = 0
+count = 0
+while i < len(text):
+    if text[i] == "p":
+        count = count + 1
+    i = i + 1
+print(count)
+
+print("=== Q4 c ===")
+text = "popsicle"
+i = 0
+last = -1
+while i < len(text):
+    if text[i] == "p":
+        last = i
+    i = i + 1
+print(last)
