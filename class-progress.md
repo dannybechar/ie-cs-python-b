@@ -10,13 +10,21 @@ Repository layout changed on 14 Nov 2026 (lessons/teacher/exercises/assessment p
 ## Where we are (28 Nov 2026)
 
 - **Update 28 Nov — P2 plan changed (teacher):** P2 (29 Nov) is now a full strings session, not strings+functions: 40-minute
-  loops-in-depth review deck, then practice, then the strings quiz Q1. **Quiz Q1 format revised twice on 28 Nov** —
-  first to a 4-question loop-mix format, then (after a pedagogical review found that format tested isolated mechanisms,
-  not algorithmic thinking) to a **comprehension-first format**: Q1 (70 pts) is one ~10-line undisclosed algorithm
-  assessed via a trace table (30) / output (10) / explain in own words (15) / targeted modification (10) / one bug
-  (5); Q2 (30 pts) is one independent `while`-loop construction task. The practice quiz uses a different algorithm
-  (word initials vs. the real quiz's consecutive-duplicate removal) of matched difficulty, not the same one with
-  swapped strings. See the unit README and the answer key's "Why this format" section for the full rationale.
+  loops-in-depth review deck, then practice, then the strings quiz Q1. **Quiz Q1 format revised three times on 28 Nov**,
+  after two rounds of pedagogical review — round 1 replaced a 4-question loop-mix format (isolated mechanisms, not
+  algorithmic thinking) with one substantial algorithm; round 2 (current) refined the achievement curve to five tiers
+  (struggling ≈50%, average ≈70%, good ≈80%, excellent ≈90%, mastery ≈100%) and fixed two issues: the debug
+  sub-question is now a **logical bug** (wrong output, not a crash), and the independent-coding question is now three
+  scaffolded steps instead of one open task. Current format: **Q1 (75 pts)** — one ~9-line undisclosed algorithm
+  (input deliberately irregular, not pattern-matchable) via trace table (30) / output (10) / variable roles (10) /
+  general purpose (10, graded separately from variable roles) / modify (10) / logical bug (5). **Q2 (25 pts)** —
+  complete given code (10) / extend it (5) / harder modification needing `int()` (10, confirmed already taught). The
+  practice quiz uses a different algorithm (word initials vs. the real quiz's consecutive-duplicate removal) of
+  matched difficulty, not the same one with swapped strings. See the unit README and the answer key's "Why this
+  format" section for the full rationale.
+  Also rebuilt the loops-review deck (it still rehearsed the previous format's "hand-write `.find()`/`.count()`/
+  `.replace()`" skill, now irrelevant) to practice trace tables, explain+modify, one bug, and a stepped `while` loop —
+  exactly what the quiz now tests.
   Built: `units/u5-strings/teacher/p2-loops-review-source-slides.md` + `lessons/L04-string-algorithms-and-cipher/p2-loops-review-slides-he.pdf`
   (5 slides), revised `units/u5-strings/assessment/strings-quiz-he.md` + mock + answer keys. **Lessons 4.1–4.2 Functions no
   longer fits in P2** — it moves to P3 (6 Dec), which pushes every later row of the exam-first table

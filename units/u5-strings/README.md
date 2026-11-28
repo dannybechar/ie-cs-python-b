@@ -180,14 +180,18 @@ decode); a 10-slide deck (five pairs: content slide, then a code-examples slide 
 **P2 (29 Nov 2026) plan (revised 28 Nov 2026 — replaces the 25 Nov quiz-only plan):** 40-minute loops-in-depth review deck,
 then practice, then the strings quiz Q1.
 
-**Quiz Q1 format (revised 28 Nov 2026 after a pedagogical review — replaces an earlier four-question loop-mix format
-that tested isolated mechanisms rather than algorithmic thinking):** two questions. **Q1 (70 pts)** gives one
-~10-line Python algorithm (not disclosed to students) and assesses it through a trace table (30), the exact output
-(10), explaining the algorithm's purpose in the student's own words (15), a small targeted modification (10) and
-identifying one bug (5) — the progression trace → predict → explain → modify. **Q2 (30 pts)** is one independent
-`while`-loop construction task. Debugging is capped at 5% of the grade. The practice quiz uses a **different
-algorithm** of matched difficulty (word initials, not the real quiz's consecutive-duplicate removal) so practising
-cannot just memorize answer patterns — see
+**Quiz Q1 format (revised twice on 28 Nov 2026, after two rounds of pedagogical review):** round 1 replaced an earlier
+four-question loop-mix format (tested isolated mechanisms, not algorithmic thinking) with one substantial algorithm.
+Round 2 (current) refined that for a smoother achievement curve (struggling ≈50%, average ≈70%, good ≈80%, excellent
+≈90%, full mastery ≈100%) and two correctness fixes. **Q1 (75 pts)** gives one ~9-line Python algorithm (not disclosed
+to students, input deliberately irregular so it can't be pattern-matched) assessed via a trace table (30), the exact
+output (10), variable roles (10, easier), the algorithm's general purpose (10, harder — graded separately from
+variable roles so partial understanding still earns credit), a targeted one-line modification (10), and **one logical
+bug that runs to completion but prints the wrong answer** (5 — not a crash; a crash tests less than reasoning about
+wrong output). **Q2 (25 pts)** is one `while`-loop task broken into three scaffolded, independently-gradable steps:
+complete partially-written code (10), extend it (5), then a harder modification requiring `int()` conversion (10).
+The practice quiz uses a **different algorithm** of matched difficulty (word initials, not the real quiz's
+consecutive-duplicate removal) so practising cannot just memorize answer patterns — see
 [`L04-string-algorithms-and-cipher-quiz-answer-key.md`](teacher/L04-string-algorithms-and-cipher-quiz-answer-key.md)
 ("Why this format") for the full rationale.
 
