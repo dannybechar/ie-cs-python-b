@@ -5,9 +5,11 @@ Source: [`python-b-ai.pdf`](../../docs/ministry-source/python-b-ai.pdf) Chapter 
 Content: the Ministry's teaching materials ([`../../docs/ministry-teaching-materials.md`](../../docs/ministry-teaching-materials.md)) — files 4.1–4.6.
 Framing: [`../../docs/annual-strategy.md`](../../docs/annual-strategy.md).
 
-**Build status:** 🔶 reworked from the Ministry's teaching materials — all 3 meetings built, awaiting approval by the teacher.
-The first version (codex decks, no `global`, no exam questions) is replaced; its three slide decks are kept in the folder
-but are superseded until new NotebookLM decks are made.
+**Build status:** ✅ approved — the unit is taught as **one consolidated review session**
+(`functions-review-slides-draft-he.html` + `assessment/functions-review-lab-he.md`), approved by the teacher
+(12 Dec 2026) after two rounds of external pedagogical review. The original 3-meeting plan below (codex decks, no
+`global`, no exam questions) is superseded for teaching and kept only as the official-scope reference; its three
+slide decks are not separately approved.
 
 **Teaching decision (12 Dec 2026):** the teacher now teaches lessons 4.1–4.6 as **one consolidated session** from
 `functions-review-slides-draft-he.html` (see the unit [`README.md`](README.md)), not the three meetings below. The
