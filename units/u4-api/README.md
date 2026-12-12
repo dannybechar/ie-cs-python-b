@@ -24,8 +24,8 @@ The unit's background paper (`background-paper.md`) is **not yet added**; it is 
 
 | # | Lesson (label · theme · Hebrew lab brief as `.md`, HTML deck, slide PDFs and worksheets) | Theory / practice min | Review status |
 |---|---|---|---|
-| 1 | **Lessons 5.0–5.2**<br>What Is an API? The Gemini Call, f-Strings, and the `ask_the_ai` Wrapper<br>[md](lessons/L01-the-gemini-call.md) · [html](lessons/L01-the-gemini-call.html) · [slides PDF](lessons/L01-the-gemini-call/slides-he.pdf) | 45 / 45 | Built, awaiting approval |
-| 2 | **Lessons 6.1–6.2**<br>The "Balanced Day" Project<br>[md](lessons/L02-balanced-day.md) · [html](lessons/L02-balanced-day.html) · [slides PDF](lessons/L02-balanced-day/slides-he.pdf) | 0 / 90 | Built, awaiting approval |
+| 1 | **Lessons 5.0–5.2**<br>What Is an API? The Gemini Call, f-Strings, and the `ask_the_ai` Wrapper<br>[md](lessons/L01-the-gemini-call.md) · [html](lessons/L01-the-gemini-call.html) · [hand-built slide deck, draft](lessons/L01-the-gemini-call/slides-draft-he.html) · [old NotebookLM PDF](lessons/L01-the-gemini-call/slides-he.pdf) | 45 / 45 | Built, awaiting approval |
+| 2 | **Lessons 6.1–6.2**<br>The "Balanced Day" Project<br>[md](lessons/L02-balanced-day.md) · [html](lessons/L02-balanced-day.html) · [hand-built slide deck, draft](lessons/L02-balanced-day/slides-draft-he.html) · [old NotebookLM PDF](lessons/L02-balanced-day/slides-he.pdf) | 0 / 90 | Built, awaiting approval |
 
 The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-decks/`](../../tools/lesson-decks/README.md); they have not been reviewed by the teacher. GitHub shows `.html` as source: open a downloaded copy in a browser. Lesson folders `lessons/L<NN>-<slug>/` hold the PDFs (NotebookLM decks, live-lesson decks) and printable worksheets.
 
@@ -42,6 +42,7 @@ The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-de
 - 0 of 2 lessons approved by the teacher; the rest are built and awaiting approval.
 - Background paper: not yet added. The anchor-link check cannot run for this unit until it exists.
 - HTML decks: generated from the lab briefs; not reviewed by the teacher. Layout was checked in a browser on a sample only.
+- A hand-built, animated slide deck (`lessons/L0<N>-.../slides-draft-he.html`) replaces each meeting's old NotebookLM PDF as the reference deck; both labs were re-verified line by line against the Ministry source files (5.0–5.2.0, 6.1–6.2.0) and needed no changes. See "Hand-built slide decks" below.
 - File names inside the folders changed in the 14 Nov 2026 restructure; older notes use the flat `m<K>-…` names (map in [`units/README.md`](../README.md)).
 
 ## Detailed materials index
@@ -82,7 +83,8 @@ name still works before class). Full steps are in `m1-lesson-notes.md`, "Tool No
 | Student | [`L01-the-gemini-call.md`](lessons/L01-the-gemini-call.md) | Hebrew lab brief |
 | Student | [`AskTheAI_Starter.py`](exercises/AskTheAI_Starter.py) | Warm-up bug (`print(response)`), stand-in client, stubs for Tasks 1–3 |
 | Teacher | [`AskTheAI_Reference.py`](teacher/solutions/AskTheAI_Reference.py) | Solutions, stand-in client, the live versions (Thonny, Colab) as comments |
-| Teacher | [`slides-he.pdf`](lessons/L01-the-gemini-call/slides-he.pdf) | Superseded — pending new NotebookLM deck (old deck, 18 slides, from the previous version) |
+| Teacher | [`slides-draft-he.html`](lessons/L01-the-gemini-call/slides-draft-he.html) | Hand-built, animated slide deck (draft, 15 slides): restaurant/waiter analogy, string vs. f-string prompt (movie-recommendation example, distinct from the lab's grandma example), the Gemini call line by line, `ask_the_ai`, limits and golden rules, comprehension check |
+| Teacher | [`slides-he.pdf`](lessons/L01-the-gemini-call/slides-he.pdf) | Superseded — old NotebookLM deck (18 slides), kept for reference only |
 
 ### Lessons 6.1–6.2 — Bringing AI into Code (API)
 
@@ -96,4 +98,5 @@ name still works before class). Full steps are in `m1-lesson-notes.md`, "Tool No
 | Student | [`L02-balanced-day.md`](lessons/L02-balanced-day.md) | Hebrew lab brief |
 | Student | [`BalancedDay_Starter.py`](exercises/BalancedDay_Starter.py) | Warm-up bug (`{time_today}`), stand-in client, stubs for the stages and features |
 | Teacher | [`BalancedDay_Reference.py`](teacher/solutions/BalancedDay_Reference.py) | Solutions for every stage and the feature version |
-| Teacher | [`slides-he.pdf`](lessons/L02-balanced-day/slides-he.pdf) | Superseded — pending new NotebookLM deck (old deck, 17 slides, from the previous version) |
+| Teacher | [`slides-draft-he.html`](lessons/L02-balanced-day/slides-draft-he.html) | Hand-built, animated slide deck (draft, 10 slides, short by design — this meeting is 0/90 min, a ~12-minute intro then the project lab): recap, the problem, project map, prompt-ingredient framework (workout-plan example), golden-rule recap |
+| Teacher | [`slides-he.pdf`](lessons/L02-balanced-day/slides-he.pdf) | Superseded — old NotebookLM deck (17 slides), kept for reference only |

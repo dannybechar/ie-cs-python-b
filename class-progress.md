@@ -77,8 +77,8 @@ Repository layout changed on 14 Nov 2026 (lessons/teacher/exercises/assessment p
 | 6 | `u3/m1` Lessons 4.1–4.2 Functions | ▶ | Built; not taught yet |
 | 7 | `u3/m2` Lessons 4.4–4.5 Functions | ⏭ | Built; not taught yet |
 | 8 | `u3/m3` Lessons 4.3, 4.6 Functions | ⏭ | Built; not taught yet |
-| 9 | `u4/m1` Lessons 5.0–5.2 Bringing AI into Code (API) | ⏭ | Built; needs the functions block first and a live run with a real key |
-| 10 | `u4/m2` Lessons 6.1–6.2 Bringing AI into Code (API) | ⏭ | Built; needs the functions block first |
+| 9 | `u4/m1` Lessons 5.0–5.2 Bringing AI into Code (API) | ⏭ | Built; functions block prerequisite satisfied (consolidated review, taught 6 Dec, approved 12 Dec); not yet taught; still needs a live run with a real key before class |
+| 10 | `u4/m2` Lessons 6.1–6.2 Bringing AI into Code (API) | ⏭ | Built; functions block prerequisite satisfied (consolidated review, taught 6 Dec, approved 12 Dec); not yet taught |
 | 11 | `u5/m1` Lesson 7.1 Strings | ✅ | Date to confirm; live-lesson edition and a handwritten paper lab (45 min, one sheet, 2 questions × 4 sub-questions, [worksheet](units/u5-strings/lessons/L01-a-string-is-a-sequence/paper-lab-worksheet-he.md)) prepared 6 Nov 2026 |
 | 12 | `u5/m2` Lessons 7.1–7.2 Strings | ✅ | Date to confirm; live-lesson edition and a handwritten paper lab prepared 6 Nov 2026 ([worksheet](units/u5-strings/lessons/L02-slicing-and-searching/paper-lab-worksheet-he.md)) |
 | 13 | `u5/m3` Lessons 8.0–8.1 Strings | ✅ | Paper-classwork edition (45 / 45); worksheets to be graded; a separate live-lesson edition and paper lab prepared 6 Nov 2026 ([worksheet](units/u5-strings/lessons/L03-string-methods-and-for/paper-lab-worksheet-he.md)) |

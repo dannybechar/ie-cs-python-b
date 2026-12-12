@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעורים ⁦5.0–5.2⁩ – להכניס בינה לקוד (API)</title>
+<style>
+:root{
+  --ink:#111827; --muted:#6b7280; --line:#e5e7eb; --card:#ffffff; --bg:#f9fafb;
+  --accent:#2563eb; --accent-soft:#eff6ff;
+  --true-bg:#ecfdf5; --true-fg:#047857; --true-line:#a7f3d0;
+  --false-bg:#fef2f2; --false-fg:#b91c1c; --false-line:#fecaca;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:20px/1.55 "Segoe UI","Heebo",Arial,sans-serif}
+.deck{display:flex;flex-direction:column;height:100%}
+main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:18px}
+.stage{position:relative;width:100%;max-width:1100px;aspect-ratio:16/9}
+.slide{position:absolute;inset:0;background:var(--card);border:1px solid var(--line);border-radius:12px;
+  box-shadow:0 1px 3px rgba(17,24,39,.06);overflow:hidden;display:flex;flex-direction:column;
+  opacity:0;pointer-events:none;transition:opacity .3s ease}
+.slide.on{opacity:1;pointer-events:auto}
+
+.banner{flex:0 0 auto;padding:26px 42px 14px;border-bottom:3px solid var(--accent)}
+.banner h2{margin:0;font-size:1.7em;font-weight:800;color:var(--ink);text-align:start}
+
+.body{flex:1;min-height:0;padding:14px 46px 10px;overflow:auto;display:flex;flex-direction:column;gap:.5em}
+.body p{margin:.35em 0}
+.body ul{margin:.3em 0;padding-inline-start:1.3em}
+.body li{margin:.35em 0}
+
+.slide.title{justify-content:center;align-items:flex-start;text-align:start;padding:0 56px}
+.title-inner{max-width:88%}
+.title-inner .unit{font-size:1.05em;font-weight:700;color:var(--accent);margin:0 0 .3em}
+.title-inner h1{font-size:2.4em;margin:0 0 .25em;font-weight:900;line-height:1.15;color:var(--ink)}
+.title-inner .sub{font-size:1.1em;font-weight:600;color:var(--muted)}
+
+table{border-collapse:collapse;width:100%;margin:.3em 0}
+th,td{border:1px solid var(--line);padding:6px 12px;text-align:center;unicode-bidi:plaintext}
+th{background:#f3f4f6;color:var(--ink);font-weight:700;border-bottom:2px solid var(--accent)}
+tr:nth-child(even) td{background:#fafafa}
+code{direction:ltr;unicode-bidi:isolate;background:#f3f4f6;border-radius:4px;padding:1px 6px;
+  font-family:Consolas,"Courier New",monospace;display:inline-block}
+.codebox{direction:ltr;text-align:left;unicode-bidi:isolate;border:1px solid var(--line);
+  border-radius:10px;padding:14px 20px;background:#f9fafb;font-family:Consolas,"Courier New",monospace;
+  font-size:.92em;margin:.3em 0;white-space:pre}
+
+.pill{display:inline-block;border-radius:999px;padding:1px 13px;font-weight:700;font-size:.9em;border:1px solid transparent}
+.pill.true{background:var(--true-bg);color:var(--true-fg);border-color:var(--true-line)}
+.pill.false{background:var(--false-bg);color:var(--false-fg);border-color:var(--false-line)}
+
+.goal-list{list-style:none;padding:0;margin:.4em 0;display:flex;flex-direction:column;gap:.5em}
+.goal-list li{display:flex;align-items:center;gap:12px}
+.goal-list .ico{flex:0 0 auto;width:34px;height:34px;border-radius:8px;background:var(--accent-soft);color:var(--accent);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1em}
+
+.taskbar{flex:0 0 auto;padding:10px 42px;color:var(--accent);font-weight:700;font-size:.85em;
+  background:var(--accent-soft);border-top:1px solid var(--line);display:flex;gap:1.5em;align-items:center;justify-content:flex-end}
+
+.takeaway{border:1px solid var(--accent);background:var(--accent-soft);border-radius:10px;padding:10px 16px;margin:.3em 0}
+.takeaway .tag{display:inline-block;font-size:.75em;font-weight:800;color:var(--accent);background:#fff;
+  border:1px solid var(--accent);border-radius:999px;padding:1px 10px;margin-inline-end:8px;vertical-align:middle}
+
+.carousel{flex:1;min-height:0;display:flex;flex-direction:column}
+.ex-counter{font-size:.8em;color:var(--muted);font-weight:700;margin:.2em 0}
+.carousel .example{display:none}
+.carousel .example.shown{display:block}
+.out{direction:ltr;text-align:left;unicode-bidi:isolate;border:1px solid var(--line);border-inline-start:3px solid var(--accent);
+  border-radius:8px;padding:8px 16px;background:#fff;font-size:.95em;margin:.3em 0}
+.bullet{font-size:.9em;color:var(--muted);margin:.3em 0}
+
+.qa{margin:.3em 0}
+.qa .hint{color:var(--muted);font-size:.8em;font-style:italic}
+.qa.revealed .hint{display:none}
+
+.frag{opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease}
+.frag.shown{opacity:1;transform:none}
+
+.two-col{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;margin:.4em 0}
+.two-col .col{flex:1;min-width:220px;border:1px solid var(--line);border-radius:10px;padding:12px 18px}
+.two-col .col h5{margin:.1em 0 .5em;color:var(--accent);text-align:center}
+.two-col .col p{font-size:.92em;margin:.2em 0;text-align:center}
+
+nav{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 16px;border-top:1px solid var(--line);background:var(--card)}
+button{font:inherit;padding:8px 20px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-weight:600}
+button:hover{border-color:var(--accent);color:var(--accent)}
+#pos{min-width:5.5em;text-align:center;color:var(--muted);direction:ltr;unicode-bidi:isolate;font-weight:600}
+#hint{font-size:.8em;color:var(--muted)}
+
+@media (max-width:760px){
+  body{font-size:16px}
+  .stage{aspect-ratio:auto;min-height:80vh}
+  .banner{padding:18px 22px 12px}
+  .banner h2{font-size:1.4em}
+  .body{padding:10px 22px}
+  .slide.title{padding:0 24px}
+  .title-inner h1{font-size:1.8em}
+  .two-col{flex-direction:column}
+}
+@media (max-height:620px){
+  body{font-size:16px}
+  .banner{padding:14px 30px 8px}
+  .banner h2{font-size:1.3em}
+  .body{padding:8px 30px}
+  .codebox{font-size:.82em;padding:10px 16px}
+}
+@media print{
+  html,body{height:auto;background:#fff}
+  nav{display:none}
+  .deck,main{display:block;padding:0}
+  .stage{position:static;aspect-ratio:auto}
+  .slide{position:static!important;opacity:1!important;width:100%;box-shadow:none;border:1px solid #ccc;
+    page-break-after:always;break-after:page;margin-bottom:12px;display:block!important;height:auto!important}
+  .slide:last-child{page-break-after:auto}
+  .frag{opacity:1!important;transform:none!important}
+  .qa .hint{display:none}
+  .body{overflow:visible!important;flex:none!important;height:auto!important;display:block!important}
+  .carousel{overflow:visible!important;flex:none!important;height:auto!important;display:block!important}
+  .carousel .example{display:block!important;margin-bottom:10px}
+}
+</style>
+</head>
+<body>
+<div class="deck">
+<main>
+<div class="stage">
+
+<section class="slide title on">
+  <div class="title-inner">
+    <p class="unit">שיעורים ⁦5.0–5.2⁩ - להכניס בינה לקוד (API)</p>
+    <h1>איך מדברים עם בינה מלאכותית מתוך הקוד שלנו?</h1>
+    <p class="sub">ה-API של Gemini, פרומפט, f-string ופעולת ask_the_ai</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>מה כבר למדנו?</h2></div>
+  <div class="body">
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">→</span><span><code>return</code> שולחת ערך בחזרה לקוד שקרא לפעולה; <code>print</code> רק מציגה על המסך. בלי <code>return</code> מתקבל <code>None</code>.</span></li>
+      <li class="frag"><span class="ico">()</span><span>פעולה יכולה לקבל פרמטר - ערך שמגיע מבחוץ ומשמש אותה בתוך הגוף שלה.</span></li>
+    </ul>
+    <p class="frag takeaway" style="text-align:center">היום נשתמש בדיוק ברעיון הזה: נכתוב פעולה שמקבלת פרמטר, פונה בשמנו לבינה מלאכותית אמיתית, ומחזירה את התשובה שלה.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>מה נלמד היום?</h2></div>
+  <div class="body">
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">🤖</span><span>מה זה <strong>API</strong>, ואיך קוד פייתון "מדבר" עם מודל שפה דרך האינטרנט.</span></li>
+      <li class="frag"><span class="ico">✍️</span><span>איך בונים פרומפט דינמי בעזרת <strong>f-string</strong>.</span></li>
+      <li class="frag"><span class="ico">📦</span><span>איך עוטפים את הכול בפעולה אחת, <code>ask_the_ai</code>, שמקבלת פרומפט ומחזירה תשובה.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>מה זה בכלל API?</h2></div>
+  <div class="body">
+    <p style="text-align:center">דמיינו מסעדה: אתם (הלקוח) יושבים ורוצים להזמין משהו טעים. אתם לא נכנסים למטבח לבשל בעצמכם - אתם אומרים ל<strong>מלצר</strong> מה אתם רוצים. המלצר מעביר את ההזמנה ל<strong>מטבח</strong>, ומחזיר לכם בחזרה את המנה המוכנה.</p>
+    <p class="frag takeaway" style="text-align:center"><span class="tag">API</span>הוא בדיוק המלצר: התיווך שמעביר הודעות בינינו לבין "המוח" של Gemini אצל Google - בלי שנצטרך לדעת איך הוא עובד מבפנים.</p>
+    <p class="frag bullet" style="text-align:center">לשליחה ולקבלה לוקח זמן: המלצר צריך "לנסוע" דרך האינטרנט ולחזור.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>נחשו: מה קורה בלי אינטרנט?</h2></div>
+  <div class="body">
+    <p style="text-align:center">אם ננסה לשלוח פרומפט בלי חיבור לאינטרנט בכלל - מה יקרה?</p>
+    <p class="frag" style="text-align:center"><span class="pill false">שגיאה</span></p>
+    <p class="frag bullet" style="text-align:center">הבקשה לא מצליחה להגיע לשרת, ומתקבלת הודעת שגיאה. הקוד שלנו תקין - פשוט אין איך לשלוח את הבקשה.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>פרומפט הוא סתם מחרוזת</h2></div>
+  <div class="body">
+    <div class="codebox">prompt = "Recommend a movie for a rainy evening."</div>
+    <p class="frag bullet" style="text-align:center"><strong>פרומפט (Prompt)</strong> הוא פשוט <code>string</code> - בדיוק כמו כל מחרוזת אחרת שלמדנו עליה.</p>
+    <p class="frag takeaway" style="text-align:center">אבל מה אם נרצה פרומפט שמשתנה בהתאם למה שהמשתמש מקליד?</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>בונים פרומפט דינמי: שתי דרכים</h2></div>
+  <div class="body">
+    <div class="codebox frag">genre = input("What movie genre? ")
+mood = input("What mood are you in? ")
+prompt = "Recommend a " + genre + " movie for someone who feels " + mood + "."</div>
+    <p class="frag bullet" style="text-align:center">אפשר, אבל מסורבל: הרבה <code>+</code> ומירכאות, וקל לטעות ברווחים.</p>
+    <div class="codebox frag">prompt = f"Recommend a {genre} movie for someone who feels {mood}."</div>
+    <p class="frag takeaway" style="text-align:center"><span class="tag">העתיקו למחברת</span>ה-<code>f</code> לפני המירכאות הראשונות, והמשתנים בתוך סוגריים מסולסלים <code>{ }</code>.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>הקוד האמיתי: שורה אחר שורה</h2></div>
+  <div class="body">
+    <div class="codebox frag">from google import genai</div>
+    <p class="frag bullet">מייבאים את הספרייה של Gemini.</p>
+    <div class="codebox frag">client = genai.Client(api_key="WRITE_YOUR_API_KEY_HERE")</div>
+    <p class="frag bullet">מגדירים לקוח <strong>פעם אחת</strong>, בעזרת מפתח ה-API (לעולם לא כותבים מפתח אמיתי בקובץ, בשקף או בצ'אט).</p>
+    <div class="codebox frag">response = client.models.generate_content(
+    model="gemini-2.5-flash", contents=prompt)</div>
+    <p class="frag bullet">שולחים את הפרומפט בפועל. את שם המודל <strong>לא משנים</strong>; את <code>contents</code> - כן.</p>
+    <div class="codebox frag">print(response.text)</div>
+    <p class="frag bullet">התשובה של המודל נמצאת ב-<code>response.text</code> - לא ב-<code>response</code> עצמו.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>נחשו: print במקום return</h2></div>
+  <div class="body">
+    <p style="text-align:center">נכתוב פעולה שמדפיסה (<code>print</code>) את התשובה במקום להחזיר (<code>return</code>) אותה. מה יהיה בתוך <code>answer</code> אחרי הקריאה?</p>
+    <p class="frag" style="text-align:center"><code>answer = None</code></p>
+    <p class="frag bullet" style="text-align:center"><code>print</code> רק מציגה על המסך; <code>return</code> היא זו שמעבירה את הערך בחזרה לתוכנית הראשית, כדי שנוכל לשמור אותו במשתנה.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>עוטפים הכול בפעולה: <code>ask_the_ai</code></h2></div>
+  <div class="body">
+    <div class="codebox">def ask_the_ai(my_prompt):
+    response = client.models.generate_content(
+        model="gemini-2.5-flash", contents=my_prompt)
+    return response.text</div>
+    <p class="frag bullet">עכשיו, בתוכנית הראשית, קריאה אחת מספיקה:</p>
+    <div class="codebox frag">answer = ask_the_ai(prompt)</div>
+    <p class="frag takeaway" style="text-align:center">שלוש סיבות לעטוף בפעולה: <strong>קוד נקי</strong> (שורה אחת במקום ארבע), <strong>שימוש חוזר</strong> (בלי להעתיק שוב ושוב), ו<strong>"קופסה שחורה"</strong> - התוכנית הראשית לא צריכה לדעת איך ה-API עובד מבפנים.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>כתבו במחברת: שורת קריאה</h2></div>
+  <div class="body">
+    <p style="text-align:center">כתבו שורת קוד אחת: קריאה לפעולה <code>ask_the_ai</code> עם פרומפט המבקש המלצה על ספר לפי ז'אנר שאתם אוהבים, ושמירת התוצאה במשתנה.</p>
+    <div class="codebox frag">book_tip = ask_the_ai(
+    f"Recommend a {genre} book for someone who loves {genre} stories.")</div>
+  </div>
+  <div class="taskbar">2 דקות</div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>יש מגבלות - ולכן נזהרים</h2></div>
+  <div class="body">
+    <p class="frag bullet" style="text-align:center">עד כ-15 בקשות בדקה, ועד 1,500 בקשות ביום לכל מפתח.</p>
+    <div class="two-col frag">
+      <div class="col"><h5>שגיאה 429</h5><p>חרגנו מהמכסה - יותר מדי בקשות.</p></div>
+      <div class="col"><h5>שגיאה 503</h5><p>השרת עמוס כרגע.</p></div>
+    </div>
+    <p class="frag takeaway" style="text-align:center">שתי השגיאות אומרות שהקוד שלנו <strong>תקין</strong> - פשוט מחכים רגע ומנסים שוב.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>כלל זהב: לא בתוך לולאה!</h2></div>
+  <div class="body">
+    <p class="frag" style="text-align:center"><span class="pill false">לא טוב</span> לפנות ל-AI בנפרד על כל פריט בתוך לולאה - למשל חמש קריאות נפרדות על חמש מילים לתרגום.</p>
+    <p class="frag" style="text-align:center"><span class="pill true">ככה!</span> אוספים את כל הנתונים קודם בלולאה, ורק <strong>אחרי</strong> שהיא מסתיימת שולחים קריאה אחת.</p>
+    <p class="frag takeaway" style="text-align:center">שלושת כללי הזהב: מתכננים את הפרומפט מראש (ובודקים אותו בצ'אט) · שולחים רק מה שצריך · לעולם לא קוראים ל-API בתוך לולאה.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>בדיקת הבנה מהירה</h2></div>
+  <div class="body">
+    <p style="text-align:center;font-size:.9em;color:var(--muted)">בכל דוגמה: ענו על השאלה, ואז לחצו רווח / ← לבדיקה.</p>
+    <div class="carousel">
+      <div class="ex-counter">שאלה <span id="exn">1</span> / 3</div>
+
+      <div class="example shown">
+        <p style="text-align:center">שכחתם את ה-<code>f</code> לפני המירכאות בפרומפט <code>"Hello {name}"</code>. מה בעצם יישלח ל-AI?</p>
+        <p class="frag out">→ בדיוק התווים <code>{name}</code> עצמם, כמילה - לא הערך של המשתנה.</p>
+      </div>
+
+      <div class="example">
+        <p style="text-align:center">כתבתם <code>print(response)</code> במקום <code>print(response.text)</code>. מה רואים על המסך?</p>
+        <p class="frag out">→ את כל האובייקט שהוחזר מה-API, לא רק את הטקסט של התשובה.</p>
+      </div>
+
+      <div class="example">
+        <p style="text-align:center"><code>ask_the_ai</code> כתובה עם <code>print</code> בפנים במקום <code>return</code>. מה יהיה בתוך <code>answer = ask_the_ai(prompt)</code>?</p>
+        <p class="frag out">→ <code>None</code>.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>סיכום</h2></div>
+  <div class="body">
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">🤖</span><span><strong>API</strong> הוא התיווך בינינו לבין מודל שפה; ה<strong>פרומפט</strong> הוא פשוט מחרוזת.</span></li>
+      <li class="frag"><span class="ico">{}</span><span><code>f-string</code> בונה פרומפט דינמי: <code>f"...{var}..."</code>.</span></li>
+      <li class="frag"><span class="ico">📦</span><span>עוטפים את הקריאה בפעולה <code>ask_the_ai</code> שמקבלת פרומפט ומחזירה טקסט; לא קוראים לה בתוך לולאה.</span></li>
+    </ul>
+    <p class="frag takeaway" style="text-align:center">במעבדה: נתקן את באג החימום, נכתוב את <code>ask_the_ai</code> בעצמנו, ונבנה פרומפטים דינמיים משלנו.</p>
+  </div>
+</section>
+
+</div>
+</main>
+<nav><button id="prev" type="button">הקודם</button><span id="pos"></span><span id="hint">רווח / ← להמשך</span><button id="next" type="button">הבא</button></nav>
+</div>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')),i=0,pos=document.getElementById('pos');
+
+  function frags(el){ return [].slice.call(el.querySelectorAll('.frag')); }
+
+  function examples(slide){
+    var c = slide.querySelector('.carousel');
+    return c ? [].slice.call(c.querySelectorAll('.example')) : null;
+  }
+
+  function updateExCounter(slide, idx){
+    var n = slide.querySelector('#exn');
+    if(n) n.textContent = idx+1;
+  }
+
+  function setFragState(el, shown){
+    el.classList.toggle('shown', shown);
+    var qa = el.closest ? el.closest('.qa') : null;
+    if(qa) qa.classList.toggle('revealed', shown);
+  }
+
+  function enter(n, revealAll){
+    i = Math.max(0, Math.min(slides.length-1, n));
+    slides.forEach(function(e,k){ e.classList.toggle('on', k===i); });
+    var exs = examples(slides[i]);
+    if(exs){
+      var exIndex = revealAll ? exs.length-1 : 0;
+      exs.forEach(function(ex,k){ ex.classList.toggle('shown', k===exIndex); });
+      var efs = frags(exs[exIndex]);
+      var estep = revealAll ? efs.length : 0;
+      efs.forEach(function(f,k){ setFragState(f, k<estep); });
+      slides[i].dataset.exIndex = exIndex;
+      slides[i].dataset.exStep = estep;
+      updateExCounter(slides[i], exIndex);
+    } else {
+      var fs = frags(slides[i]);
+      var step = revealAll ? fs.length : 0;
+      slides[i].dataset.step = step;
+      fs.forEach(function(f,k){ setFragState(f, k<step); });
+    }
+    pos.textContent=(i+1)+' / '+slides.length;
+    try{ history.replaceState(null,'','#'+(i+1)); }catch(e){}
+  }
+
+  function advance(){
+    var exs = examples(slides[i]);
+    if(exs){
+      var exIndex = parseInt(slides[i].dataset.exIndex||'0',10);
+      var exStep = parseInt(slides[i].dataset.exStep||'0',10);
+      var efs = frags(exs[exIndex]);
+      if(exStep < efs.length){
+        setFragState(efs[exStep], true);
+        slides[i].dataset.exStep = exStep+1;
+      } else if(exIndex < exs.length-1){
+        exs[exIndex].classList.remove('shown');
+        exIndex++;
+        exs[exIndex].classList.add('shown');
+        frags(exs[exIndex]).forEach(function(f){ setFragState(f, false); });
+        slides[i].dataset.exIndex = exIndex;
+        slides[i].dataset.exStep = 0;
+        updateExCounter(slides[i], exIndex);
+      } else {
+        enter(i+1, false);
+      }
+      return;
+    }
+    var fs = frags(slides[i]);
+    var step = parseInt(slides[i].dataset.step||'0',10);
+    if(step < fs.length){
+      setFragState(fs[step], true);
+      slides[i].dataset.step = step+1;
+    } else {
+      enter(i+1, false);
+    }
+  }
+
+  function back(){
+    var exs = examples(slides[i]);
+    if(exs){
+      var exIndex = parseInt(slides[i].dataset.exIndex||'0',10);
+      var exStep = parseInt(slides[i].dataset.exStep||'0',10);
+      if(exStep > 0){
+        var efs = frags(exs[exIndex]);
+        setFragState(efs[exStep-1], false);
+        slides[i].dataset.exStep = exStep-1;
+      } else if(exIndex > 0){
+        exs[exIndex].classList.remove('shown');
+        exIndex--;
+        exs[exIndex].classList.add('shown');
+        var efs2 = frags(exs[exIndex]);
+        efs2.forEach(function(f){ setFragState(f, true); });
+        slides[i].dataset.exIndex = exIndex;
+        slides[i].dataset.exStep = efs2.length;
+        updateExCounter(slides[i], exIndex);
+      } else {
+        enter(i-1, true);
+      }
+      return;
+    }
+    var fs = frags(slides[i]);
+    var step = parseInt(slides[i].dataset.step||'0',10);
+    if(step > 0){
+      setFragState(fs[step-1], false);
+      slides[i].dataset.step = step-1;
+    } else {
+      enter(i-1, true);
+    }
+  }
+
+  document.getElementById('next').onclick = advance;
+  document.getElementById('prev').onclick = back;
+  document.addEventListener('keydown', function(e){
+    var k=e.key;
+    if(k==='ArrowLeft'||k===' '||k==='PageDown'){ e.preventDefault(); advance(); }
+    else if(k==='ArrowRight'||k==='PageUp'){ e.preventDefault(); back(); }
+  });
+
+  var h=parseInt((location.hash||'').slice(1),10);
+  enter(h>0?h-1:0, false);
+})();
+</script>
+</body>
+</html>
