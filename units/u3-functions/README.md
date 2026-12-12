@@ -24,9 +24,11 @@ The unit's background paper (`background-paper.md`) is **not yet added**; it is 
 
 | # | Lesson (label · theme · Hebrew lab brief as `.md`, HTML deck, slide PDFs and worksheets) | Theory / practice min | Review status |
 |---|---|---|---|
-| 1 | **Lessons 4.1–4.2**<br>Several Parameters and `return`<br>[md](lessons/L01-parameters-and-return.md) · [html](lessons/L01-parameters-and-return.html) · [slides PDF](lessons/L01-parameters-and-return/slides-he.pdf) · [hand-built deck (draft, not yet teacher-reviewed)](lessons/L01-parameters-and-return/slides-draft-he.html) | 45 / 45 | Built, awaiting approval |
+| 1 | **Lessons 4.1–4.2**<br>Several Parameters and `return`<br>[md](lessons/L01-parameters-and-return.md) · [html](lessons/L01-parameters-and-return.html) · [slides PDF](lessons/L01-parameters-and-return/slides-he.pdf) | 45 / 45 | Built, awaiting approval |
 | 2 | **Lessons 4.4–4.5**<br>Practice — Returning Functions and Loops Inside Functions<br>[md](lessons/L02-returning-functions-practice.md) · [html](lessons/L02-returning-functions-practice.html) · [slides PDF](lessons/L02-returning-functions-practice/slides-he.pdf) | 0 / 90 | Built, awaiting approval |
-| 3 | **Lessons 4.3, 4.6**<br>Local and Global Variables<br>[md](lessons/L03-local-and-global.md) · [html](lessons/L03-local-and-global.html) · [slides PDF](lessons/L03-local-and-global/slides-he.pdf) · [hand-built deck (draft, not yet teacher-reviewed)](lessons/L03-local-and-global/slides-draft-he.html) | 45 / 45 | Built, awaiting approval |
+| 3 | **Lessons 4.3, 4.6**<br>Local and Global Variables<br>[md](lessons/L03-local-and-global.md) · [html](lessons/L03-local-and-global.html) · [slides PDF](lessons/L03-local-and-global/slides-he.pdf) | 45 / 45 | Built, awaiting approval |
+
+**Review deck (for a class that already studied functions):** [`functions-review-slides-draft-he.html`](functions-review-slides-draft-he.html) — a single consolidated, animated 10-slide deck covering Lessons 4.1–4.2 and 4.3, 4.6 (parameters and order, `print` vs `return`, local vs global, `global`), with an activity slide after every couple of content slides. Draft, not yet teacher-reviewed.
 
 The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-decks/`](../../tools/lesson-decks/README.md); they have not been reviewed by the teacher. GitHub shows `.html` as source: open a downloaded copy in a browser. Lesson folders `lessons/L<NN>-<slug>/` hold the PDFs (NotebookLM decks, live-lesson decks) and printable worksheets.
 

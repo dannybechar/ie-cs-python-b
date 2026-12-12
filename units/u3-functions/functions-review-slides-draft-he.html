@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעורים 4.1–4.6 – פעולות · חזרה: פרמטרים, ערך מוחזר, Scope</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--fg:#1d2433;--muted:#5a6478;--accent:#1f5fbf;--line:#d7dcea;--code:#eef1f8;--note:#e8f0ff;--tip:#e6f6ec;--warn:#fff3d6;--activity:#fbe9ff;--activity-line:#b27fd6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10141c;--card:#171d29;--fg:#e8ecf5;--muted:#9aa5bd;--accent:#7fb0ff;--line:#2a3347;--code:#0e121a;--note:#16233d;--tip:#12301f;--warn:#3a2f10;--activity:#2a1b33;--activity-line:#b27fd6}}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--fg);font:18px/1.6 "Segoe UI",Arial,sans-serif}
+.deck{display:flex;flex-direction:column;height:100%}
+main{flex:1;min-height:0;display:flex;justify-content:center;padding:16px}
+.slide{display:none;width:100%;max-width:980px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;overflow:auto}
+.slide.on{display:block}
+h1{font-size:1.9em;margin:.2em 0}h2{font-size:1.45em;margin:.1em 0 .6em;color:var(--accent)}
+table{border-collapse:collapse;width:100%;margin:.6em 0}th,td{border:1px solid var(--line);padding:6px 10px;text-align:start;unicode-bidi:plaintext}
+th{background:var(--code)}
+pre{direction:ltr;text-align:left;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:10px 14px;overflow:auto;font-size:.92em}
+code{display:inline-block;direction:ltr;unicode-bidi:isolate;background:var(--code);border-radius:4px;padding:0 4px;font-family:Consolas,"Courier New",monospace}
+pre code{background:none;padding:0}
+.alert{border-inline-start:5px solid var(--accent);background:var(--note);border-radius:8px;padding:6px 14px;margin:.8em 0}
+.alert.tip{background:var(--tip)}.alert.warning,.alert.caution{background:var(--warn)}
+.alert.activity{background:var(--activity);border-inline-start-color:var(--activity-line)}
+.alert .t{font-weight:700;display:block;color:var(--muted);font-size:.8em;letter-spacing:.04em}
+.cols{display:flex;gap:16px}
+.cols>div{flex:1;min-width:0}
+.frag{opacity:0;transform:translateY(6px);transition:opacity .35s ease,transform .35s ease}
+.frag.shown{opacity:1;transform:none}
+.out{direction:ltr;text-align:left;unicode-bidi:isolate;border-inline-start:3px solid var(--accent);background:var(--code);border-radius:6px;padding:4px 12px;margin:.3em 0;display:inline-block}
+nav{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 16px;border-top:1px solid var(--line);background:var(--card)}
+button{font:inherit;padding:8px 18px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+button:hover{border-color:var(--accent)}#pos{min-width:5em;text-align:center;color:var(--muted);direction:ltr;unicode-bidi:isolate}
+@media (max-width:600px){body{font-size:16px}.slide{padding:14px}main{padding:8px}.cols{flex-direction:column}}
+@media print{html,body{height:auto}body{background:#fff;color:#000;font-size:14pt}nav{display:none}.deck,main{display:block;padding:0}
+.slide{display:block!important;max-width:none;border:0;border-radius:0;padding:0;overflow:visible;page-break-after:always;break-after:page}
+.slide:last-child{page-break-after:auto}.alert,pre,th,code{background:#fff!important;border:1px solid #999}
+.frag{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<div class="deck">
+<main>
+
+<section class="slide on">
+<h1>פעולות — חזרה: פרמטרים, ערך מוחזר, ו-Scope</h1>
+<p>שיעורים 4.1–4.6 · AI + Python B · <strong>חזרה ממוקדת</strong></p>
+<div class="alert tip">
+<p><span class="t">TIP</span></p>
+<p>את החומר הזה כבר למדתם. היום: ריענון מהיר ותרגול — לא לימוד מאפס.</p>
+</div>
+</section>
+
+<section class="slide">
+<h2>מה כבר יודעים?</h2>
+<ul>
+<li class="frag">פעולה יכולה לקבל <strong>כמה פרמטרים</strong>, שמתאימים לארגומנטים בקריאה <strong>לפי הסדר</strong>.</li>
+<li class="frag"><code>return</code> שולחת ערך חזרה לשורה שקראה לפעולה; <code>print</code> רק מציגה אותו על המסך. בלי <code>return</code> מתקבל <code>None</code>.</li>
+<li class="frag">משתנה שנוצר <strong>בתוך</strong> פעולה הוא <strong>מקומי</strong> (local); משתנה שמוגדר <strong>מחוץ</strong> לכל פעולה הוא <strong>גלובלי</strong> (global).</li>
+</ul>
+<div class="alert note frag">
+<p><span class="t">NOTE</span></p>
+<p>על כל נקודה — דוגמה קצרה, ואז פעילות קצרה במחברת.</p>
+</div>
+</section>
+
+<section class="slide">
+<h2>פעילות 1: מה ידפיס?</h2>
+<pre><code class="language-python">def greet(name, age):
+    print(name, "is", age, "years old")
+
+
+greet(14, "Dana")
+</code></pre>
+<div class="alert activity">
+<p><span class="t">פעילות — כתבו במחברת</span></p>
+<p>כתבו מה תדפיס השורה האחרונה, <strong>בלי להריץ</strong>. מה ההבדל אם הקריאה הייתה <code>greet("Dana", 14)</code>?</p>
+</div>
+<p class="frag">פתרון: <span class="out">14 is Dana years old</span> — רץ בלי שגיאה, אבל זו טעות! הארגומנטים מתקבלים לפי הסדר שבו נכתבים.</p>
+</section>
+
+<section class="slide">
+<h2><code>print</code> מול <code>return</code> — וארבעת סוגי הפעולות</h2>
+<div class="cols">
+<div><pre><code class="language-python">def square_print(num):
+    print(num ** 2)
+</code></pre></div>
+<div><pre><code class="language-python">def square_return(num):
+    return num ** 2
+</code></pre></div>
+</div>
+<p><code>square_print(5)</code> מדפיסה <code>25</code> ואי אפשר "לתפוס" אותו. <code>x = square_return(5)</code> — עכשיו <code>x</code> מכיל <code>25</code>.</p>
+<div class="alert warning frag">
+<p><span class="t">שימו לב — טעות נפוצה</span></p>
+<p>פעולה בלי <code>return</code> (או עם <code>num ** 2</code> בלי המילה <code>return</code>) מחזירה <code>None</code> — שכחת <code>return</code> היא אחת הטעויות הנפוצות ביותר.</p>
+</div>
+<table>
+<thead><tr><th></th><th>פרמטר אחד</th><th>כמה פרמטרים</th></tr></thead>
+<tbody>
+<tr class="frag"><td><strong>ללא <code>return</code></strong></td><td><code>def f(n): print(n)</code></td><td><code>def f(a, b): print(a, b)</code></td></tr>
+<tr class="frag"><td><strong>עם <code>return</code></strong></td><td><code>def f(n): return n**2</code></td><td><code>def f(a, b): return a+b</code></td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="slide">
+<h2>פעילות 2: תקנו את הבאג</h2>
+<pre><code class="language-python">def triple(num):
+    num * 3
+
+
+result = triple(7)
+print(result)
+</code></pre>
+<div class="alert activity">
+<p><span class="t">פעילות — כתבו במחברת</span></p>
+<p>מה ידפיס הקוד כמו שהוא? הוסיפו <strong>מילה אחת</strong> כדי שהפעולה תחזיר את המספר כפול שלוש, ובדקו עם <code>triple(7)</code>.</p>
+</div>
+<p class="frag">פתרון: כמו שהוא מדפיס <span class="out">None</span>. התיקון: <code>return num * 3</code> ← <span class="out">21</span></p>
+</section>
+
+<section class="slide">
+<h2>משתנה מקומי מול משתנה גלובלי</h2>
+<pre><code class="language-python">score = 0
+
+
+def change_score():
+    score = 100
+    print("Inside the function:", score)
+
+
+change_score()
+print("Outside the function:", score)
+</code></pre>
+<p class="frag">בלי <code>global</code>: <span class="out">Inside: 100 &nbsp; Outside: 0</span> — ההשמה <code>score = 100</code> יוצרת משתנה <strong>מקומי</strong> חדש; החיצוני לא משתנה.</p>
+<div class="alert note frag">
+<p><span class="t">התיקון</span></p>
+<pre><code class="language-python">def change_score():
+    global score
+    score = 100
+    print("Inside the function:", score)
+</code></pre>
+<p>עכשיו: <span class="out">Inside: 100 &nbsp; Outside: 100</span></p>
+</div>
+</section>
+
+<section class="slide">
+<h2>פעילות 3: עקבו אחרי השגיאה</h2>
+<pre><code class="language-python">counter = 0
+
+
+def increase():
+    counter = counter + 1
+
+
+increase()
+print(counter)
+</code></pre>
+<div class="alert activity">
+<p><span class="t">פעילות — כתבו במחברת</span></p>
+<p>הקוד נכשל. מה שם השגיאה, ולמה היא קורית? איזו שורה אחת מתקנת את הבעיה?</p>
+</div>
+<p class="frag">פתרון: <span class="out">UnboundLocalError</span> — פייתון מחליטה כבר מראש ש-<code>counter</code> מקומי (כי הוא מוקצה בתוך הפעולה), ואז הצד הימני מנסה לקרוא אותו לפני שיש לו ערך. תיקון: <code>global counter</code> כשורה הראשונה בפעולה.</p>
+</section>
+
+<section class="slide">
+<h2>טבלת סיכום: local מול global</h2>
+<table>
+<thead><tr><th></th><th>משתנה local</th><th>משתנה global</th></tr></thead>
+<tbody>
+<tr class="frag"><td><strong>איפה מוגדר</strong></td><td>בתוך הפעולה</td><td>מחוץ לכל הפעולות</td></tr>
+<tr class="frag"><td><strong>מי יכול לגשת</strong></td><td>רק הפעולה עצמה</td><td>כל הפעולות בתוכנית</td></tr>
+<tr class="frag"><td><strong>מתי נעלם</strong></td><td>כשהפעולה מסתיימת</td><td>כשהתוכנית מסתיימת</td></tr>
+<tr class="frag"><td><strong>איך משנים בתוך פעולה</strong></td><td>בהשמה רגילה (<code>=</code>)</td><td>צריך את המילה <code>global</code></td></tr>
+</tbody>
+</table>
+<div class="alert tip frag">
+<p><span class="t">TIP</span></p>
+<p><code>global</code> מאפשר לכמה פעולות, ואפילו ללולאה, לעדכן יחד משתנה משותף אחד (ציון, מונה).</p>
+</div>
+</section>
+
+<section class="slide">
+<h2>פעילות 4: בעצמכם</h2>
+<div class="alert activity">
+<p><span class="t">פעילות — כתבו במחברת</span></p>
+<p>כתבו משתנה גלובלי <code>total_points</code> שערכו <code>0</code>, ופעולה <code>add_bonus(bonus)</code> שמוסיפה את <code>bonus</code> ל-<code>total_points</code> (זיכרו את <code>global</code>). זמנו אותה פעמיים עם <code>10</code> והדפיסו את <code>total_points</code>.</p>
+</div>
+<p class="frag">פלט צפוי: <span class="out">20</span></p>
+</section>
+
+<section class="slide">
+<h2>סיכום ובדיקת יציאה</h2>
+<ul>
+<li class="frag">פרמטרים מתאימים לארגומנטים <strong>לפי הסדר</strong>; מספרם חייב להתאים בדיוק.</li>
+<li class="frag"><code>return</code> שולחת ערך ועוצרת את הפעולה מיד; בלי <code>return</code> מתקבל <code>None</code>.</li>
+<li class="frag">משתנה מקומי חי רק בתוך הפעולה; לשנות משתנה גלובלי מבפנים צריך <code>global</code>.</li>
+</ul>
+<hr>
+<div class="alert note frag">
+<p><span class="t">בדיקת יציאה</span></p>
+<ol>
+<li>פעולה אמורה להחזיר את הכפולה של מספר, אבל הקריאה מדפיסה <code>None</code>. מה חסר?</li>
+<li>משתנה <code>area</code> נוצר בתוך <code>calculate_rectangle</code>. למה <code>print(area)</code> אחרי הקריאה מפיל <code>NameError</code>?</li>
+<li>פעולה מבצעת <code>total = total + 5</code> ונכשלת בשגיאה. מה חסר?</li>
+</ol>
+</div>
+</section>
+
+</main>
+<nav><button id="prev" type="button">הקודם</button><span id="pos"></span><button id="next" type="button">הבא</button></nav>
+</div>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')),i=0,pos=document.getElementById('pos');
+
+  function frags(el){ return [].slice.call(el.querySelectorAll('.frag')); }
+
+  function enter(n, revealAll){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(e,k){ e.classList.toggle('on', k===i); });
+    slides[i].scrollTop = 0;
+    var fs = frags(slides[i]);
+    var step = revealAll ? fs.length : 0;
+    slides[i].dataset.step = step;
+    fs.forEach(function(f,k){ f.classList.toggle('shown', k<step); });
+    pos.textContent=(i+1)+' / '+slides.length;
+    try{ history.replaceState(null,'','#'+(i+1)); }catch(e){}
+  }
+
+  function advance(){
+    var fs = frags(slides[i]);
+    var step = parseInt(slides[i].dataset.step||'0',10);
+    if(step < fs.length){
+      fs[step].classList.add('shown');
+      slides[i].dataset.step = step+1;
+    } else {
+      enter(i+1, false);
+    }
+  }
+
+  function back(){
+    var fs = frags(slides[i]);
+    var step = parseInt(slides[i].dataset.step||'0',10);
+    if(step > 0){
+      fs[step-1].classList.remove('shown');
+      slides[i].dataset.step = step-1;
+    } else {
+      enter(i-1, true);
+    }
+  }
+
+  document.getElementById('next').onclick = advance;
+  document.getElementById('prev').onclick = back;
+  document.addEventListener('keydown', function(e){
+    var k=e.key;
+    if(k==='ArrowLeft'||k===' '||k==='PageDown'){ e.preventDefault(); advance(); }
+    else if(k==='ArrowRight'||k==='PageUp'){ e.preventDefault(); back(); }
+  });
+
+  var h=parseInt((location.hash||'').slice(1),10);
+  enter(h>0?h-1:0, false);
+})();
+</script>
+</body>
+</html>
