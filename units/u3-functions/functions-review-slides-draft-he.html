@@ -458,9 +458,10 @@ total_price()</div>
 </section>
 
 <section class="slide">
-  <div class="banner"><h2>כתבו קוד: <code>total_points</code> ו-<code>add_bonus</code></h2></div>
+  <div class="banner"><h2>כתבו קוד: ניקוד גלובלי מצטבר</h2></div>
   <div class="body">
-    <p style="text-align:center">כתבו <code>total_points = 0</code> גלובלי, ופעולה <code>add_bonus(bonus)</code> שמוסיפה <code>bonus</code> אליו בעזרת <code>global</code>.</p>
+    <p style="text-align:center">כתבו משתנה ניקוד גלובלי שמתחיל באפס, ופעולה שמקבלת בונוס כפרמטר ומוסיפה אותו לניקוד בעזרת <code>global</code>.</p>
+    <p class="bullet" style="text-align:center">משתנה גלובלי: <code>total_points</code> &nbsp;·&nbsp; פרמטר מקומי: <code>bonus</code> &nbsp;·&nbsp; פעולה: <code>add_bonus(bonus)</code></p>
     <div class="codebox frag">total_points = 0
 
 def add_bonus(bonus):
