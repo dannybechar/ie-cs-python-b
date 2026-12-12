@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>שיעורים 4.1–4.6 – פעולות · חזרה</title>
+<title>שיעורים 4.1–4.6 – פעולות</title>
 <style>
 :root{
   --ink:#111827; --muted:#6b7280; --line:#e5e7eb; --card:#ffffff; --bg:#f9fafb;
@@ -120,19 +120,19 @@ button:hover{border-color:var(--accent);color:var(--accent)}
 <section class="slide title on">
   <div class="title-inner">
     <p class="unit">שיעורים 4.1–4.6 – פעולות</p>
-    <h1>חזרה: פרמטרים, ערך מוחזר ו-Scope</h1>
-    <p class="sub">חזרה ממוקדת — לא לימוד מחדש</p>
+    <h1>פרמטרים, ערך מוחזר ותחום הכרה (Scope)</h1>
+    <p class="sub">איך בונים פעולה, איך היא מחזירה ערך, ואיפה המשתנים שלה "חיים"</p>
   </div>
 </section>
 
 <section class="slide">
-  <div class="banner"><h2>מה כבר יודעים?</h2></div>
+  <div class="banner"><h2>מהי פעולה? ולמה משתמשים בה?</h2></div>
   <div class="body">
     <ul class="goal-list">
-      <li class="frag"><span class="ico">()</span><span><strong>פרמטרים:</strong> הסדר בקריאה חייב להתאים לסדר בהגדרה.</span></li>
-      <li class="frag"><span class="ico">→</span><span><code>return</code> שולחת ערך ועוצרת את הפעולה מיד; בלי <code>return</code> מתקבל <code>None</code>.</span></li>
-      <li class="frag"><span class="ico">#</span><span>משתנה מקומי חי רק בתוך הפעולה; <code>global</code> משתף משתנה בין כמה פעולות.</span></li>
-      <li class="frag"><span class="ico">?</span><span>היום: כמה דוגמאות ותרגילים כדי לחדד את זה.</span></li>
+      <li class="frag"><span class="ico">()</span><span><strong>פעולה (function):</strong> קטע קוד עם שם, שאפשר להפעיל ("לקרוא לו") שוב ושוב מכל מקום בתוכנית.</span></li>
+      <li class="frag"><span class="ico">↻</span><span>כותבים את הקוד <strong>פעם אחת</strong> בתוך הפעולה, וקוראים לה כמה פעמים שצריך — בלי להעתיק קוד.</span></li>
+      <li class="frag"><span class="ico">⇄</span><span>פעולה יכולה לקבל מידע מבחוץ (<strong>פרמטרים</strong>) ולהחזיר תוצאה (<strong>ערך מוחזר</strong>) לקוד שקרא לה.</span></li>
+      <li class="frag"><span class="ico">?</span><span>היום: כמה פרמטרים ובאיזה סדר, ההבדל בין <code>return</code> ל-<code>print</code>, ואיך משתנים בתוך פעולה מתנהגים.</span></li>
     </ul>
   </div>
 </section>
