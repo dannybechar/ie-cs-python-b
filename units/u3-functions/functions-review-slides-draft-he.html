@@ -447,6 +447,13 @@ increase()</div>
     <p style="text-align:center;margin:.15em 0">איזו שגיאה תתקבל? ומה התיקון?</p>
     <p style="text-align:center;margin:.15em 0"><span class="frag big-reveal">UnboundLocalError</span></p>
     <p class="frag out" style="text-align:center;margin:.15em 0">התיקון: <code>global counter</code> כשורה ראשונה בפעולה</p>
+    <div class="codebox frag" style="margin:.2em 0">counter = 0
+def increase():
+    global counter
+    counter = counter + 1
+    print(counter)
+increase()</div>
+    <p class="frag out" style="text-align:center;margin:.15em 0">→ <code>1</code></p>
   </div>
   <div class="taskbar"><span>⏱ 2 דקות · כתבו במחברת, ואז נבדוק יחד</span></div>
 </section>
