@@ -65,6 +65,15 @@ official materials (`docs/ministry-teaching-materials.md`, `docs/official-number
 across multiple official lessons is good supporting evidence either way. Split at a real conceptual seam (not an
 arbitrary slide count), and give each resulting file its own Title → Recap → Goals opening per the rule above.
 
+**When a meeting has its own matching lab (or an optional challenge question in it), don't let the deck pre-solve
+that exact exercise.** If a deck slide works through the very scenario — same function names, same numbers — that
+students will later be asked to implement themselves in the lab, the lab stops being independent practice and
+becomes reproduction (an external pedagogical review caught exactly this, 12 Dec 2026, when a deck's optional
+composition-discussion slide used the identical scenario as the matching lab's own optional challenge question).
+When a deck slide exists to set up a concept the lab will have students build themselves, illustrate it with a
+*different* concrete scenario than the lab uses, and discuss the idea (a diagram, a question to the class) without
+writing the actual solution code — leave the implementation itself to the lab.
+
 **Naming — pull from the official materials, no invented theme.** Pull every slide title and section label straight
 from the official teaching materials (`docs/ministry-teaching-materials.md`, the Ministry's own decks and worksheets,
 or the program PDF read directly) — not an invented phrase. Give the deck its own narrative theme or mascot only where
@@ -111,6 +120,13 @@ soft green/red outline badges for True/False or correct/incorrect, or whatever b
   fit better than a literal `בדיקת יציאה` once checked against the Ministry's own extracts. Note this is a deck-slide
   naming choice only; it doesn't require renaming the per-lesson `.md`/`.html` handout's own section headings, which
   are a separate, repo-wide naming question — don't change those without asking the user to scope it first.
+- **A comprehension-check carousel is a stronger closing self-check than a bare bullet list of questions.** A handful
+  of short, code-first predict-then-reveal items (reusing the carousel pattern above), each targeting one specific,
+  previously-seen misconception — not a new topic — gives students something concrete to answer and gives the
+  teacher a real reveal to discuss, instead of open-ended prompts with no shown answer. Pick the 2-4 points most
+  likely to be confused (an external pedagogical review's own suggestion, applied 12 Dec 2026, worked well:
+  `print` vs `return`, a parameter shadowing a global by name, a missing-argument error) rather than re-covering
+  everything the deck taught.
 - When a shared fact underlies a whole slide (one variable's value every row is evaluated against), give it its own
   prominent, large callout near the top of the slide rather than burying it as a small parenthetical.
 - **Minimal instructional text — don't over-explain.** Drop a label or hint once the slide already makes the
@@ -122,6 +138,16 @@ soft green/red outline badges for True/False or correct/incorrect, or whatever b
   rather than inventing new content; reuse the `.qa`/`.hint`/`.frag` pattern (question first, click reveals the model
   answer) and a `.taskbar` stating the time. Each such checkpoint is individual (every student writes their own),
   even if the lesson notes describe the classroom activity as done in pairs.
+- **A "modify this code" task must name every required change, not just the main one.** If the task is "change this
+  function to do Y instead of X" and doing so naturally also calls for a rename (e.g. `square` → `cube` once it
+  computes a cube instead of a square, especially if a later step calls the new name), say so explicitly — don't
+  leave the rename implicit in the surrounding prose or the example output. A student who changes only the
+  calculation and not the name will hit a confusing `NameError` on the very next step that calls the new name,
+  with nothing on the slide to explain why (caught by an external pedagogical review, 12 Dec 2026).
+- **A worked "find the bug" example should ask students to fix it, not just explain it.** Once a slide has shown a
+  realistic bug and walked through why it happens, add a short prompt asking students to actually correct the code
+  before the class moves on (even without revealing the fix on the slide itself) — ending on a passive explanation
+  skips the one step that would confirm understanding.
 - **Essential-sentence callouts, a second and different mechanism.** Mark the single most concise, essential defining
   sentence of a concept slide — the one a teacher would say "copy this exact sentence into your notebook" — with a
   `.takeaway` box: a bordered, tinted callout holding a small pill-shaped kicker (`העתיקו למחברת`) before the
@@ -175,6 +201,15 @@ widget itself needs none, so the presenter's first space-press doesn't skip stra
   wrapper the active/shown class **in the markup itself**, matching the preset picker's own default-active button —
   a mismatch there (the wrong variant visible on load) is a real bug; catch it by screenshotting the slide's
   untouched initial state, not only after clicking through it.
+- **A snapshot trace, a lighter alternative to a stepper, for a one-time walkthrough with no click-driven variants.**
+  When the goal is simply to narrate a fixed sequence (e.g. one function call's execution: parameter binding, the
+  body running, the return, resuming the caller) rather than let the student replay or branch it, a plain stack of
+  `.frag`-revealed snapshot cards is enough — no dedicated widget, no extra JS, reusing the deck's existing fragment
+  reveal mechanism (one card per step, each showing the relevant state as of that step). Reserve the full stepper
+  widget (above) for when students themselves drive it back and forth or compare preset variants. **Always include
+  the "nothing has happened yet" first step** — e.g. "defining the function with `def` does not run its body" —
+  before the first step that actually invokes it; skipping straight to the call is a common gap that leaves the
+  definition-vs-execution distinction implicit instead of stated.
 - **A stepper's final result is always a colored pill, never plain text in a codebox** — the intermediate steps are
   plain monospace in a neutral codebox on purpose, but the *last* step, the actual answer, must look like every other
   result pill in the deck; a plain codebox has no color rules, so a bare "True"/"False" (or similar) inside one
@@ -221,6 +256,15 @@ and checking the body's actual scroll height against its visible height at each.
 - Slide-to-slide transitions can fade: stack every slide absolutely inside one fixed-aspect stage and toggle a class
   that animates opacity (`display:none` cannot transition).
 
+**Never say "right" or "left" to describe which of two things is which.** In an RTL (`dir="rtl"`) layout, a
+side-by-side comparison (two code boxes, two columns of a table) can visually flip which one sits on the "right" —
+an explanation that says "the right-hand version" is a coin flip whether it matches what the student actually sees.
+This was a real bug (found by an external pedagogical review, 12 Dec 2026, on
+[`units/u3-functions/functions-review-slides-draft-he.html`](../../units/u3-functions/functions-review-slides-draft-he.html)):
+a two-column comparison's explanation referred to "the right version" and "the left version," but the Hebrew RTL
+layout had placed them in the opposite visual order from what the English-habit wording assumed. Refer to the two
+things by what they *are* ("the version with the function," "the version without `return`") instead, every time.
+
 **Tone.** Never use "מלכודת" (trap) for a tricky or error-prone point on any slide — use neutral "heads up" phrasing
 instead ("שימו לב", "נקודה שדורשת תשומת לב"). This mirrors python-a's repo-wide tone rule; adopt it here too for any
 Hebrew student- or teacher-facing material, not just slides.
@@ -230,3 +274,28 @@ Hebrew student- or teacher-facing material, not just slides.
 RTL/bidi mixing and CSS clashes only show up visually. Drive the reveal/back interaction with a real browser too
 (Playwright works fully offline) rather than trusting the JS by inspection alone — a same-document hash navigation on
 an already-open page does **not** re-run the slide script; open a fresh page per test instead.
+
+**A scrollable inner container can silently *clip*, not paginate, content in print export.** A `.body` or
+`.carousel` (or any other inner element) styled `flex:1;min-height:0;overflow:auto` works fine on screen — the
+browser scrolls it — but Chrome's print-to-PDF export does not add a scrollbar; it just cuts the overflow off, with
+no visual error. A real example (12 Dec 2026,
+[`units/u3-functions/functions-review-slides-draft-he.html`](../../units/u3-functions/functions-review-slides-draft-he.html)):
+a restructured slide's trailing explanatory line was silently missing from the rendered PDF, and faint
+scrollbar-shaped artifacts on a couple of other pages turned out to be real evidence of clipped content, not
+rendering noise. Fix it in `@media print` by forcing every such container back to a normal block flow:
+`overflow:visible!important;flex:none!important;height:auto!important;display:block!important` (and the same on
+`.slide` itself, since it is usually the outermost flex ancestor) — this lets a dense slide's content paginate
+across multiple printed pages instead of being cut. After this fix, re-render and re-check every page; a page count
+that grows is expected and fine.
+
+**A Latin digit range embedded in RTL Hebrew text (e.g. a lesson-number title like `שיעורים 4.1–4.6`) can render
+with its own digits reversed** (`4.6–4.1`) — confirmed in both a `.docx` rendered by LibreOffice and in an HTML page
+rendered by Chrome (12 Dec 2026, same deck as above: the deck's own `<title>` and title-slide subtitle both
+reversed). This is a genuine Unicode Bidi Algorithm behavior (the digits and the dash are bidi-neutral and get
+reordered inside the surrounding RTL run when nothing isolates them), not a bug limited to one renderer or tool. The
+robust fix works everywhere, including a plain-text-only context like a `<title>` element or a browser tab name,
+where no CSS or markup is available: wrap the digit range in real Unicode isolate characters directly in the text —
+LRI (`U+2066`) before it, PDI (`U+2069`) after it. `unicode-bidi: isolate` in CSS also works wherever markup can
+reach the span (this bug was originally found in a `.docx` built by `tools/md_to_docx.py`, and later confirmed to
+reproduce in this HTML deck too) — render and visually check any new or changed title with a lesson-number range in
+it, in whatever format it ends up in.

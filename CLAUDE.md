@@ -244,6 +244,13 @@ and make the README and course map describe the current state.
   Calibri or any proportional font; never right-aligned or RTL-ordered code; one consistent weight (not bold in some
   blocks and regular in others). In `.docx`, set the font on all four slots (ascii, hAnsi, cs, eastAsia) so Word and
   Google Docs keep it; `tools/md_to_docx.py` does this — check the rendered PDF/Word, not just the Markdown.
+- **A Latin digit range inside RTL Hebrew text (e.g. a title like `שיעורים 4.1–4.6`) can render with its own digits
+  reversed** (`4.6–4.1`) — a genuine Unicode bidi-algorithm effect (confirmed in both a `.docx` via LibreOffice and
+  an HTML page via Chrome, 12 Dec 2026), not a bug in one tool. Fix: wrap the digit range in real Unicode isolate
+  characters in the text itself — LRI (`U+2066`) before, PDI (`U+2069`) after (`tools/md_to_docx.py` already does
+  this for any inline-code span in an RTL paragraph, including a backtick-wrapped lesson-number range). Always
+  render and look at any new or changed title that contains one — see
+  [`docs/standards/README.md`](docs/standards/README.md) for the full writeup.
 - **Problem sheet (handwriting lab, 6 Nov 2026):** one A4 sheet, two sides at most; every problem is a row with the problem in a box on the
 right and an empty box for handwritten code beside it (the lesson 7.1 sheet: two questions with four sub-questions each, one per side, `... out.docx 1`). Source: Markdown with one `## ` per problem; build with
 `python tools/problem_sheet_docx.py in.md out.docx 3`. Example: [`paper-lab-worksheet-he.md`](units/u5-strings/lessons/L01-a-string-is-a-sequence/paper-lab-worksheet-he.md).

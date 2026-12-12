@@ -10,8 +10,10 @@
 
 **Teaching decision (12 Dec 2026):** lessons 4.1–4.6 are taught as **one consolidated session** from
 [`functions-review-slides-draft-he.html`](functions-review-slides-draft-he.html) (parameters and their order,
-`return` vs `print`/`None`, local vs global, `global`) — the source of truth for this lesson. The lesson sequence
-below (`L01`–`L03`, originally 3 meetings) is **superseded for teaching** and kept only as archived reference.
+`return` vs `print`/`None`, local vs global, `global`) and [the computer lab](assessment/functions-review-lab-he.md)
+— the source of truth for this lesson, **approved by the teacher (12 Dec 2026)** after two rounds of external
+pedagogical review. The lesson sequence below (`L01`–`L03`, originally 3 meetings) is **superseded for teaching**
+and kept only as archived reference, not separately approved.
 
 ## Lesson sequence (superseded — archived, not taught)
 
