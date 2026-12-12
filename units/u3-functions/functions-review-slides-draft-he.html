@@ -462,6 +462,12 @@ increase()</div>
         <tr class="frag"><td>איך יוצרים?</td><td>השמה רגילה בתוך הפעולה</td><td>המילה <code>global</code> + שם המשתנה</td></tr>
       </tbody>
     </table>
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">1</span><span><strong>מה זה <code>global</code>?</strong> מילת מפתח שכותבים כ<strong>שורה הראשונה בתוך הפעולה</strong>, לפני השימוש במשתנה: <code>global</code> ואז שם המשתנה.</span></li>
+      <li class="frag"><span class="ico">2</span><span><strong>מתי צריך אותה?</strong> רק כשרוצים <strong>לשנות</strong> משתנה גלובלי מתוך הפעולה. לקריאה בלבד (בלי שינוי) היא לא נדרשת.</span></li>
+      <li class="frag"><span class="ico">3</span><span><strong>איך משתמשים נכון?</strong> אחרי ה-<code>global</code> קוראים וכותבים לשם הגלובלי כרגיל, גם עם <code>+=</code> — בלי להגדיר אותו שוב כפרמטר ובלי <code>return</code>.</span></li>
+      <li class="frag"><span class="ico">4</span><span><strong>טעות נפוצה:</strong> לשכוח <code>global</code> — ההשמה יוצרת עותק מקומי חדש, ועם <code>+=</code> מתקבל <code>UnboundLocalError</code>.</span></li>
+    </ul>
     <p class="frag takeaway"><span class="tag">העתיקו למחברת</span>ברירת המחדל: כל משתנה שנוצר בתוך פעולה הוא מקומי. <code>global</code> הוא יוצא מן הכלל, לא ברירת המחדל.</p>
   </div>
 </section>
