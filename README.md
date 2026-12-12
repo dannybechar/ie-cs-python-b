@@ -22,7 +22,7 @@ See [`course-map.md`](course-map.md) for the unit-by-unit breakdown, the schedul
 
 - [Python A Review, lessons 1.0–2.3](units/u1-python-a-review) — ✅ approved (2/3: Lessons 1.0–1.1, 1.2–1.4); 🔶 Lessons 2.0–2.3 reworked to the Ministry materials, awaiting approval
 - [AI2 Year Opening, lessons 3.0–3.2](units/u2-ai2-year-opening) — 🔶 reworked to the Ministry materials, awaiting approval (2/2)
-- [Functions, lessons 4.1–4.6](units/u3-functions) — 🔶 reworked to the Ministry materials, awaiting approval (3/3)
+- [Functions, lessons 4.1–4.6](units/u3-functions) — 🔶 taught as one consolidated review deck (12 Dec 2026 decision); the 3 built lessons are superseded, kept for reference
 - [Bringing AI into Code (API), lessons 5.0–6.2](units/u4-api) — 🔶 reworked to the Ministry materials, awaiting approval (2/2)
 - [Strings, lessons 7.1–8.7](units/u5-strings) — 🔶 reworked to the Ministry materials, awaiting approval (4/4); Lessons 7.1–8.1 taught, Lessons 8.2–8.7 next (countdown edition ready)
 - [Advanced Language Model, lessons 10.0–11.3](units/u6-advanced-language-model) — 🔶 reworked to the Ministry materials (8 Nov 2026), awaiting approval; new decks pending

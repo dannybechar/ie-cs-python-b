@@ -9,12 +9,20 @@ Repository layout changed on 14 Nov 2026 (lessons/teacher/exercises/assessment p
 
 ## Where we are (12 Dec 2026)
 
+- **Update 12 Dec (teacher):** lessons 4.1–4.6 Functions are now taught as **one consolidated review session** from
+  `units/u3-functions/functions-review-slides-draft-he.html` — the **source of truth for this lesson** (parameters
+  and their order, `return` vs `print`/`None`, local vs global, `global`), still a draft being improved directly.
+  This replaces the previously built three-meeting plan (`u3/m1`–`u3/m3`, lessons L01–L03), which is now superseded
+  for teaching and kept only as archived reference — do not rebuild it or reconcile it against the review deck. This
+  frees two of the three functions meeting slots (P4, P5 in `course-map.md`); **what fills them is not yet decided**
+  — confirm with the teacher. See the unit [`README.md`](units/u3-functions/README.md) for the full status.
 - **Update 12 Dec (teacher):** P2 (loops-in-depth review + strings) was taught, **without Quiz Q1** — the teacher is
   folding that content into a single test in the first week of January, now set for **Tuesday 5 Jan 2027**. Quiz Q1
   as a standalone checkpoint is dropped; its material (loops `for i in range(len(st))` vs `for ch in st`, and the
   strings-block content it covered) rolls into the 5 Jan test instead. The exact relationship between this test and
   the plan's existing **Quiz Q2** (P5, 20 Dec) and **Test T1** (P8, 10 Jan) is not yet settled — confirm with the
-  teacher before relying on those rows. **Next up: the functions block, starting with Lessons 4.1–4.2 (`u3/m1`, P3).**
+  teacher before relying on those rows. **Next up: the functions block (lessons 4.1–4.6), as one consolidated review
+  session (`functions-review-slides-draft-he.html`, P3) — see the update above.**
 - **Update 28 Nov — P2 plan changed (teacher):** P2 (29 Nov) is now a full strings session, not strings+functions: a
   40-minute loops-in-depth review deck, then the strings quiz Q1 — **now 40 minutes too** (round 4, was 25; absorbs
   what used to be a separate practice block, so P2 is review(40) + quiz(40) with a short buffer, not review+practice+quiz).

@@ -10,7 +10,7 @@ Python B (Grade 8, AI + Python), in the order of the Ministry master table. Ever
 |---|---|---|---|---|---|---|---|
 | 1 | [Python A Review, lessons 1.0–2.3](units/u1-python-a-review/README.md) | 6 academic hours | planned | [plan](units/u1-python-a-review/unit-plan.md) | 3 lessons | [test sheets](units/u1-python-a-review/assessment) | 2 of 3 approved, rest awaiting approval |
 | 2 | [AI2 Year Opening, lessons 3.0–3.2](units/u2-ai2-year-opening/README.md) | 4 academic hours | planned | [plan](units/u2-ai2-year-opening/unit-plan.md) | 2 lessons | - | built, awaiting approval |
-| 3 | [Functions, lessons 4.1–4.6](units/u3-functions/README.md) | 6 academic hours | planned | [plan](units/u3-functions/unit-plan.md) | 3 lessons | - | built, awaiting approval |
+| 3 | [Functions, lessons 4.1–4.6](units/u3-functions/README.md) | 6 academic hours | planned | [plan](units/u3-functions/unit-plan.md) | 1 consolidated review deck (3 lessons superseded) | - | draft, being improved |
 | 4 | [Bringing AI into Code (API), lessons 5.0–6.2](units/u4-api/README.md) | 4 academic hours | planned | [plan](units/u4-api/unit-plan.md) | 2 lessons | - | built, awaiting approval |
 | 5 | [Strings, lessons 7.1–8.7](units/u5-strings/README.md) | 8 academic hours | planned | [plan](units/u5-strings/unit-plan.md) | 4 lessons | - | built, awaiting approval |
 | 6 | [Advanced Language Model, lessons 10.0–11.3](units/u6-advanced-language-model/README.md) | 6 academic hours | planned | [plan](units/u6-advanced-language-model/unit-plan.md) | 3 lessons | - | built, awaiting approval |
@@ -52,10 +52,11 @@ Python B (Grade 8, AI + Python), in the order of the Ministry master table. Ever
 
 ### [Functions, lessons 4.1–4.6](units/u3-functions/README.md)
 
-- Lessons 4.1–4.2 · Several Parameters and `return`: [md](units/u3-functions/lessons/L01-parameters-and-return.md) · [html](units/u3-functions/lessons/L01-parameters-and-return.html)
-- Lessons 4.4–4.5 · Practice — Returning Functions and Loops Inside Functions: [md](units/u3-functions/lessons/L02-returning-functions-practice.md) · [html](units/u3-functions/lessons/L02-returning-functions-practice.html)
-- Lessons 4.3, 4.6 · Local and Global Variables: [md](units/u3-functions/lessons/L03-local-and-global.md) · [html](units/u3-functions/lessons/L03-local-and-global.html)
-- Review deck (consolidated, for a class that already studied functions): [`functions-review-slides-draft-he.html`](units/u3-functions/functions-review-slides-draft-he.html) — draft, not yet teacher-reviewed
+**Taught as one consolidated session (teacher decision, 12 Dec 2026):** [`functions-review-slides-draft-he.html`](units/u3-functions/functions-review-slides-draft-he.html) — parameters and their order, `return` vs `print`/`None`, local vs global, `global`. Draft, still being improved; the three lessons below are superseded for teaching and kept only as archived background material.
+
+- *(superseded)* Lessons 4.1–4.2 · Several Parameters and `return`: [md](units/u3-functions/lessons/L01-parameters-and-return.md) · [html](units/u3-functions/lessons/L01-parameters-and-return.html)
+- *(superseded)* Lessons 4.4–4.5 · Practice — Returning Functions and Loops Inside Functions: [md](units/u3-functions/lessons/L02-returning-functions-practice.md) · [html](units/u3-functions/lessons/L02-returning-functions-practice.html)
+- *(superseded)* Lessons 4.3, 4.6 · Local and Global Variables: [md](units/u3-functions/lessons/L03-local-and-global.md) · [html](units/u3-functions/lessons/L03-local-and-global.html)
 
 ### [Bringing AI into Code (API), lessons 5.0–6.2](units/u4-api/README.md)
 

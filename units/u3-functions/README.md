@@ -1,6 +1,13 @@
 # Lessons 4.1–4.6 — Functions
 
-Python B, Grade 8 · 6 academic hours = 3 meetings = 270 minutes (90 theory / 180 practice, official master table). 3 lessons: the Hebrew lab brief is the lesson page, with a generated HTML deck beside it. Official scope: [`unit-strategy.md`](unit-strategy.md).
+Python B, Grade 8 · 6 academic hours (official master table). Official scope: [`unit-strategy.md`](unit-strategy.md).
+
+> **Teaching decision (12 Dec 2026):** the teacher now teaches lessons 4.1–4.6 as **one consolidated session** from
+> [`functions-review-slides-draft-he.html`](functions-review-slides-draft-he.html) — parameters and their order,
+> `return` vs `print`/`None`, local vs global, `global` — instead of the three-meeting plan below. That deck is the
+> **source of truth for this lesson**; the three lessons (`L01`–`L03`) are **superseded for teaching** and kept only
+> as archived background material, not to be rebuilt or reconciled against. The deck is a draft and will keep being
+> improved directly. What this frees at P4/P5 in `course-map.md` is **not yet decided** — confirm with the teacher.
 
 [Back to the ordered table of contents](../../CONTENTS.md) · [Repository home](../../README.md)
 
@@ -20,15 +27,21 @@ Python B, Grade 8 · 6 academic hours = 3 meetings = 270 minutes (90 theory / 18
 
 The unit's background paper (`background-paper.md`) is **not yet added**; it is to be supplied by the owner and copied in unchanged. Until then the official scope per topic is in [`unit-strategy.md`](unit-strategy.md) and the Ministry sources are indexed in [`docs/ministry-teaching-materials.md`](../../docs/ministry-teaching-materials.md). There are no anchors to link, so the statement table is omitted.
 
-## Lessons in teaching order
+## What is actually taught
 
-| # | Lesson (label · theme · Hebrew lab brief as `.md`, HTML deck, slide PDFs and worksheets) | Theory / practice min | Review status |
+**[`functions-review-slides-draft-he.html`](functions-review-slides-draft-he.html)** — a single consolidated,
+animated 10-slide deck covering lessons 4.1–4.6 (parameters and their order, `print` vs `return`/`None`, local vs
+global, `global`), with an activity slide after every couple of content slides. This is the **source of truth for
+the Functions lesson** (teacher decision, 12 Dec 2026) and is still a draft being improved directly — do not
+regenerate it from the Ministry materials or the lessons below.
+
+## Lessons in teaching order (superseded — archived background material, not taught)
+
+| # | Lesson (label · theme · Hebrew lab brief as `.md`, HTML deck, slide PDFs and worksheets) | Theory / practice min | Status |
 |---|---|---|---|
-| 1 | **Lessons 4.1–4.2**<br>Several Parameters and `return`<br>[md](lessons/L01-parameters-and-return.md) · [html](lessons/L01-parameters-and-return.html) · [slides PDF](lessons/L01-parameters-and-return/slides-he.pdf) | 45 / 45 | Built, awaiting approval |
-| 2 | **Lessons 4.4–4.5**<br>Practice — Returning Functions and Loops Inside Functions<br>[md](lessons/L02-returning-functions-practice.md) · [html](lessons/L02-returning-functions-practice.html) · [slides PDF](lessons/L02-returning-functions-practice/slides-he.pdf) | 0 / 90 | Built, awaiting approval |
-| 3 | **Lessons 4.3, 4.6**<br>Local and Global Variables<br>[md](lessons/L03-local-and-global.md) · [html](lessons/L03-local-and-global.html) · [slides PDF](lessons/L03-local-and-global/slides-he.pdf) | 45 / 45 | Built, awaiting approval |
-
-**Review deck (for a class that already studied functions):** [`functions-review-slides-draft-he.html`](functions-review-slides-draft-he.html) — a single consolidated, animated 10-slide deck covering Lessons 4.1–4.2 and 4.3, 4.6 (parameters and order, `print` vs `return`, local vs global, `global`), with an activity slide after every couple of content slides. Draft, not yet teacher-reviewed.
+| 1 | **Lessons 4.1–4.2**<br>Several Parameters and `return`<br>[md](lessons/L01-parameters-and-return.md) · [html](lessons/L01-parameters-and-return.html) · [slides PDF](lessons/L01-parameters-and-return/slides-he.pdf) | 45 / 45 | Superseded — kept for reference |
+| 2 | **Lessons 4.4–4.5**<br>Practice — Returning Functions and Loops Inside Functions<br>[md](lessons/L02-returning-functions-practice.md) · [html](lessons/L02-returning-functions-practice.html) · [slides PDF](lessons/L02-returning-functions-practice/slides-he.pdf) | 0 / 90 | Superseded — kept for reference |
+| 3 | **Lessons 4.3, 4.6**<br>Local and Global Variables<br>[md](lessons/L03-local-and-global.md) · [html](lessons/L03-local-and-global.html) · [slides PDF](lessons/L03-local-and-global/slides-he.pdf) | 45 / 45 | Superseded — kept for reference |
 
 The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-decks/`](../../tools/lesson-decks/README.md); they have not been reviewed by the teacher. GitHub shows `.html` as source: open a downloaded copy in a browser. Lesson folders `lessons/L<NN>-<slug>/` hold the PDFs (NotebookLM decks, live-lesson decks) and printable worksheets.
 
@@ -43,9 +56,11 @@ The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-de
 
 ## Status and open checks
 
-- 0 of 3 lessons approved by the teacher; the rest are built and awaiting approval.
+- **Teaching now goes through `functions-review-slides-draft-he.html` alone** (12 Dec 2026 decision); the 3 lessons
+  (`L01`–`L03`) and their notes/starters/solutions are superseded for teaching, kept only as archived reference.
+- The review deck is a draft, still being improved; not yet teacher-approved.
 - Background paper: not yet added. The anchor-link check cannot run for this unit until it exists.
-- HTML decks: generated from the lab briefs; not reviewed by the teacher. Layout was checked in a browser on a sample only.
+- HTML decks (L01–L03): generated from the lab briefs; not reviewed by the teacher. Layout was checked in a browser on a sample only.
 - File names inside the folders changed in the 14 Nov 2026 restructure; older notes use the flat `m<K>-…` names (map in [`units/README.md`](../README.md)).
 
 ## Detailed materials index

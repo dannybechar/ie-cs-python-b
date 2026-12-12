@@ -2,17 +2,24 @@
 
 [Back to the unit page](README.md) · [Table of contents](../../CONTENTS.md)
 
-**Hours:** 6 academic hours = 3 meetings = 270 minutes (90 theory / 180 practice, official master table).
+**Hours:** 6 academic hours (official master table), but **taught as one consolidated session** since 12 Dec 2026 — see below.
 
 **Official scope, topics, source pages and the meeting breakdown:** [`unit-strategy.md`](unit-strategy.md). Ministry sources: [`docs/ministry-teaching-materials.md`](../../docs/ministry-teaching-materials.md).
 
-## Lesson sequence
+## What is actually taught
+
+**Teaching decision (12 Dec 2026):** lessons 4.1–4.6 are taught as **one consolidated session** from
+[`functions-review-slides-draft-he.html`](functions-review-slides-draft-he.html) (parameters and their order,
+`return` vs `print`/`None`, local vs global, `global`) — the source of truth for this lesson. The lesson sequence
+below (`L01`–`L03`, originally 3 meetings) is **superseded for teaching** and kept only as archived reference.
+
+## Lesson sequence (superseded — archived, not taught)
 
 | # | Lesson | Theory / practice min | Lesson page | Teacher notes | Status |
 |---|---|---|---|---|---|
-| 1 | **Lessons 4.1–4.2** · Several Parameters and `return` | 45 / 45 | [md](lessons/L01-parameters-and-return.md) · [html](lessons/L01-parameters-and-return.html) | [notes](teacher/L01-parameters-and-return-notes.md) | Built, awaiting approval |
-| 2 | **Lessons 4.4–4.5** · Practice — Returning Functions and Loops Inside Functions | 0 / 90 | [md](lessons/L02-returning-functions-practice.md) · [html](lessons/L02-returning-functions-practice.html) | [notes](teacher/L02-returning-functions-practice-notes.md) | Built, awaiting approval |
-| 3 | **Lessons 4.3, 4.6** · Local and Global Variables | 45 / 45 | [md](lessons/L03-local-and-global.md) · [html](lessons/L03-local-and-global.html) | [notes](teacher/L03-local-and-global-notes.md) | Built, awaiting approval |
+| 1 | **Lessons 4.1–4.2** · Several Parameters and `return` | 45 / 45 | [md](lessons/L01-parameters-and-return.md) · [html](lessons/L01-parameters-and-return.html) | [notes](teacher/L01-parameters-and-return-notes.md) | Superseded — kept for reference |
+| 2 | **Lessons 4.4–4.5** · Practice — Returning Functions and Loops Inside Functions | 0 / 90 | [md](lessons/L02-returning-functions-practice.md) · [html](lessons/L02-returning-functions-practice.html) | [notes](teacher/L02-returning-functions-practice-notes.md) | Superseded — kept for reference |
+| 3 | **Lessons 4.3, 4.6** · Local and Global Variables | 45 / 45 | [md](lessons/L03-local-and-global.md) · [html](lessons/L03-local-and-global.html) | [notes](teacher/L03-local-and-global-notes.md) | Superseded — kept for reference |
 
 ## Stop lines
 

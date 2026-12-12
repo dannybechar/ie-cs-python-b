@@ -91,9 +91,9 @@ What the class has actually completed is in [`class-progress.md`](class-progress
 |---:|---|---|---|---|---|
 | P1 | 22 Nov 2026 | `u5/m4` Lessons 8.2–8.7 Strings: exam review of the מיקוד strings topics (5 slides) + 5-question lab, index vs content loops (completes the strings block) | — | ✅ | 22 Nov 2026 |
 | P2 | 29 Nov | 40-min loops-in-depth review (trace tables, explain+modify, one logical bug, a stepped `while` loop — 7 slides, none of them the quiz's own algorithms) | ~~Quiz Q1~~ dropped — content merges into the 5 Jan test (teacher, 12 Dec) | ✅ approved | 29 Nov 2026 (review only; quiz not given) |
-| P3 | 6 Dec | `u3/m1` Lessons 4.1–4.2 Functions: parameters and `return`, the four kinds | — | 🔶 | |
-| P4 | 13 Dec | `u3/m2` Lessons 4.4–4.5 Functions: returning functions, loops inside functions | — | 🔶 | |
-| P5 | 20 Dec | `u3/m3` Lessons 4.3, 4.6 trimmed + mixed functions/strings lab | Quiz Q2 (functions; relation to the 5 Jan test TBD) | 🔶 | |
+| P3 | 6 Dec | Lessons 4.1–4.6 Functions: one consolidated review deck (`functions-review-slides-draft-he.html` — parameters and order, `return` vs `print`/`None`, local vs global, `global`), replacing the `u3/m1`–`u3/m3` three-meeting plan (teacher, 12 Dec) | — | 🔶 draft | |
+| P4 | 13 Dec | Freed by the functions consolidation (teacher, 12 Dec) — content **not yet decided** | — | ❌ TBD | |
+| P5 | 20 Dec | Freed by the functions consolidation (teacher, 12 Dec) — content **not yet decided** | Quiz Q2 (functions; relation to the 5 Jan test and the freed slots TBD) | 🔶 | |
 | P6 | 27 Dec | `u4/m1` Lessons 5.0–5.2 API: the key, the call, prompts | — | 🔶 (live run with a key) | |
 | — | **Tue 5 Jan 2027** | **Test (loops + strings; absorbs the dropped Quiz Q1)** — not a regular Sunday meeting | **Test** | ⏳ build needed | |
 | P7 | 3 Jan 2027 | `u4/m2` Lessons 6.1–6.2 API: "Balanced Day" project | Quiz Q3 (API, prompts) | 🔶 | |
@@ -108,6 +108,14 @@ What the class has actually completed is in [`class-progress.md`](class-progress
 | P16 | 7 Mar | — | **Rehearsal R2** | ❌ | |
 | P17 | 14 Mar | R2 review, aids sheet, Q&A; no new material | — | ❌ | |
 | — | **Wed 17 Mar 2027** | **Mafmar exam** | | | |
+
+**12 Dec 2026 (teacher):** Lessons 4.1–4.6 Functions are now taught as **one consolidated review session** from
+[`units/u3-functions/functions-review-slides-draft-he.html`](units/u3-functions/functions-review-slides-draft-he.html)
+— the **source of truth for this lesson**, still a draft being improved directly — instead of the three built
+`u3/m1`–`u3/m3` meetings (`L01`–`L03`), which are superseded for teaching and kept only as archived reference. This
+frees P4 and P5 (previously the second and third functions meetings); **what replaces them there is not yet
+decided** — confirm with the teacher before building anything into those slots. See the unit
+[`README.md`](units/u3-functions/README.md) for the full status.
 
 **28 Nov 2026 reshuffle:** splitting a 40-minute loops review + 40-minute Quiz Q1 out of P2 (no longer sharing the
 meeting with Lessons 4.1–4.2) bumped functions and everything after it down by one Sunday. Absorbed by dropping the
@@ -131,9 +139,9 @@ One row per built meeting. Minutes come from the **Duration** and **Structure** 
 | 1 | `u1/m3` Lessons 2.0–2.3 Python A Review | 90 | 0 / 90 | Lab + Lab | [`L03-until-its-done-notes.md`](units/u1-python-a-review/teacher/L03-until-its-done-notes.md) | Reworked to Ministry 2.0, 2.1 and the loop-trap deck; unit checkpoint (`cubes_sum`); slides: superseded — pending new NotebookLM deck (prep folder ready, 20 slides, 90 min). |
 | 2 | `u2/m1` Lessons 3.0–3.1 AI2 Year Opening | 90 | 45 / 45 | 45 knowledge + 45 lab | [`L01-ai-or-not-notes.md`](units/u2-ai2-year-opening/teacher/L01-ai-or-not-notes.md) | Reworked to Ministry deck 3.1; classic Python greeting vs an AI greeting; slides: superseded — pending new NotebookLM deck (prep folder ready, 20 slides, 90 min). |
 | 2 | `u2/m2` Lessons 3.1–3.2 AI2 Year Opening | 90 | 45 / 45 | 45 knowledge + 45 lab | [`L02-quick-draw-notes.md`](units/u2-ai2-year-opening/teacher/L02-quick-draw-notes.md) | Reworked to Ministry deck 3.1 and worksheet 3.2 (Quick, Draw!, data, bias); slides: superseded — pending new NotebookLM deck (prep folder ready, 20 slides, 90 min). |
-| 3 | `u3/m1` Lessons 4.1–4.2 Functions | 90 | 45 / 45 | 45 knowledge + 45 lab | [`L01-parameters-and-return-notes.md`](units/u3-functions/teacher/L01-parameters-and-return-notes.md) | Reworked to Ministry 4.1, 4.2; slides: superseded — pending new NotebookLM deck (prep folder ready, 20 slides, 90 min). |
-| 3 | `u3/m2` Lessons 4.4–4.5 Functions | 90 | 0 / 90 | Lab + Lab | [`L02-returning-functions-practice-notes.md`](units/u3-functions/teacher/L02-returning-functions-practice-notes.md) | Reworked to Ministry 4.2, 4.4, 4.5; slides: superseded — pending new NotebookLM deck (prep folder ready, 16 slides, 90 min). |
-| 3 | `u3/m3` Lessons 4.3, 4.6 Functions | 90 | 45 / 45 | 45 knowledge + 45 lab | [`L03-local-and-global-notes.md`](units/u3-functions/teacher/L03-local-and-global-notes.md) | Reworked to Ministry 4.3, 4.5, 4.6; `global` is taught; unit checkpoint; slides: superseded — pending new NotebookLM deck (prep folder ready, 20 slides, 90 min). |
+| 3 | `u3/m1` Lessons 4.1–4.2 Functions | 90 | 45 / 45 | 45 knowledge + 45 lab | [`L01-parameters-and-return-notes.md`](units/u3-functions/teacher/L01-parameters-and-return-notes.md) | Reworked to Ministry 4.1, 4.2; slides: superseded — pending new NotebookLM deck (prep folder ready, 20 slides, 90 min). **Superseded for teaching (12 Dec 2026):** not taught — see the P3 note above and the unit README. |
+| 3 | `u3/m2` Lessons 4.4–4.5 Functions | 90 | 0 / 90 | Lab + Lab | [`L02-returning-functions-practice-notes.md`](units/u3-functions/teacher/L02-returning-functions-practice-notes.md) | Reworked to Ministry 4.2, 4.4, 4.5; slides: superseded — pending new NotebookLM deck (prep folder ready, 16 slides, 90 min). **Superseded for teaching (12 Dec 2026):** not taught — see the P3 note above and the unit README. |
+| 3 | `u3/m3` Lessons 4.3, 4.6 Functions | 90 | 45 / 45 | 45 knowledge + 45 lab | [`L03-local-and-global-notes.md`](units/u3-functions/teacher/L03-local-and-global-notes.md) | Reworked to Ministry 4.3, 4.5, 4.6; `global` is taught; unit checkpoint; slides: superseded — pending new NotebookLM deck (prep folder ready, 20 slides, 90 min). **Superseded for teaching (12 Dec 2026):** not taught — see the P3 note above and the unit README. |
 | 4 | `u4/m1` Lessons 5.0–5.2 Bringing AI into Code (API) | 90 | 45 / 45 | 45 knowledge + 45 lab | [`L01-the-gemini-call-notes.md`](units/u4-api/teacher/L01-the-gemini-call-notes.md) | Reworked to Ministry 5.0–5.2 (Gemini); classroom stand-in `ask_the_ai()`; needs a live run with a real key; slides: superseded — pending new NotebookLM deck (prep folder ready, 20 slides, 90 min). |
 | 4 | `u4/m2` Lessons 6.1–6.2 Bringing AI into Code (API) | 90 | 0 / 90 | Lab + Lab | [`L02-balanced-day-notes.md`](units/u4-api/teacher/L02-balanced-day-notes.md) | Reworked to Ministry 6.1, 6.2 ("Balanced Day"); unit checkpoint; stand-in for verification; slides: superseded — pending new NotebookLM deck (prep folder ready, 17 slides, 90 min). |
 | 5 | `u5/m1` Lesson 7.1 Strings | 90 | 45 / 45 | 45 knowledge + 45 lab | [`L01-a-string-is-a-sequence-notes.md`](units/u5-strings/teacher/L01-a-string-is-a-sequence-notes.md) | Reworked to Ministry 7.1, 7.2; slides: superseded — pending new NotebookLM deck (prep folder ready, 20 slides, 90 min). **Live-lesson edition** prepared 6 Nov 2026 for the 45-minute frontal part: one problem ("Robot ID Card", six stages with `while`/`for` loops), a 20-slide deck built directly as a PDF ([`live-slides-he.pdf`](units/u5-strings/lessons/L01-a-string-is-a-sequence/live-slides-he.pdf), 54 minutes — the lab part is shorter, ~35), problem text ([`L01-a-string-is-a-sequence-live-problem-he.md`](units/u5-strings/teacher/L01-a-string-is-a-sequence-live-problem-he.md)), full solution and five cumulative demo files (`Live_Step1`–`Live_Step5`); NotebookLM prep folder `unit5-m1-live-slides` also ready. |

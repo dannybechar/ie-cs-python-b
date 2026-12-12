@@ -9,6 +9,13 @@ Framing: [`../../docs/annual-strategy.md`](../../docs/annual-strategy.md).
 The first version (codex decks, no `global`, no exam questions) is replaced; its three slide decks are kept in the folder
 but are superseded until new NotebookLM decks are made.
 
+**Teaching decision (12 Dec 2026):** the teacher now teaches lessons 4.1–4.6 as **one consolidated session** from
+`functions-review-slides-draft-he.html` (see the unit [`README.md`](README.md)), not the three meetings below. The
+meeting-by-meeting plan below stays as the **official-scope reference** (Ministry goals, hours, topic breakdown) and
+documents what `L01`–`L03` were built for, but those three lessons are **not what is taught** — do not rebuild or
+reconcile them against the review deck. The freed time (previously 2 of the 3 meetings) is **not yet reallocated** —
+confirm with the teacher before planning anything into it.
+
 ## Official topics and hours
 
 Unit totals from the master table (2 theory / 4 practice). The chapter's own table (p. 11) splits differently —
