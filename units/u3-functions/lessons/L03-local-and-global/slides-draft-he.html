@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעורים 4.3, 4.6 – פעולות · משתנה מקומי ומשתנה גלובלי</title>
+<style>
+:root{
+  --ink:#111827; --muted:#6b7280; --line:#e5e7eb; --card:#ffffff; --bg:#f9fafb;
+  --accent:#2563eb; --accent-soft:#eff6ff;
+  --true-bg:#ecfdf5; --true-fg:#047857; --true-line:#a7f3d0;
+  --false-bg:#fef2f2; --false-fg:#b91c1c; --false-line:#fecaca;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:20px/1.55 "Segoe UI","Heebo",Arial,sans-serif}
+.deck{display:flex;flex-direction:column;height:100%}
+main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:18px}
+.stage{position:relative;width:100%;max-width:1100px;aspect-ratio:16/9}
+.slide{position:absolute;inset:0;background:var(--card);border:1px solid var(--line);border-radius:12px;
+  box-shadow:0 1px 3px rgba(17,24,39,.06);overflow:hidden;display:flex;flex-direction:column;
+  opacity:0;pointer-events:none;transition:opacity .3s ease}
+.slide.on{opacity:1;pointer-events:auto}
+
+.banner{flex:0 0 auto;padding:26px 42px 14px;border-bottom:3px solid var(--accent)}
+.banner h2{margin:0;font-size:1.7em;font-weight:800;color:var(--ink);text-align:start}
+
+.body{flex:1;min-height:0;padding:14px 46px 10px;overflow:auto;display:flex;flex-direction:column;gap:.5em}
+.body p{margin:.35em 0}
+.body ul{margin:.3em 0;padding-inline-start:1.3em}
+.body li{margin:.35em 0}
+
+.slide.title{justify-content:center;align-items:flex-start;text-align:start;padding:0 56px}
+.title-inner{max-width:88%}
+.title-inner .unit{font-size:1.05em;font-weight:700;color:var(--accent);margin:0 0 .3em}
+.title-inner h1{font-size:2.6em;margin:0 0 .25em;font-weight:900;line-height:1.1;color:var(--ink)}
+.title-inner .sub{font-size:1.1em;font-weight:600;color:var(--muted)}
+
+table{border-collapse:collapse;width:100%;margin:.3em 0}
+table.compact th,table.compact td{padding:3px 12px}
+th,td{border:1px solid var(--line);padding:6px 12px;text-align:center;unicode-bidi:plaintext}
+th{background:#f3f4f6;color:var(--ink);font-weight:700;border-bottom:2px solid var(--accent)}
+tr:nth-child(even) td{background:#fafafa}
+code{direction:ltr;unicode-bidi:isolate;background:#f3f4f6;border-radius:4px;padding:1px 6px;
+  font-family:Consolas,"Courier New",monospace;display:inline-block}
+.codebox{direction:ltr;text-align:left;unicode-bidi:isolate;border:1px solid var(--line);
+  border-radius:10px;padding:14px 20px;background:#f9fafb;font-family:Consolas,"Courier New",monospace;
+  font-size:.95em;margin:.3em 0;white-space:pre}
+
+.pill{display:inline-block;border-radius:999px;padding:1px 13px;font-weight:700;font-size:.9em;border:1px solid transparent}
+.pill.true{background:var(--true-bg);color:var(--true-fg);border-color:var(--true-line)}
+.pill.false{background:var(--false-bg);color:var(--false-fg);border-color:var(--false-line)}
+.pill.neutral{background:#f3f4f6;color:var(--ink);border-color:var(--line)}
+
+.goal-list{list-style:none;padding:0;margin:.4em 0;display:flex;flex-direction:column;gap:.5em}
+.goal-list li{display:flex;align-items:center;gap:12px}
+.goal-list .ico{flex:0 0 auto;width:34px;height:34px;border-radius:8px;background:var(--accent-soft);color:var(--accent);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8em}
+
+.taskbar{flex:0 0 auto;padding:10px 42px;color:var(--accent);font-weight:700;font-size:.85em;
+  background:var(--accent-soft);border-top:1px solid var(--line);display:flex;gap:1.5em;align-items:center;justify-content:flex-end}
+
+.cards{display:flex;gap:14px;flex:1}
+.card{flex:1;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card);display:flex;flex-direction:column;gap:.3em}
+.card h3{margin:0;font-size:1.02em;color:var(--ink);text-align:center}
+
+.takeaway{border:1px solid var(--accent);background:var(--accent-soft);border-radius:10px;padding:10px 16px;margin:.3em 0}
+.takeaway .tag{display:inline-block;font-size:.75em;font-weight:800;color:var(--accent);background:#fff;
+  border:1px solid var(--accent);border-radius:999px;padding:1px 10px;margin-inline-end:8px;vertical-align:middle}
+
+.carousel{flex:1;min-height:0;display:flex;flex-direction:column}
+.ex-counter{font-size:.8em;color:var(--muted);font-weight:700;margin:.2em 0}
+.carousel .example{display:none}
+.carousel .example.shown{display:block}
+.out{direction:ltr;text-align:left;unicode-bidi:isolate;border:1px solid var(--line);border-inline-start:3px solid var(--accent);
+  border-radius:8px;padding:8px 16px;background:#fff;font-size:.95em;margin:.3em 0}
+.bullet{font-size:.9em;color:var(--muted);margin:.3em 0}
+
+.big-reveal{display:inline-block;font-size:2em;font-weight:900;padding:3px 28px;border-radius:16px;margin:.1em 0}
+.big-reveal.true{background:var(--true-bg);color:var(--true-fg);border:2px solid var(--true-line)}
+.big-reveal.false{background:var(--false-bg);color:var(--false-fg);border:2px solid var(--false-line)}
+.big-reveal.neutral{background:#f3f4f6;color:var(--ink);border:2px solid var(--line)}
+.frag.big-reveal{opacity:0;transform:scale(.4);transition:opacity .4s ease,transform .4s cubic-bezier(.34,1.56,.64,1)}
+.frag.big-reveal.shown{opacity:1;transform:scale(1)}
+
+.qa{margin:.3em 0}
+.qa .hint{color:var(--muted);font-size:.8em;font-style:italic}
+.qa.revealed .hint{display:none}
+
+.preset-picker{display:flex;gap:10px;justify-content:center;margin:.2em 0}
+.preset-picker button{font:inherit;font-size:.88em;padding:4px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-weight:700}
+.preset-picker button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+.frag{opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease}
+.frag.shown{opacity:1;transform:none}
+
+nav{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 16px;border-top:1px solid var(--line);background:var(--card)}
+button{font:inherit;padding:8px 20px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-weight:600}
+button:hover{border-color:var(--accent);color:var(--accent)}
+#pos{min-width:5.5em;text-align:center;color:var(--muted);direction:ltr;unicode-bidi:isolate;font-weight:600}
+#hint{font-size:.8em;color:var(--muted)}
+
+@media (prefers-color-scheme:dark){
+  :root{
+    --ink:#e5e7eb; --muted:#9ca3af; --line:#374151; --card:#1f2937; --bg:#111827;
+    --accent:#60a5fa; --accent-soft:#1e3a5f;
+    --true-bg:#064e3b; --true-fg:#6ee7b7; --true-line:#065f46;
+    --false-bg:#7f1d1d; --false-fg:#fca5a5; --false-line:#991b1b;
+  }
+  code,.codebox{background:#111827}
+  th{background:#374151}
+  tr:nth-child(even) td{background:#1b2130}
+  .pill.neutral{background:#374151;color:var(--ink)}
+  .big-reveal.neutral{background:#374151}
+}
+
+@media (max-height:800px) and (min-width:761px){
+  body{font-size:17px}
+  .banner{padding:18px 42px 10px}
+  .body{padding:10px 46px 8px}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .stage{aspect-ratio:auto;min-height:80vh}
+  .banner{padding:18px 22px 12px}
+  .banner h2{font-size:1.4em}
+  .body{padding:10px 22px}
+  .slide.title{padding:0 24px}
+  .title-inner h1{font-size:2em}
+  .cards{flex-direction:column}
+}
+@media print{
+  html,body{height:auto;background:#fff}
+  nav{display:none}
+  .deck,main{display:block;padding:0}
+  .stage{position:static;aspect-ratio:auto}
+  .slide{position:static!important;opacity:1!important;width:100%;box-shadow:none;border:1px solid #ccc;
+    page-break-after:always;break-after:page;margin-bottom:12px}
+  .slide:last-child{page-break-after:auto}
+  .frag{opacity:1!important;transform:none!important}
+  .qa .hint{display:none}
+  .carousel .example{display:block!important;margin-bottom:10px}
+  .preset-picker{display:none}
+}
+</style>
+</head>
+<body>
+<div class="deck">
+<main>
+<div class="stage">
+
+<section class="slide title on">
+  <div class="title-inner">
+    <p class="unit">שיעורים 4.3, 4.6 – פעולות</p>
+    <h1>משתנה מקומי ומשתנה גלובלי</h1>
+    <p class="sub">מי יכול לגשת למי · המילה השמורה <code>global</code></p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>הצביעו: מה יקרה?</h2></div>
+  <div class="body">
+    <div class="codebox">def average_grade(grade1, grade2):
+    return (grade1 + grade2) / 2
+
+
+avg = average_grade(85, 95)
+print("Average:", avg)
+print(grade1)</div>
+    <p class="frag" style="text-align:center;color:var(--muted);font-size:.9em"><code>grade1</code> ו-<code>grade2</code> שימשו בתוך הפעולה <code>average_grade</code>. האם השורה האחרונה, <code>print(grade1)</code>, תעבוד?</p>
+    <p class="frag" style="text-align:center;font-weight:700">הצביעו: כן / לא — ואז נבדוק יחד.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>תזכורת</h2></div>
+  <div class="body">
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">,</span><span>פעולה יכולה לקבל כמה פרמטרים, שמתאימים לארגומנטים <strong>לפי הסדר</strong></span></li>
+      <li class="frag"><span class="ico">↩</span><span><code>return</code> שולחת ערך חזרה לשורה שזימנה את הפעולה; בלי <code>return</code> מתקבל <code>None</code></span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>מה נלמד בשיעור?</h2></div>
+  <div class="body">
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">🏠</span><span>משתנה שנוצר <strong>בתוך</strong> פעולה חי רק כל עוד היא רצה — משתנה <strong>מקומי</strong></span></li>
+      <li class="frag"><span class="ico">🌐</span><span>משתנה שמוגדר <strong>מחוץ</strong> לכל הפעולות, ואיך משנים אותו מבפנים בעזרת <code>global</code></span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>משתנה מקומי בתוך פעולה</h2></div>
+  <div class="body">
+    <div class="codebox">def print_square(num):
+    result = num ** 2
+    print("The square is:", result)
+
+
+print_square(4)</div>
+    <p class="frag out">→ <code>The square is: 16</code></p>
+    <p class="frag takeaway"><span class="tag">העתיקו למחברת</span>המשתנה <code>result</code> נוצר בתוך הפעולה <code>print_square</code>, ואפשר להשתמש בו רק כאן — בתוך הפעולה עצמה.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>כתבו במחברת — נחשו</h2></div>
+  <div class="body">
+    <div class="qa">
+      <p class="q">מה יקרה אם נוסיף בסוף התכנית, מחוץ לפעולה, שורה נוספת: <code>print(result)</code>?</p>
+      <p class="frag a hint">(רמז: מי מכיר את <code>result</code>?)</p>
+      <p class="frag a">← <code>NameError: name 'result' is not defined</code></p>
+    </div>
+  </div>
+  <div class="taskbar"><span>⏱ 2 דקות · כתבו במחברת, ואז נבדוק יחד</span></div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>לכל פעולה יש עולם משלה</h2></div>
+  <div class="body">
+    <div class="carousel">
+      <div class="ex-counter">דוגמה <span id="exn1">1</span> / 2</div>
+      <div class="example shown">
+        <div class="codebox">def print_square(num):
+    result = num ** 2
+    print("Square result:", result)
+
+
+print_square(3)</div>
+        <p class="frag out">→ <code>Square result: 9</code></p>
+      </div>
+      <div class="example">
+        <div class="codebox">def print_cube(num):
+    result = num ** 3
+    print("Cube result:", result)
+
+
+print_cube(2)</div>
+        <p class="frag out">→ <code>Cube result: 8</code></p>
+        <p class="frag bullet">לשתי הפעולות יש משתנה מקומי בשם <code>result</code> — אבל אין ביניהן שום קשר, כל אחת רואה רק את שלה.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>כתבו במחברת — <code>print_double</code></h2></div>
+  <div class="body">
+    <p style="text-align:center">כתבו פעולה בשם <code>print_double</code> המקבלת פרמטר <code>num</code>; בתוכה, משתנה מקומי <code>doubled</code> מקבל את הערך <code>num * 2</code> ומודפס.</p>
+    <div class="qa">
+      <p class="q">בדקו עם <code>print_double(5)</code> — מה צריך להידפס?</p>
+      <p class="frag a">← <code>Doubled number is: 10</code></p>
+    </div>
+  </div>
+  <div class="taskbar"><span>⏱ 3 דקות, בזוגות · אחר כך נבדוק יחד</span></div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>עכשיו: משתנה שחי <u>מחוץ</u> לכל פעולה</h2></div>
+  <div class="body">
+    <p class="frag" style="text-align:center">משתנה שמוגדר בחלק הראשי של התוכנית, מחוץ לכל פעולה, נקרא <strong>משתנה גלובלי</strong>.</p>
+    <p class="frag" style="text-align:center">כל הפעולות בתוכנית יכולות <strong>לקרוא</strong> ממנו — אבל מה קורה כששואלים אותו לא רק לקרוא, אלא גם לשנות?</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>משתנה גלובלי</h2></div>
+  <div class="body">
+    <div class="codebox">score = 0
+
+
+def print_score():
+    print("Current score:", score)
+
+
+print_score()</div>
+    <p class="frag out">→ <code>Current score: 0</code></p>
+    <p class="frag takeaway"><span class="tag">העתיקו למחברת</span><code>score</code> מוגדר מחוץ לכל פעולה — ולכן גלובלי. <strong>קריאה</strong> ממנו בתוך פעולה לא דורשת כלום.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>כתבו במחברת — נחשו: מה משתנים שני ה-<code>print</code>?</h2></div>
+  <div class="body">
+    <div class="codebox">score = 0
+
+
+def change_score():
+    score = 100
+    print("Inside the function:", score)
+
+
+change_score()
+print("Outside the function:", score)</div>
+    <div class="qa" style="margin-top:.3em">
+      <p class="q">מה ידפיסו שתי השורות?</p>
+      <p class="frag a hint">(רמז: מה קורה ל-<code>score</code> כש"משנים" אותו בתוך הפעולה?)</p>
+      <p class="frag a">← <code>Inside the function: 100</code><br>← <code>Outside the function: 0</code></p>
+    </div>
+  </div>
+  <div class="taskbar"><span>⏱ 2 דקות · כתבו במחברת, ואז נבדוק יחד</span></div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>למה <code>score</code> מבחוץ לא השתנה?</h2></div>
+  <div class="body">
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">#</span><span>ברגע שכתבנו בתוך הפעולה <code>score = 100</code>, פייתון יצרה <strong>משתנה מקומי חדש</strong> בשם <code>score</code></span></li>
+      <li class="frag"><span class="ico">≠</span><span>המשתנה המקומי הזה <strong>שונה</strong> לגמרי מה-<code>score</code> הגלובלי שמחוץ לפעולה</span></li>
+      <li class="frag"><span class="ico">#</span><span>לכן השינוי קרה רק "בפנים", בתוך הפעולה, וה-<code>score</code> החיצוני (הגלובלי) נשאר כשהיה</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>התיקון: המילה השמורה <code>global</code></h2></div>
+  <div class="body">
+    <p class="frag" style="text-align:center;color:var(--muted);font-size:.9em">בדקו בעצמכם: לחצו על הכפתורים והשוו בין הגרסה בלי <code>global</code> לגרסה איתה.</p>
+    <div class="preset-picker" data-group="globalDemo">
+      <button type="button" data-val="without" class="active">בלי global</button>
+      <button type="button" data-val="with">עם global</button>
+    </div>
+    <div class="codebox" id="globalDemoCode">score = 0
+
+
+def change_score():
+    score = 100
+    print("Inside the function:", score)
+
+
+change_score()
+print("Outside the function:", score)</div>
+    <p style="text-align:center;direction:ltr;unicode-bidi:isolate">Inside: <span id="globalDemoIn" class="pill false">100</span> &nbsp;&nbsp; Outside: <span id="globalDemoOut" class="pill false">0</span></p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2><code>global</code> — "זה אותו המשתנה מבחוץ"</h2></div>
+  <div class="body">
+    <p class="takeaway"><span class="tag">העתיקו למחברת</span>כדי לשנות משתנה <strong>global</strong> בתוך פעולה, חייבים להכריז עליו <code>global</code> בשורה הראשונה של הפעולה.</p>
+    <div class="codebox">score = 0
+
+
+def change_score():
+    global score
+    score = 100
+    print("Inside the function:", score)
+
+
+change_score()
+print("Outside the function:", score)</div>
+    <p class="frag out">→ <code>Inside the function: 100</code><br>→ <code>Outside the function: 100</code></p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>שימו לב — טעות נפוצה: שכחתי <code>global</code> לגמרי</h2></div>
+  <div class="body">
+    <div class="codebox">counter = 0
+
+
+def increase():
+    counter = counter + 1
+
+
+increase()
+print(counter)</div>
+    <p class="frag" style="text-align:center;color:var(--muted);font-size:.9em">כאן אפילו לא ניסינו לקרוא ל-<code>counter</code> לפני שהגדרנו אותו — אז למה זה נכשל?</p>
+    <p class="frag" style="text-align:center"><span class="big-reveal neutral" style="font-size:1.3em">UnboundLocalError</span></p>
+    <p class="frag bullet" style="text-align:center">פייתון מחליטה כבר מראש שהשורה <code>counter = counter + 1</code> הופכת את <code>counter</code> למשתנה מקומי בתוך הפעולה — ואז הצד הימני של ה-<code>=</code> מנסה לקרוא משתנה מקומי שעדיין אין לו ערך.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>טבלת השוואה: מקומי מול גלובלי</h2></div>
+  <div class="body">
+    <table class="compact">
+      <thead><tr><th></th><th>משתנה local</th><th>משתנה global</th></tr></thead>
+      <tbody>
+        <tr class="frag"><td><strong>איפה מוגדר</strong></td><td>בתוך הפעולה</td><td>מחוץ לכל הפעולות</td></tr>
+        <tr class="frag"><td><strong>מי יכול לגשת</strong></td><td>רק הפעולה עצמה</td><td>כל הפעולות בתוכנית</td></tr>
+        <tr class="frag"><td><strong>מתי נעלם</strong></td><td>כשהפעולה מסתיימת</td><td>כשהתוכנית מסתיימת</td></tr>
+        <tr class="frag"><td><strong>איך משנים בתוך פעולה</strong></td><td>בהשמה רגילה (<code>=</code>)</td><td>צריך את המילה <code>global</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>סיכום</h2></div>
+  <div class="body">
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">🏠</span><span>משתנה מקומי נוצר בתוך פעולה וקיים רק בזמן ריצת הפעולה</span></li>
+      <li class="frag"><span class="ico">🌐</span><span>משתנה גלובלי מוגדר מחוץ לפעולות, וכל הפעולות בתוכנית יכולות לקרוא אותו</span></li>
+      <li class="frag"><span class="ico">global</span><span>כדי לשנות משתנה גלובלי בתוך פעולה, חייבים להכריז עליו <code>global</code> בתחילת הפעולה</span></li>
+      <li class="frag"><span class="ico">⚑</span><span><code>global</code> מאפשר לכמה פעולות, ואפילו ללולאה, לעדכן יחד משתנה משותף אחד</span></li>
+    </ul>
+    <p class="frag" style="text-align:center;color:var(--muted);font-size:.9em">בחלק המעשי: נתרגל עם <code>add_bonus</code>, ובנקודת הבקרה — קמפיין תרומות עם שני משתנים גלובליים.</p>
+  </div>
+</section>
+
+</div>
+</main>
+<nav><button id="prev" type="button">הקודם</button><span id="pos"></span><span id="hint">רווח / ← להמשך</span><button id="next" type="button">הבא</button></nav>
+</div>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')),i=0,pos=document.getElementById('pos');
+
+  function frags(el){ return [].slice.call(el.querySelectorAll('.frag')); }
+
+  function examples(slide){
+    var c = slide.querySelector('.carousel');
+    return c ? [].slice.call(c.querySelectorAll('.example')) : null;
+  }
+
+  function updateExCounter(slide, idx){
+    var n = slide.querySelector('.ex-counter span');
+    if(n) n.textContent = idx+1;
+  }
+
+  function setFragState(el, shown){
+    el.classList.toggle('shown', shown);
+    var qa = el.closest ? el.closest('.qa') : null;
+    if(qa) qa.classList.toggle('revealed', shown);
+  }
+
+  function enter(n, revealAll){
+    i = Math.max(0, Math.min(slides.length-1, n));
+    slides.forEach(function(e,k){ e.classList.toggle('on', k===i); });
+    var exs = examples(slides[i]);
+    if(exs){
+      var exIndex = revealAll ? exs.length-1 : 0;
+      exs.forEach(function(ex,k){ ex.classList.toggle('shown', k===exIndex); });
+      var efs = frags(exs[exIndex]);
+      var estep = revealAll ? efs.length : 0;
+      efs.forEach(function(f,k){ setFragState(f, k<estep); });
+      slides[i].dataset.exIndex = exIndex;
+      slides[i].dataset.exStep = estep;
+      updateExCounter(slides[i], exIndex);
+    } else {
+      var fs = frags(slides[i]);
+      var step = revealAll ? fs.length : 0;
+      slides[i].dataset.step = step;
+      fs.forEach(function(f,k){ setFragState(f, k<step); });
+    }
+    pos.textContent=(i+1)+' / '+slides.length;
+    try{ history.replaceState(null,'','#'+(i+1)); }catch(e){}
+  }
+
+  function advance(){
+    var exs = examples(slides[i]);
+    if(exs){
+      var exIndex = parseInt(slides[i].dataset.exIndex||'0',10);
+      var exStep = parseInt(slides[i].dataset.exStep||'0',10);
+      var efs = frags(exs[exIndex]);
+      if(exStep < efs.length){
+        setFragState(efs[exStep], true);
+        slides[i].dataset.exStep = exStep+1;
+      } else if(exIndex < exs.length-1){
+        exs[exIndex].classList.remove('shown');
+        exIndex++;
+        exs[exIndex].classList.add('shown');
+        frags(exs[exIndex]).forEach(function(f){ setFragState(f, false); });
+        slides[i].dataset.exIndex = exIndex;
+        slides[i].dataset.exStep = 0;
+        updateExCounter(slides[i], exIndex);
+      } else {
+        enter(i+1, false);
+      }
+      return;
+    }
+    var fs = frags(slides[i]);
+    var step = parseInt(slides[i].dataset.step||'0',10);
+    if(step < fs.length){
+      setFragState(fs[step], true);
+      slides[i].dataset.step = step+1;
+    } else {
+      enter(i+1, false);
+    }
+  }
+
+  function back(){
+    var exs = examples(slides[i]);
+    if(exs){
+      var exIndex = parseInt(slides[i].dataset.exIndex||'0',10);
+      var exStep = parseInt(slides[i].dataset.exStep||'0',10);
+      if(exStep > 0){
+        var efs = frags(exs[exIndex]);
+        setFragState(efs[exStep-1], false);
+        slides[i].dataset.exStep = exStep-1;
+      } else if(exIndex > 0){
+        exs[exIndex].classList.remove('shown');
+        exIndex--;
+        exs[exIndex].classList.add('shown');
+        var efs2 = frags(exs[exIndex]);
+        efs2.forEach(function(f){ setFragState(f, true); });
+        slides[i].dataset.exIndex = exIndex;
+        slides[i].dataset.exStep = efs2.length;
+        updateExCounter(slides[i], exIndex);
+      } else {
+        enter(i-1, true);
+      }
+      return;
+    }
+    var fs = frags(slides[i]);
+    var step = parseInt(slides[i].dataset.step||'0',10);
+    if(step > 0){
+      setFragState(fs[step-1], false);
+      slides[i].dataset.step = step-1;
+    } else {
+      enter(i-1, true);
+    }
+  }
+
+  document.getElementById('next').onclick = advance;
+  document.getElementById('prev').onclick = back;
+  document.addEventListener('keydown', function(e){
+    if(e.target && e.target.closest && e.target.closest('.preset-picker')) return;
+    var k=e.key;
+    if(k==='ArrowLeft'||k===' '||k==='PageDown'){ e.preventDefault(); advance(); }
+    else if(k==='ArrowRight'||k==='PageUp'){ e.preventDefault(); back(); }
+  });
+
+  var h=parseInt((location.hash||'').slice(1),10);
+  enter(h>0?h-1:0, false);
+})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll('.preset-picker[data-group="globalDemo"]').forEach(function(w){
+    var btns = [].slice.call(w.querySelectorAll('button'));
+    var codeEl = document.getElementById('globalDemoCode');
+    var inEl = document.getElementById('globalDemoIn');
+    var outEl = document.getElementById('globalDemoOut');
+    var DATA = {
+      without: {
+        code:'score = 0\n\n\ndef change_score():\n    score = 100\n    print("Inside the function:", score)\n\n\nchange_score()\nprint("Outside the function:", score)',
+        out:'0', cls:'false'
+      },
+      with: {
+        code:'score = 0\n\n\ndef change_score():\n    global score\n    score = 100\n    print("Inside the function:", score)\n\n\nchange_score()\nprint("Outside the function:", score)',
+        out:'100', cls:'true'
+      }
+    };
+    function apply(val){
+      btns.forEach(function(b){ b.classList.toggle('active', b.dataset.val===val); });
+      var d = DATA[val];
+      codeEl.textContent = d.code;
+      inEl.textContent = '100';
+      inEl.classList.remove('true','false');
+      inEl.classList.add('true');
+      outEl.textContent = d.out;
+      outEl.classList.remove('true','false');
+      outEl.classList.add(d.cls);
+    }
+    btns.forEach(function(b){ b.addEventListener('click', function(){ apply(b.dataset.val); }); });
+  });
+})();
+</script>
+</body>
+</html>

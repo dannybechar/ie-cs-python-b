@@ -52,9 +52,9 @@ Python B (Grade 8, AI + Python), in the order of the Ministry master table. Ever
 
 ### [Functions, lessons 4.1–4.6](units/u3-functions/README.md)
 
-- Lessons 4.1–4.2 · Several Parameters and `return`: [md](units/u3-functions/lessons/L01-parameters-and-return.md) · [html](units/u3-functions/lessons/L01-parameters-and-return.html)
+- Lessons 4.1–4.2 · Several Parameters and `return`: [md](units/u3-functions/lessons/L01-parameters-and-return.md) · [html](units/u3-functions/lessons/L01-parameters-and-return.html) · [hand-built deck (draft)](units/u3-functions/lessons/L01-parameters-and-return/slides-draft-he.html)
 - Lessons 4.4–4.5 · Practice — Returning Functions and Loops Inside Functions: [md](units/u3-functions/lessons/L02-returning-functions-practice.md) · [html](units/u3-functions/lessons/L02-returning-functions-practice.html)
-- Lessons 4.3, 4.6 · Local and Global Variables: [md](units/u3-functions/lessons/L03-local-and-global.md) · [html](units/u3-functions/lessons/L03-local-and-global.html)
+- Lessons 4.3, 4.6 · Local and Global Variables: [md](units/u3-functions/lessons/L03-local-and-global.md) · [html](units/u3-functions/lessons/L03-local-and-global.html) · [hand-built deck (draft)](units/u3-functions/lessons/L03-local-and-global/slides-draft-he.html)
 
 ### [Bringing AI into Code (API), lessons 5.0–6.2](units/u4-api/README.md)
 
