@@ -38,10 +38,13 @@ checks) is a third, optional artifact — build one only when a meeting's conten
 the NotebookLM deck can't give (a toggleable scenario, a multi-step evaluation, many short code/output demos), not as
 a default replacement for the patched deck. This standard was worked out building Grade 7 Python A's Unit 4 meeting in
 [`ie-cs-python-a`](https://github.com/dannybechar/ie-cs-python-a) — `units/u4-conditional-execution/lessons/L01-comparisons/slides-draft-he.html`
-and `L02-connectives/slides-draft-he.html` are the reference example for every rule below (cross-repo: open the file
-there and copy its shape, the same way `CLAUDE.md` already points to that repo as the working example for everything
-else). No meeting in this repo has one yet; this section exists so the format is ready and consistent the first time
-one is built.
+and `L02-connectives/slides-draft-he.html` were the original reference example for every rule below (cross-repo: open
+the file there and copy its shape, the same way `CLAUDE.md` already points to that repo as the working example for
+everything else). **This repo now has its own built examples, built to this standard and kept in sync with it as it
+was revised** — use these first, since they are in-repo and already reflect every fix below (the print-export
+clipping bug, the digit-range bidi/LRI-PDI fix, the snapshot-trace pattern, etc.): `units/u3-functions/functions-review-slides-draft-he.html`
+(the most-revised example, two rounds of pedagogical review) and the three Lessons 1.0–1.1 / 1.2–1.4 / 2.0–2.3 decks
+in `units/u1-python-a-review/lessons/L0{1,2,3}-…/slides-draft-he.html` (15 Dec 2026).
 
 **Where it lives.** Beside the lesson's own PDF deck, as `lessons/L{NN}-{slug}/slides-draft-he.html`, while it is
 unreviewed. Link it from the unit's `CONTENTS.md` row and README marked "draft, not yet teacher-reviewed." Once the
@@ -299,3 +302,15 @@ LRI (`U+2066`) before it, PDI (`U+2069`) after it. `unicode-bidi: isolate` in CS
 reach the span (this bug was originally found in a `.docx` built by `tools/md_to_docx.py`, and later confirmed to
 reproduce in this HTML deck too) — render and visually check any new or changed title with a lesson-number range in
 it, in whatever format it ends up in.
+
+**A worse variant of the same bug, confirmed 15 Dec 2026 while converting a `lessons/L<NN>-<slug>.md` lesson page's
+own `# שיעורים X.Y–X.Z – <theme>` heading to `.docx` for the first time:** when the paragraph has both the digit
+range's en dash and a *second*, separate dash-type character (the `" – "` before the theme — the exact pattern every
+lesson page's own title already uses), LibreOffice's PDF export didn't just reverse the digits, it silently **dropped
+the last word of the title** (`...פייתון` with no `א'` after it). Wrapping the digit range alone in LRI/PDI did not
+fix it in a heading (`doc.add_heading`) the way it does in a body paragraph — the fix needed both pieces together:
+the LRI/PDI isolate around the digit range **and** a plain hyphen (`-`, U+002D) for the second separator instead of
+a second en dash, e.g. `# שיעורים ⁦1.0–1.1⁩ - חזרה על פייתון א'`. Confirmed correct by rendering (both the `.docx`→PDF
+and the HTML this title also feeds, via `tools/lesson-decks/build_decks.py`). Every lesson page's title has this
+two-dash shape and most have never been run through `md_to_docx.py`, so most haven't actually hit this — fix a given
+title only once you convert it and see the drop, not speculatively across the repo.

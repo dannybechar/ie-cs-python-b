@@ -251,6 +251,14 @@ and make the README and course map describe the current state.
   this for any inline-code span in an RTL paragraph, including a backtick-wrapped lesson-number range). Always
   render and look at any new or changed title that contains one — see
   [`docs/standards/README.md`](docs/standards/README.md) for the full writeup.
+  **A worse variant, confirmed 15 Dec 2026 converting a lesson page's own `# שיעורים X.Y–X.Z – <theme>` heading to
+  `.docx`:** when the paragraph has the digit-range's en dash *and* a second, separate dash-type character (the
+  `" – "` before the theme), LibreOffice's PDF export can silently **drop the last word of the title**, not just
+  reorder digits — wrapping the digit range in LRI/PDI alone does not fix this variant in a heading. Fix: use a
+  **plain hyphen (`-`, U+002D)** for the second (theme) separator *together with* the LRI/PDI wrap around the digit
+  range (e.g. `# שיעורים ⁦X.Y–X.Z⁩ - <theme>`) — both together, confirmed correct by rendering. Every
+  `lessons/L<NN>-<slug>.md` title in the repo has this two-dash pattern and has not been individually checked; fix
+  one only when you actually convert it to `.docx` and notice the drop (don't mass-edit speculatively).
 - **Problem sheet (handwriting lab, 6 Nov 2026):** one A4 sheet, two sides at most; every problem is a row with the problem in a box on the
 right and an empty box for handwritten code beside it (the lesson 7.1 sheet: two questions with four sub-questions each, one per side, `... out.docx 1`). Source: Markdown with one `## ` per problem; build with
 `python tools/problem_sheet_docx.py in.md out.docx 3`. Example: [`paper-lab-worksheet-he.md`](units/u5-strings/lessons/L01-a-string-is-a-sequence/paper-lab-worksheet-he.md).
