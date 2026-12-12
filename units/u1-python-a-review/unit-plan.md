@@ -12,7 +12,7 @@
 |---|---|---|---|---|---|
 | 1 | **Lessons 1.0–1.1** · `for`-Loop Review — Range Forms, Counting and Categorizing | 45 / 45 | [md](lessons/L01-the-shirt-order.md) · [html](lessons/L01-the-shirt-order.html) | [notes](teacher/L01-the-shirt-order-notes.md) | Rebuilt 15 Dec 2026 — awaiting teacher review |
 | 2 | **Lessons 1.2–1.4** · Counting Rounds — `for`, `range` and the Five-Scores Analyzer | 0 / 90 | [md](lessons/L02-counting-rounds.md) · [html](lessons/L02-counting-rounds.html) | [notes](teacher/L02-counting-rounds-notes.md) | Approved by the teacher (brief); new hand-built deck draft awaiting review |
-| 3 | **Lessons 2.0–2.3** · Until It's Done — the `while` Loop, the Stop Condition and Loops That Never End (Unit Checkpoint) | 0 / 90 | [md](lessons/L03-until-its-done.md) · [html](lessons/L03-until-its-done.html) | [notes](teacher/L03-until-its-done-notes.md) | Built, awaiting approval |
+| 3 | **Lessons 2.0–2.3** · Until It's Done — the `while` Loop, the Stop Condition and Loops That Never End (Unit Checkpoint) | 0 / 90 | [md](lessons/L03-until-its-done.md) · [html](lessons/L03-until-its-done.html) | [notes](teacher/L03-until-its-done-notes.md) | Built, awaiting approval; new hand-built deck replaces the retired PDF |
 
 ## Stop lines
 

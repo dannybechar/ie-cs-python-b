@@ -27,7 +27,7 @@ The unit's background paper (`background-paper.md`) is **not yet added**; it is 
 |---|---|---|---|
 | 1 | **Lessons 1.0–1.1**<br>`for`-Loop Review — Range Forms, Counting and Categorizing<br>[md](lessons/L01-the-shirt-order.md) · [html](lessons/L01-the-shirt-order.html) · [slides draft](lessons/L01-the-shirt-order/slides-draft-he.html) | 45 / 45 | Rebuilt 15 Dec 2026 — draft, not yet teacher-reviewed |
 | 2 | **Lessons 1.2–1.4**<br>Counting Rounds — `for`, `range` and the Five-Scores Analyzer<br>[md](lessons/L02-counting-rounds.md) · [html](lessons/L02-counting-rounds.html) · [slides PDF](lessons/L02-counting-rounds/slides-he.pdf) · [slides draft](lessons/L02-counting-rounds/slides-draft-he.html) | 0 / 90 | Approved by the teacher (brief and NotebookLM deck); new hand-built deck draft not yet reviewed |
-| 3 | **Lessons 2.0–2.3**<br>Until It's Done — the `while` Loop, the Stop Condition and Loops That Never End (Unit Checkpoint)<br>[md](lessons/L03-until-its-done.md) · [html](lessons/L03-until-its-done.html) · [slides PDF](lessons/L03-until-its-done/slides-he.pdf) | 0 / 90 | Built, awaiting approval |
+| 3 | **Lessons 2.0–2.3**<br>Until It's Done — the `while` Loop, the Stop Condition and Loops That Never End (Unit Checkpoint)<br>[md](lessons/L03-until-its-done.md) · [html](lessons/L03-until-its-done.html) · [slides draft](lessons/L03-until-its-done/slides-draft-he.html) | 0 / 90 | Built, awaiting approval; new hand-built deck (15 Dec 2026) replaces the retired PDF |
 
 The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-decks/`](../../tools/lesson-decks/README.md); they have not been reviewed by the teacher. GitHub shows `.html` as source: open a downloaded copy in a browser. Lesson folders `lessons/L<NN>-<slug>/` hold the PDFs (NotebookLM decks, live-lesson decks) and printable worksheets.
 
@@ -103,9 +103,10 @@ The text below is the unit's earlier README, links updated to the new layout.
 | Student | [`L03-until-its-done.md`](lessons/L03-until-its-done.md) | Hebrew lab brief |
 | Student | [`While_Starter.py`](exercises/While_Starter.py) | Never-ending validation warm-up bug, four never-ending loops, stubs |
 | Teacher | [`While_Reference.py`](teacher/solutions/While_Reference.py) | Solutions, one function per task |
-| Teacher | [`slides-he.pdf`](lessons/L03-until-its-done/slides-he.pdf) | **Superseded — pending new NotebookLM deck** (the old 16-slide deck of the previous 2.0–2.3; do not teach from it) |
+| Teacher | ~~`slides-he.pdf`~~ | **Retired, do not teach from it** (the old 16-slide deck of the previous 2.0–2.3) |
+| Teacher | [`slides-draft-he.html`](lessons/L03-until-its-done/slides-draft-he.html) | Hand-built animated slide deck (13 slides, 15 Dec 2026, draft, not yet teacher-reviewed) — replaces the retired PDF as the meeting's deck |
 
-Cross-checked on 13 Nov 2026 against the Ministry's loop-trap deck (2.3, image-only; rendered to images): the four engine parts, the three traps (frozen clock, wrong direction, always-true condition), the user-typed sentinel and the four-point checklist are all covered by this meeting. Extra series tasks (alternating squares, factorial sum) were added to the if-time block from Ministry worksheet 2.1.
+Cross-checked on 13 Nov 2026 against the Ministry's loop-trap deck (2.3, image-only; rendered to images): the four engine parts, the three traps (frozen clock, wrong direction, always-true condition), the user-typed sentinel and the four-point checklist are all covered by this meeting. Extra series tasks (alternating squares, factorial sum) were added to the if-time block from Ministry worksheet 2.1. The new hand-built deck (15 Dec 2026) covers only the meeting's together/guided moments — the engine walkthrough, the Safe Loop Checklist and three traps, and the shared "exciting number" trace — and deliberately does not pre-solve any of the lab's own independent tasks.
 
 **Ministry self-check forms (Master Python), for homework or Classroom:** [1.3 Master Python — `for` loop](https://docs.google.com/forms/d/1WUsETmUxov-vwmOvYFyUP2Z_DvkNL31lyC_0G7iGbbk/edit) (for 1.2–1.4) · [2.2 Master Python — `while` loop](https://docs.google.com/forms/d/1iVIu9A1WjI1BOVbBhOSiwelbBcOfQL38EZjM8INNy9A/edit) (for 2.0–2.3).
 
