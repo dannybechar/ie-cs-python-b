@@ -24,10 +24,10 @@ The unit's background paper (`background-paper.md`) is **not yet added**; it is 
 
 | # | Lesson (label · theme · Hebrew lab brief as `.md`, HTML deck, slide PDFs and worksheets) | Theory / practice min | Review status |
 |---|---|---|---|
-| 1 | **Lesson 7.1**<br>A String Is an Ordered Sequence<br>[md](lessons/L01-a-string-is-a-sequence.md) · [html](lessons/L01-a-string-is-a-sequence.html) · [live-slides](lessons/L01-a-string-is-a-sequence/live-slides-he.pdf) · [paper-lab-worksheet](lessons/L01-a-string-is-a-sequence/paper-lab-worksheet-he.md) · [slides PDF](lessons/L01-a-string-is-a-sequence/slides-he.pdf) | 45 / 45 | Built, awaiting approval |
-| 2 | **Lessons 7.1–7.2**<br>Slicing and Searching — `[start:end:jump]`, `count`, `replace`, `in`, `find`<br>[md](lessons/L02-slicing-and-searching.md) · [html](lessons/L02-slicing-and-searching.html) · [live-slides](lessons/L02-slicing-and-searching/live-slides-he.pdf) · [paper-lab-worksheet](lessons/L02-slicing-and-searching/paper-lab-worksheet-he.md) · [slides PDF](lessons/L02-slicing-and-searching/slides-he.pdf) | 45 / 45 | Built, awaiting approval |
-| 3 | **Lessons 8.0–8.1**<br>More String Methods and Walking Over a String with `for`<br>[md](lessons/L03-string-methods-and-for.md) · [html](lessons/L03-string-methods-and-for.html) · [classwork-worksheet](lessons/L03-string-methods-and-for/classwork-worksheet-he.md) · [live-slides](lessons/L03-string-methods-and-for/live-slides-he.pdf) · [paper-lab-worksheet](lessons/L03-string-methods-and-for/paper-lab-worksheet-he.md) · [slides PDF](lessons/L03-string-methods-and-for/slides-he.pdf) · [string-commands-table](lessons/L03-string-methods-and-for/string-commands-table-he.md) | 0 / 90 | Built, awaiting approval |
-| 4 | **Lessons 8.2–8.7**<br>String Algorithms, a Secret Code, and the Unit Checkpoint<br>[md](lessons/L04-string-algorithms-and-cipher.md) · [html](lessons/L04-string-algorithms-and-cipher.html) · [challenge](lessons/L04-string-algorithms-and-cipher/challenge-he.pdf) · [countdown-cases](lessons/L04-string-algorithms-and-cipher/countdown-cases-he.md) · [countdown-worksheet](lessons/L04-string-algorithms-and-cipher/countdown-worksheet-he.md) · [live-slides](lessons/L04-string-algorithms-and-cipher/live-slides-he.pdf) · [paper-lab-worksheet](lessons/L04-string-algorithms-and-cipher/paper-lab-worksheet-he.md) · [slides PDF](lessons/L04-string-algorithms-and-cipher/slides-he.pdf) | 0 / 90 | Built, awaiting approval |
+| 1 | **Lesson 7.1**<br>A String Is an Ordered Sequence<br>[md](lessons/L01-a-string-is-a-sequence.md) · [html](lessons/L01-a-string-is-a-sequence.html) · [live-slides](lessons/L01-a-string-is-a-sequence/live-slides-he.pdf) · [paper-lab-worksheet](lessons/L01-a-string-is-a-sequence/paper-lab-worksheet-he.md) · [hand-built slide deck, draft](lessons/L01-a-string-is-a-sequence/slides-draft-he.html) · [old NotebookLM PDF](lessons/L01-a-string-is-a-sequence/slides-he.pdf) | 45 / 45 | Built, awaiting approval |
+| 2 | **Lessons 7.1–7.2**<br>Slicing and Searching — `[start:end:jump]`, `count`, `replace`, `in`, `find`<br>[md](lessons/L02-slicing-and-searching.md) · [html](lessons/L02-slicing-and-searching.html) · [live-slides](lessons/L02-slicing-and-searching/live-slides-he.pdf) · [paper-lab-worksheet](lessons/L02-slicing-and-searching/paper-lab-worksheet-he.md) · [hand-built slide deck, draft](lessons/L02-slicing-and-searching/slides-draft-he.html) · [old NotebookLM PDF](lessons/L02-slicing-and-searching/slides-he.pdf) | 45 / 45 | Built, awaiting approval |
+| 3 | **Lessons 8.0–8.1**<br>More String Methods and Walking Over a String with `for`<br>[md](lessons/L03-string-methods-and-for.md) · [html](lessons/L03-string-methods-and-for.html) · [classwork-worksheet](lessons/L03-string-methods-and-for/classwork-worksheet-he.md) · [live-slides](lessons/L03-string-methods-and-for/live-slides-he.pdf) · [paper-lab-worksheet](lessons/L03-string-methods-and-for/paper-lab-worksheet-he.md) · [hand-built slide deck, draft](lessons/L03-string-methods-and-for/slides-draft-he.html) · [old NotebookLM PDF](lessons/L03-string-methods-and-for/slides-he.pdf) · [string-commands-table](lessons/L03-string-methods-and-for/string-commands-table-he.md) | 0 / 90 | Built, awaiting approval |
+| 4 | **Lessons 8.2–8.7**<br>String Algorithms, a Secret Code, and the Unit Checkpoint<br>[md](lessons/L04-string-algorithms-and-cipher.md) · [html](lessons/L04-string-algorithms-and-cipher.html) · [challenge](lessons/L04-string-algorithms-and-cipher/challenge-he.pdf) · [countdown-cases](lessons/L04-string-algorithms-and-cipher/countdown-cases-he.md) · [countdown-worksheet](lessons/L04-string-algorithms-and-cipher/countdown-worksheet-he.md) · [live-slides](lessons/L04-string-algorithms-and-cipher/live-slides-he.pdf) · [paper-lab-worksheet](lessons/L04-string-algorithms-and-cipher/paper-lab-worksheet-he.md) · [hand-built slide deck, draft](lessons/L04-string-algorithms-and-cipher/slides-draft-he.html) · [old NotebookLM PDF](lessons/L04-string-algorithms-and-cipher/slides-he.pdf) | 0 / 90 | Built, awaiting approval |
 
 The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-decks/`](../../tools/lesson-decks/README.md); they have not been reviewed by the teacher. GitHub shows `.html` as source: open a downloaded copy in a browser. Lesson folders `lessons/L<NN>-<slug>/` hold the PDFs (NotebookLM decks, live-lesson decks) and printable worksheets.
 
@@ -63,6 +63,7 @@ The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-de
 - 0 of 4 lessons approved by the teacher; the rest are built and awaiting approval.
 - Background paper: not yet added. The anchor-link check cannot run for this unit until it exists.
 - HTML decks: generated from the lab briefs; not reviewed by the teacher. Layout was checked in a browser on a sample only.
+- A hand-built, animated slide deck (`lessons/L0<N>-.../slides-draft-he.html`) replaces each meeting's old NotebookLM PDF as the reference deck (12 Dec 2026); all four lab briefs were re-verified line by line against the official Ministry source files (the 7.1 deck, 7.2 worksheet, 8.0/8.1 decks, 8.2 worksheet, 8.7 summary) and needed no changes. See the "Teacher-only material" and per-meeting tables below.
 - File names inside the folders changed in the 14 Nov 2026 restructure; older notes use the flat `m<K>-…` names (map in [`units/README.md`](../README.md)).
 
 ## Detailed materials index
@@ -95,7 +96,8 @@ taught) and its `Classwork_Starter.py` / `Classwork_Reference.py` still use `def
 | Student | [`L01-a-string-is-a-sequence.md`](lessons/L01-a-string-is-a-sequence.md) | Hebrew lab brief |
 | Student | [`Indices_Starter.py`](exercises/Indices_Starter.py) | `word[len(word)]` warm-up bug, stubs for Tasks 1–4 |
 | Teacher | [`Indices_Reference.py`](teacher/solutions/Indices_Reference.py) | Solutions, one block of plain code per task (no functions) |
-| Teacher | [`slides-he.pdf`](lessons/L01-a-string-is-a-sequence/slides-he.pdf) | Superseded — pending new NotebookLM deck (old deck, 18 slides) |
+| Teacher | [`slides-draft-he.html`](lessons/L01-a-string-is-a-sequence/slides-draft-he.html) | Hand-built, animated slide deck (draft, 13 slides, 12 Dec 2026): recap from Python A, quotes and the empty string, positive/negative indices on "love :)" and the official "think big be bold show your color" example, `len`, `+`/`*`, immutability preview, `int`/`str` conversion, comprehension check |
+| Teacher | [`slides-he.pdf`](lessons/L01-a-string-is-a-sequence/slides-he.pdf) | Superseded — old NotebookLM deck (18 slides), kept for reference only |
 
 ### Lessons 7.1–7.2 — Strings
 
@@ -114,7 +116,8 @@ taught) and its `Classwork_Starter.py` / `Classwork_Reference.py` still use `def
 | Student | [`L02-slicing-and-searching.md`](lessons/L02-slicing-and-searching.md) | Hebrew lab brief |
 | Student | [`Slicing_Starter.py`](exercises/Slicing_Starter.py) | Discarded-`upper()` warm-up bug, stubs for Tasks 1–4 |
 | Teacher | [`Slicing_Reference.py`](teacher/solutions/Slicing_Reference.py) | Solutions, one block of plain code per task (no functions) |
-| Teacher | [`slides-he.pdf`](lessons/L02-slicing-and-searching/slides-he.pdf) | Superseded — pending new NotebookLM deck (old deck, 16 slides) |
+| Teacher | [`slides-draft-he.html`](lessons/L02-slicing-and-searching/slides-draft-he.html) | Hand-built, animated slide deck (draft, 12 slides, 12 Dec 2026): recap, the `upper()`-not-saved warm-up as a hook, slicing on "think big be bold show your color", `count`, `replace`, `in`, `find` (incl. begin/end), comprehension check |
+| Teacher | [`slides-he.pdf`](lessons/L02-slicing-and-searching/slides-he.pdf) | Superseded — old NotebookLM deck (16 slides), kept for reference only |
 
 ### Lessons 8.0–8.1 — Strings
 
@@ -133,7 +136,8 @@ taught) and its `Classwork_Starter.py` / `Classwork_Reference.py` still use `def
 | Student | [`L03-string-methods-and-for.md`](lessons/L03-string-methods-and-for.md) | Hebrew lab brief |
 | Student | [`Traverse_Starter.py`](exercises/Traverse_Starter.py) | Counter-reset warm-up bug, stubs for Tasks 1–5 |
 | Teacher | [`Traverse_Reference.py`](teacher/solutions/Traverse_Reference.py) | Solutions, one block of plain code per task (no functions; Task 4 reads input) |
-| Teacher | [`slides-he.pdf`](lessons/L03-string-methods-and-for/slides-he.pdf) | Superseded — pending new NotebookLM deck (old deck, 15 slides) |
+| Teacher | [`slides-draft-he.html`](lessons/L03-string-methods-and-for/slides-draft-he.html) | Hand-built, animated slide deck (draft, 10 slides, 12 Dec 2026, kept short for the plain Lab+Lab format): recap, "which tool?" quick demos (`startswith`/`endswith`/`isalpha`/`isdigit`), `for` over a string, counting with a loop, the counter-reset warm-up bug (fix left to the lab), building with `+=`, comprehension check |
+| Teacher | [`slides-he.pdf`](lessons/L03-string-methods-and-for/slides-he.pdf) | Superseded — old NotebookLM deck (15 slides), kept for reference only |
 
 **Paper-classwork edition of Lessons 8.0–8.1** (a 45-minute lesson, then a printed worksheet done with the computer; the rest is homework):
 
@@ -159,7 +163,8 @@ taught) and its `Classwork_Starter.py` / `Classwork_Reference.py` still use `def
 | Student | [`L04-string-algorithms-and-cipher.md`](lessons/L04-string-algorithms-and-cipher.md) | Hebrew lab brief |
 | Student | [`Cipher_Starter.py`](exercises/Cipher_Starter.py) | `or "e"` warm-up bug, stubs for Tasks 1–6 and the checkpoint |
 | Teacher | [`Cipher_Reference.py`](teacher/solutions/Cipher_Reference.py) | Solutions, one block of plain code per task (no functions), plus worksheet 8.2 enrichment |
-| Teacher | [`slides-he.pdf`](lessons/L04-string-algorithms-and-cipher/slides-he.pdf) | Superseded — pending new NotebookLM deck (old deck, 13 slides) |
+| Teacher | [`slides-draft-he.html`](lessons/L04-string-algorithms-and-cipher/slides-draft-he.html) | Hand-built, animated slide deck (draft, 10 slides, 12 Dec 2026, kept short for the 0/90 Lab+Lab format): recap, "which tool for which task" table, the always-true `or` warm-up bug, `ord`/`chr`, `split`/`join` (shown only), a lab task-card overview, comprehension check |
+| Teacher | [`slides-he.pdf`](lessons/L04-string-algorithms-and-cipher/slides-he.pdf) | Superseded — old NotebookLM deck (13 slides), kept for reference only |
 
 **Live lesson + paper lab edition of Lessons 8.2–8.7** (the Lessons 7.1–8.1 recipe, built 13 Nov 2026): problem "Secret Message Machine" in six stages
 (`while` checks, `ord`/`chr`, shift cipher with wrap-around, number cipher and initials with `+=`, frame with `split`/`join` shown only,

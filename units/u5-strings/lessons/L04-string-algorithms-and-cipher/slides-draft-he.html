@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעורים ⁦8.2–8.7⁩ - אלגוריתמים על מחרוזות וקוד סודי</title>
+<style>
+:root{
+  --ink:#111827; --muted:#6b7280; --line:#e5e7eb; --card:#ffffff; --bg:#f9fafb;
+  --accent:#2563eb; --accent-soft:#eff6ff;
+  --true-bg:#ecfdf5; --true-fg:#047857; --true-line:#a7f3d0;
+  --false-bg:#fef2f2; --false-fg:#b91c1c; --false-line:#fecaca;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:20px/1.55 "Segoe UI","Heebo",Arial,sans-serif}
+.deck{display:flex;flex-direction:column;height:100%}
+main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:18px}
+.stage{position:relative;width:100%;max-width:1100px;aspect-ratio:16/9}
+.slide{position:absolute;inset:0;background:var(--card);border:1px solid var(--line);border-radius:12px;
+  box-shadow:0 1px 3px rgba(17,24,39,.06);overflow:hidden;display:flex;flex-direction:column;
+  opacity:0;pointer-events:none;transition:opacity .3s ease}
+.slide.on{opacity:1;pointer-events:auto}
+
+.banner{flex:0 0 auto;padding:26px 42px 14px;border-bottom:3px solid var(--accent)}
+.banner h2{margin:0;font-size:1.7em;font-weight:800;color:var(--ink);text-align:start}
+
+.body{flex:1;min-height:0;padding:14px 46px 10px;overflow:auto;display:flex;flex-direction:column;gap:.5em}
+.body p{margin:.35em 0}
+.body ul{margin:.3em 0;padding-inline-start:1.3em}
+.body li{margin:.35em 0}
+
+.slide.title{justify-content:center;align-items:flex-start;text-align:start;padding:0 56px}
+.title-inner{max-width:88%}
+.title-inner .unit{font-size:1.05em;font-weight:700;color:var(--accent);margin:0 0 .3em}
+.title-inner h1{font-size:2.4em;margin:0 0 .25em;font-weight:900;line-height:1.15;color:var(--ink)}
+.title-inner .sub{font-size:1.1em;font-weight:600;color:var(--muted)}
+
+table{border-collapse:collapse;width:100%;margin:.3em 0}
+th,td{border:1px solid var(--line);padding:6px 12px;text-align:center;unicode-bidi:plaintext}
+th{background:#f3f4f6;color:var(--ink);font-weight:700;border-bottom:2px solid var(--accent)}
+tr:nth-child(even) td{background:#fafafa}
+code{direction:ltr;unicode-bidi:isolate;background:#f3f4f6;border-radius:4px;padding:1px 6px;
+  font-family:Consolas,"Courier New",monospace;display:inline-block}
+.codebox{direction:ltr;text-align:left;unicode-bidi:isolate;border:1px solid var(--line);
+  border-radius:10px;padding:14px 20px;background:#f9fafb;font-family:Consolas,"Courier New",monospace;
+  font-size:.92em;margin:.3em 0;white-space:pre}
+
+.pill{display:inline-block;border-radius:999px;padding:1px 13px;font-weight:700;font-size:.9em;border:1px solid transparent}
+.pill.true{background:var(--true-bg);color:var(--true-fg);border-color:var(--true-line)}
+.pill.false{background:var(--false-bg);color:var(--false-fg);border-color:var(--false-line)}
+
+.goal-list{list-style:none;padding:0;margin:.4em 0;display:flex;flex-direction:column;gap:.5em}
+.goal-list li{display:flex;align-items:center;gap:12px}
+.goal-list .ico{flex:0 0 auto;width:34px;height:34px;border-radius:8px;background:var(--accent-soft);color:var(--accent);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1em}
+
+.taskbar{flex:0 0 auto;padding:10px 42px;color:var(--accent);font-weight:700;font-size:.85em;
+  background:var(--accent-soft);border-top:1px solid var(--line);display:flex;gap:1.5em;align-items:center;justify-content:flex-end}
+
+.takeaway{border:1px solid var(--accent);background:var(--accent-soft);border-radius:10px;padding:10px 16px;margin:.3em 0}
+.takeaway .tag{display:inline-block;font-size:.75em;font-weight:800;color:var(--accent);background:#fff;
+  border:1px solid var(--accent);border-radius:999px;padding:1px 10px;margin-inline-end:8px;vertical-align:middle}
+
+.carousel{flex:1;min-height:0;display:flex;flex-direction:column}
+.ex-counter{font-size:.8em;color:var(--muted);font-weight:700;margin:.2em 0}
+.carousel .example{display:none}
+.carousel .example.shown{display:block}
+.out{direction:ltr;text-align:left;unicode-bidi:isolate;border:1px solid var(--line);border-inline-start:3px solid var(--accent);
+  border-radius:8px;padding:8px 16px;background:#fff;font-size:.95em;margin:.3em 0}
+.bullet{font-size:.9em;color:var(--muted);margin:.3em 0}
+
+.frag{opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease}
+.frag.shown{opacity:1;transform:none}
+
+nav{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 16px;border-top:1px solid var(--line);background:var(--card)}
+button{font:inherit;padding:8px 20px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-weight:600}
+button:hover{border-color:var(--accent);color:var(--accent)}
+#pos{min-width:5.5em;text-align:center;color:var(--muted);direction:ltr;unicode-bidi:isolate;font-weight:600}
+#hint{font-size:.8em;color:var(--muted)}
+
+@media (max-width:760px){
+  body{font-size:16px}
+  .stage{aspect-ratio:auto;min-height:80vh}
+  .banner{padding:18px 22px 12px}
+  .banner h2{font-size:1.4em}
+  .body{padding:10px 22px}
+  .slide.title{padding:0 24px}
+  .title-inner h1{font-size:1.8em}
+}
+@media (max-height:620px){
+  body{font-size:16px}
+  .banner{padding:14px 30px 8px}
+  .banner h2{font-size:1.3em}
+  .body{padding:8px 30px}
+  .codebox{font-size:.82em;padding:10px 16px}
+}
+@media print{
+  html,body{height:auto;background:#fff}
+  nav{display:none}
+  .deck,main{display:block;padding:0}
+  .stage{position:static;aspect-ratio:auto}
+  .slide{position:static!important;opacity:1!important;width:100%;box-shadow:none;border:1px solid #ccc;
+    page-break-after:always;break-after:page;margin-bottom:12px;display:block!important;height:auto!important}
+  .slide:last-child{page-break-after:auto}
+  .frag{opacity:1!important;transform:none!important}
+  .body{overflow:visible!important;flex:none!important;height:auto!important;display:block!important}
+  .carousel{overflow:visible!important;flex:none!important;height:auto!important;display:block!important}
+  .carousel .example{display:block!important;margin-bottom:10px}
+}
+</style>
+</head>
+<body>
+<div class="deck">
+<main>
+<div class="stage">
+
+<section class="slide title on">
+  <div class="title-inner">
+    <p class="unit">שיעורים ⁦8.2–8.7⁩ - אלגוריתמים על מחרוזות וקוד סודי</p>
+    <h1>לכל בעיית טקסט - הכלי המתאים</h1>
+    <p class="sub">מונה, מקום שזוכרים, מחרוזת חדשה עם +=, ord/chr, split/join</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>מה כבר למדנו?</h2></div>
+  <div class="body">
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">🔁</span><span>לולאת <code>for</code> עוברת על כל תו; מונה מאופס <strong>פעם אחת לפני</strong> הלולאה.</span></li>
+      <li class="frag"><span class="ico">+=</span><span>בונים מחרוזת חדשה עם <code>new_text = new_text + character</code>.</span></li>
+      <li class="frag"><span class="ico">?</span><span><code>startswith</code>/<code>endswith</code>/<code>isalpha</code>/<code>isdigit</code> עונות כן/לא.</span></li>
+    </ul>
+    <p class="frag takeaway" style="text-align:center">היום נראה שכל בעיית טקסט היא שילוב של אותם רעיונות - ונוסיף שני כלים: <code>ord</code>/<code>chr</code> ו-<code>split</code>/<code>join</code>.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>מה נלמד היום?</h2></div>
+  <div class="body">
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">🧩</span><span>לזהות לאיזו בעיית טקסט אילו כלים מתאימים.</span></li>
+      <li class="frag"><span class="ico">🔢</span><span><code>ord</code> הופכת אות למספר, <code>chr</code> מספר לאות.</span></li>
+      <li class="frag"><span class="ico">[,]</span><span><code>split</code> מפרקת מחרוזת לרשימה (רק נדפיס אותה), <code>join</code> מדביקה בחזרה.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>לכל משימה - הכלי שלה</h2></div>
+  <div class="body">
+    <table class="frag">
+      <tr><th>משימה</th><th>כלי מתאים</th></tr>
+      <tr><td>לספור אות או רצף</td><td><code>count</code>, או לולאה ומונה</td></tr>
+      <tr><td>המילה הראשונה</td><td><code>find(" ")</code> וחיתוך</td></tr>
+      <tr><td>המילה האחרונה</td><td>לולאה שזוכרת את הרווח האחרון</td></tr>
+      <tr><td>בניית מחרוזת חדשה</td><td>לולאה ו-<code>+=</code></td></tr>
+      <tr><td>אות ↔ מספר</td><td><code>ord</code> ו-<code>chr</code></td></tr>
+    </table>
+    <p class="frag takeaway" style="text-align:center">כמעט כל משימה בשיעור היום היא שילוב של שורה אחת או שתיים מהטבלה הזאת.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>נחשו: ה-or שתמיד נכון</h2></div>
+  <div class="body">
+    <div class="codebox">text = "learning never stops"
+total = 0
+for character in text:
+    if character == "a" or "e" or "i" or "o" or "u":
+        total += 1
+print(total)</div>
+    <p class="frag" style="text-align:center"><span class="out" style="display:inline-block">20</span></p>
+    <p class="frag bullet" style="text-align:center">20 הוא פשוט אורך הטקסט! <code>or</code> בודק כל צד בנפרד: <code>character == "a"</code> הוא תנאי, אבל <code>"e"</code> לבדה היא מחרוזת לא ריקה - ולכן תמיד נכונה.</p>
+  </div>
+  <div class="taskbar">כתבו במחברת: איך כותבים את התנאי נכון?</div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>אותיות הן בעצם מספרים</h2></div>
+  <div class="body">
+    <div class="codebox frag">for ch in "Data":
+    print(ord(ch), end=",")</div>
+    <p class="frag out">→ <code>68,97,116,97,</code></p>
+    <div class="codebox frag">print(ord("A"))
+print(chr(ord("c") + 1))</div>
+    <p class="frag out">→ <code>65</code> וגם <code>d</code> (האות הבאה אחרי <code>c</code>)</p>
+    <p class="frag takeaway" style="text-align:center">לכל תו יש קוד מספרי (ASCII); <code>ord</code> הופכת תו למספר, <code>chr</code> מספר לתו. אות גדולה ואות קטנה הן מספרים שונים.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2><code>split</code> ו-<code>join</code></h2></div>
+  <div class="body">
+    <div class="codebox frag">text = "guitar piano drums"
+print(text.split(" "))</div>
+    <p class="frag out">→ <code>['guitar', 'piano', 'drums']</code> - זו <strong>רשימה</strong>! בינתיים רק מדפיסים אותה.</p>
+    <div class="codebox frag">print("-".join(text.split(" ")))</div>
+    <p class="frag out">→ <code>guitar-piano-drums</code></p>
+    <p class="frag takeaway" style="text-align:center"><code>split</code> מפרקת מחרוזת לפי מפריד; <code>join</code> מדביקה רשימה בחזרה עם מפריד משלה. רשימות מקבלות יחידה משלהן בהמשך.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>מה מחכה לנו במעבדה?</h2></div>
+  <div class="body">
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">1</span><span>מילה ראשונה ואחרונה, ראשי תיבות - שילוב של <code>find</code>, חיתוך ולולאה שזוכרת מקום.</span></li>
+      <li class="frag"><span class="ico">2</span><span>ספירה פעמיים - עם <code>count</code> ובלי, על רצף תווים ועל תנועות.</span></li>
+      <li class="frag"><span class="ico">3</span><span>צופן האות הבאה עם <code>ord</code>/<code>chr</code>, ואז <code>split</code>/<code>join</code>.</span></li>
+      <li class="frag"><span class="ico">✓</span><span>לסיום: <strong>בדיקת סיום היחידה</strong> לבד, בלי עזרה - שלוש משימות קצרות.</span></li>
+    </ul>
+  </div>
+  <div class="taskbar">85 דקות עבודה</div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>בדיקת הבנה מהירה</h2></div>
+  <div class="body">
+    <p style="text-align:center;font-size:.9em;color:var(--muted)">בכל דוגמה: ענו על השאלה, ואז לחצו רווח / ← לבדיקה.</p>
+    <div class="carousel">
+      <div class="ex-counter">שאלה <span id="exn">1</span> / 3</div>
+
+      <div class="example shown">
+        <p style="text-align:center">איזה כלי הכי מתאים לספור כמה פעמים מופיע הרצף <code>"an"</code> בתוך מחרוזת?</p>
+        <p class="frag out">→ <code>text.count("an")</code>, או לולאה עם מונה שמשווה חיתוך בכל מקום.</p>
+      </div>
+
+      <div class="example">
+        <p style="text-align:center">מה מחזירה <code>"one two three".split(" ")</code>?</p>
+        <p class="frag out">→ רשימה: <code>['one', 'two', 'three']</code> - לא מחרוזת.</p>
+      </div>
+
+      <div class="example">
+        <p style="text-align:center">מה הקשר בין <code>ord</code> ל-<code>chr</code>?</p>
+        <p class="frag out">→ הפוכים זה מזה: <code>ord</code> הולכת מתו למספר, <code>chr</code> ממספר לתו.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>סיכום</h2></div>
+  <div class="body">
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">🧩</span><span>כל בעיית טקסט מתפרקת לכלים מוכרים: מונה, מקום שזוכרים, מחרוזת חדשה עם <code>+=</code>.</span></li>
+      <li class="frag"><span class="ico">🔢</span><span><code>ord</code>/<code>chr</code> הופכים בין תו למספר; <code>split</code>/<code>join</code> מפרקים ומדביקים (רשימה - רק מדפיסים).</span></li>
+    </ul>
+    <p class="frag takeaway" style="text-align:center">במעבדה: נתקן את באג ה-<code>or</code>, ונתרגל את כל הכלים על טקסטים משלנו - ונסיים בבדיקת סיום היחידה, לבד.</p>
+  </div>
+</section>
+
+</div>
+</main>
+<nav><button id="prev" type="button">הקודם</button><span id="pos"></span><span id="hint">רווח / ← להמשך</span><button id="next" type="button">הבא</button></nav>
+</div>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')),i=0,pos=document.getElementById('pos');
+
+  function frags(el){ return [].slice.call(el.querySelectorAll('.frag')); }
+
+  function examples(slide){
+    var c = slide.querySelector('.carousel');
+    return c ? [].slice.call(c.querySelectorAll('.example')) : null;
+  }
+
+  function updateExCounter(slide, idx){
+    var n = slide.querySelector('#exn');
+    if(n) n.textContent = idx+1;
+  }
+
+  function setFragState(el, shown){
+    el.classList.toggle('shown', shown);
+  }
+
+  function enter(n, revealAll){
+    i = Math.max(0, Math.min(slides.length-1, n));
+    slides.forEach(function(e,k){ e.classList.toggle('on', k===i); });
+    var exs = examples(slides[i]);
+    if(exs){
+      var exIndex = revealAll ? exs.length-1 : 0;
+      exs.forEach(function(ex,k){ ex.classList.toggle('shown', k===exIndex); });
+      var efs = frags(exs[exIndex]);
+      var estep = revealAll ? efs.length : 0;
+      efs.forEach(function(f,k){ setFragState(f, k<estep); });
+      slides[i].dataset.exIndex = exIndex;
+      slides[i].dataset.exStep = estep;
+      updateExCounter(slides[i], exIndex);
+    } else {
+      var fs = frags(slides[i]);
+      var step = revealAll ? fs.length : 0;
+      slides[i].dataset.step = step;
+      fs.forEach(function(f,k){ setFragState(f, k<step); });
+    }
+    pos.textContent=(i+1)+' / '+slides.length;
+    try{ history.replaceState(null,'','#'+(i+1)); }catch(e){}
+  }
+
+  function advance(){
+    var exs = examples(slides[i]);
+    if(exs){
+      var exIndex = parseInt(slides[i].dataset.exIndex||'0',10);
+      var exStep = parseInt(slides[i].dataset.exStep||'0',10);
+      var efs = frags(exs[exIndex]);
+      if(exStep < efs.length){
+        setFragState(efs[exStep], true);
+        slides[i].dataset.exStep = exStep+1;
+      } else if(exIndex < exs.length-1){
+        exs[exIndex].classList.remove('shown');
+        exIndex++;
+        exs[exIndex].classList.add('shown');
+        frags(exs[exIndex]).forEach(function(f){ setFragState(f, false); });
+        slides[i].dataset.exIndex = exIndex;
+        slides[i].dataset.exStep = 0;
+        updateExCounter(slides[i], exIndex);
+      } else {
+        enter(i+1, false);
+      }
+      return;
+    }
+    var fs = frags(slides[i]);
+    var step = parseInt(slides[i].dataset.step||'0',10);
+    if(step < fs.length){
+      setFragState(fs[step], true);
+      slides[i].dataset.step = step+1;
+    } else {
+      enter(i+1, false);
+    }
+  }
+
+  function back(){
+    var exs = examples(slides[i]);
+    if(exs){
+      var exIndex = parseInt(slides[i].dataset.exIndex||'0',10);
+      var exStep = parseInt(slides[i].dataset.exStep||'0',10);
+      if(exStep > 0){
+        var efs = frags(exs[exIndex]);
+        setFragState(efs[exStep-1], false);
+        slides[i].dataset.exStep = exStep-1;
+      } else if(exIndex > 0){
+        exs[exIndex].classList.remove('shown');
+        exIndex--;
+        exs[exIndex].classList.add('shown');
+        var efs2 = frags(exs[exIndex]);
+        efs2.forEach(function(f){ setFragState(f, true); });
+        slides[i].dataset.exIndex = exIndex;
+        slides[i].dataset.exStep = efs2.length;
+        updateExCounter(slides[i], exIndex);
+      } else {
+        enter(i-1, true);
+      }
+      return;
+    }
+    var fs = frags(slides[i]);
+    var step = parseInt(slides[i].dataset.step||'0',10);
+    if(step > 0){
+      setFragState(fs[step-1], false);
+      slides[i].dataset.step = step-1;
+    } else {
+      enter(i-1, true);
+    }
+  }
+
+  document.getElementById('next').onclick = advance;
+  document.getElementById('prev').onclick = back;
+  document.addEventListener('keydown', function(e){
+    var k=e.key;
+    if(k==='ArrowLeft'||k===' '||k==='PageDown'){ e.preventDefault(); advance(); }
+    else if(k==='ArrowRight'||k==='PageUp'){ e.preventDefault(); back(); }
+  });
+
+  var h=parseInt((location.hash||'').slice(1),10);
+  enter(h>0?h-1:0, false);
+})();
+</script>
+</body>
+</html>
