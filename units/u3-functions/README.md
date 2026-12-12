@@ -30,7 +30,7 @@ The unit's background paper (`background-paper.md`) is **not yet added**; it is 
 ## What is actually taught
 
 **[`functions-review-slides-draft-he.html`](functions-review-slides-draft-he.html)** — a single consolidated,
-animated 9-slide deck covering lessons 4.1–4.6 (parameters and their order, `print` vs `return`/`None`, local vs
+animated 8-slide deck covering lessons 4.1–4.6 (parameters and their order, `print` vs `return`/`None`, local vs
 global, `global`), with an activity slide after every couple of content slides. This is the **source of truth for
 the Functions lesson** (teacher decision, 12 Dec 2026) and is still a draft being improved directly — do not
 regenerate it from the Ministry materials or the lessons below.
