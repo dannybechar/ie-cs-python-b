@@ -1,4 +1,4 @@
-# שיעורים 3.0–3.1 – פתיחת שנת AI2
+# שיעורים ⁦3.0–3.1⁩ - פתיחת שנת AI2
 
 כיתה ח׳ · AI + Python B · **בינה מלאכותית או לא? ברכה לסבתא שרה**
 
@@ -21,6 +21,7 @@
 ```python
 sender = input("Who is wishing? (grandson/granddaughter): ")
 hobby = input("What does Grandma Sarah love to do? ")
+print("Happy birthday, Grandma Sarah!")
 print("I wish you lots of joy with " + hobby + "!")
 if sender == "grandson":
     print("Your grandson wishes you health and happiness!")
@@ -41,19 +42,21 @@ else:
 
 ## 1. חימום: הכרטיס שכתוב בו "friend"
 
-פתחו את `Greeting_Starter.py` והריצו את `birthday_card()`. הקלידו `Dana`.
+פתחו את `Greeting_Starter.py` והריצו אותו. הקלידו `Dana`.
 
 ```python
-def birthday_card():
-    friend = input("Friend's name: ")
-    print("Happy birthday, friend!")
+friend = input("Friend's name: ")
+print("Happy birthday, friend!")
 ```
 
 חזו מה יודפס, הריצו ובדקו. מצאו את התקלה ותקנו כך שיודפס `Happy birthday, Dana!`.
 
+> [!NOTE]
+> עדיין לא למדנו פעולות (`def`) — כל שלב בתרגיל הזה הוא קוד רגיל, לא עטוף בפעולה. כל שלב **מחליף** את הקוד של השלב הקודם: לפני שכותבים שלב חדש, שמים `#` בתחילת כל שורה של השלב הקודם.
+
 ## 2. משימה 1: ברכה קבועה
 
-כתבו פונקציה בשם `greeting_1()` שמדפיסה שתי שורות:
+מתחת לקוד המתוקן של החימום, כתבו שתי שורות שמדפיסות:
 
 ```text
 Happy birthday, Grandma Sarah!
@@ -64,20 +67,22 @@ I wish you health and happiness!
 
 ## 3. משימה 2: מי מברך?
 
-כתבו `greeting_2()`: שאלו `Who is wishing? (grandson/granddaughter): `, הדפיסו את השורה הראשונה, ואחריה שורה אחרונה שתלויה בתשובה (`if` / `else`).
+שימו `#` לפני שתי השורות של משימה 1, וכתבו מתחתיהן:
 
-<div dir="rtl">
+- שאלו `Who is wishing? (grandson/granddaughter): ` ושמרו את התשובה במשתנה.
+- הדפיסו שוב את השורה `Happy birthday, Grandma Sarah!`.
+- הדפיסו שורה אחרונה שתלויה בתשובה (`if` / `else`): עבור `grandson` — `Your grandson wishes you health and happiness!`; עבור `granddaughter` — `Your granddaughter wishes you health and happiness!`.
 
-| קלט | פלט צפוי בשורה האחרונה |
-|---|---|
-| `grandson` | &nbsp; |
-| `granddaughter` | &nbsp; |
-
-</div>
+הריצו פעם אחת עם `grandson`, ופעם נוספת עם `granddaughter`.
 
 ## 4. משימה 3: התחביב של סבתא
 
-כתבו `greeting_3()`: הוסיפו שאלה על התחביב של סבתא שרה, ושלבו את התשובה בשורה אחת בעזרת `+`. הריצו פעמיים עם אותן תשובות.
+שימו `#` לפני שורות משימה 2, וכתבו גרסה חדשה שכוללת את כל מה שבמשימה 2, ובנוסף:
+
+- שאלו שאלה נוספת על התחביב של סבתא שרה.
+- שלבו את התשובה בשורה נוספת בעזרת `+`: `I wish you lots of joy with <התחביב>!`.
+
+הריצו פעמיים עם אותן תשובות בדיוק.
 
 <div dir="rtl">
 
@@ -89,7 +94,7 @@ I wish you health and happiness!
 
 <div dir="rtl">
 
-- `greeting_4()`: שאלו בת כמה סבתא שרה (`int`), והוסיפו שורה אם היא בת 80 ומעלה.
+- שימו `#` לפני שורות משימה 3 (והעתיקו אותן, בלי `#`, לקטע חדש כדי שלא תצטרכו להקליד הכול מחדש), והוסיפו: שאלו בת כמה סבתא שרה (`int`), והדפיסו שורה נוספת אם היא בת 80 ומעלה.
 - בזוגות: בקשו מצ׳אטבוט ברכה לסבתא שרה עם אותם פרטים, פעמיים. רשמו הבדל אחד בין שתי התשובות, ומשפט אחד בברכה שהייתם רוצים לבדוק.
 
 </div>

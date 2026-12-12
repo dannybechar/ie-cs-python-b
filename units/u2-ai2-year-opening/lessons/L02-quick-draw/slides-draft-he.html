@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעורים ⁦3.1–3.2⁩ – פתיחת שנת AI2</title>
+<style>
+:root{
+  --ink:#111827; --muted:#6b7280; --line:#e5e7eb; --card:#ffffff; --bg:#f9fafb;
+  --accent:#2563eb; --accent-soft:#eff6ff;
+  --true-bg:#ecfdf5; --true-fg:#047857; --true-line:#a7f3d0;
+  --false-bg:#fef2f2; --false-fg:#b91c1c; --false-line:#fecaca;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:20px/1.55 "Segoe UI","Heebo",Arial,sans-serif}
+.deck{display:flex;flex-direction:column;height:100%}
+main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:18px}
+.stage{position:relative;width:100%;max-width:1100px;aspect-ratio:16/9}
+.slide{position:absolute;inset:0;background:var(--card);border:1px solid var(--line);border-radius:12px;
+  box-shadow:0 1px 3px rgba(17,24,39,.06);overflow:hidden;display:flex;flex-direction:column;
+  opacity:0;pointer-events:none;transition:opacity .3s ease}
+.slide.on{opacity:1;pointer-events:auto}
+
+.banner{flex:0 0 auto;padding:26px 42px 14px;border-bottom:3px solid var(--accent)}
+.banner h2{margin:0;font-size:1.7em;font-weight:800;color:var(--ink);text-align:start}
+
+.body{flex:1;min-height:0;padding:14px 46px 10px;overflow:auto;display:flex;flex-direction:column;gap:.5em}
+.body p{margin:.35em 0}
+.body ul{margin:.3em 0;padding-inline-start:1.3em}
+.body li{margin:.35em 0}
+
+.slide.title{justify-content:center;align-items:flex-start;text-align:start;padding:0 56px}
+.title-inner{max-width:88%}
+.title-inner .unit{font-size:1.05em;font-weight:700;color:var(--accent);margin:0 0 .3em}
+.title-inner h1{font-size:2.6em;margin:0 0 .25em;font-weight:900;line-height:1.15;color:var(--ink)}
+.title-inner .sub{font-size:1.1em;font-weight:600;color:var(--muted)}
+
+table{border-collapse:collapse;width:100%;margin:.3em 0}
+th,td{border:1px solid var(--line);padding:6px 12px;text-align:center;unicode-bidi:plaintext}
+th{background:#f3f4f6;color:var(--ink);font-weight:700;border-bottom:2px solid var(--accent)}
+tr:nth-child(even) td{background:#fafafa}
+code{direction:ltr;unicode-bidi:isolate;background:#f3f4f6;border-radius:4px;padding:1px 6px;
+  font-family:Consolas,"Courier New",monospace;display:inline-block}
+.codebox{direction:ltr;text-align:left;unicode-bidi:isolate;border:1px solid var(--line);
+  border-radius:10px;padding:14px 20px;background:#f9fafb;font-family:Consolas,"Courier New",monospace;
+  font-size:.95em;margin:.3em 0;white-space:pre}
+
+.pill{display:inline-block;border-radius:999px;padding:1px 13px;font-weight:700;font-size:.9em;border:1px solid transparent}
+.pill.true{background:var(--true-bg);color:var(--true-fg);border-color:var(--true-line)}
+.pill.false{background:var(--false-bg);color:var(--false-fg);border-color:var(--false-line)}
+
+.goal-list{list-style:none;padding:0;margin:.4em 0;display:flex;flex-direction:column;gap:.5em}
+.goal-list li{display:flex;align-items:center;gap:12px}
+.goal-list .ico{flex:0 0 auto;width:34px;height:34px;border-radius:8px;background:var(--accent-soft);color:var(--accent);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1em}
+
+.taskbar{flex:0 0 auto;padding:10px 42px;color:var(--accent);font-weight:700;font-size:.85em;
+  background:var(--accent-soft);border-top:1px solid var(--line);display:flex;gap:1.5em;align-items:center;justify-content:flex-end}
+
+.takeaway{border:1px solid var(--accent);background:var(--accent-soft);border-radius:10px;padding:10px 16px;margin:.3em 0}
+.takeaway .tag{display:inline-block;font-size:.75em;font-weight:800;color:var(--accent);background:#fff;
+  border:1px solid var(--accent);border-radius:999px;padding:1px 10px;margin-inline-end:8px;vertical-align:middle}
+
+.carousel{flex:1;min-height:0;display:flex;flex-direction:column}
+.ex-counter{font-size:.8em;color:var(--muted);font-weight:700;margin:.2em 0}
+.carousel .example{display:none}
+.carousel .example.shown{display:block}
+.out{direction:ltr;text-align:left;unicode-bidi:isolate;border:1px solid var(--line);border-inline-start:3px solid var(--accent);
+  border-radius:8px;padding:8px 16px;background:#fff;font-size:.95em;margin:.3em 0}
+.bullet{font-size:.9em;color:var(--muted);margin:.3em 0}
+
+.qa{margin:.3em 0}
+.qa .hint{color:var(--muted);font-size:.8em;font-style:italic}
+.qa.revealed .hint{display:none}
+
+.frag{opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease}
+.frag.shown{opacity:1;transform:none}
+
+.icon-grid{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin:.4em 0}
+.icon-grid .it{text-align:center;width:110px}
+.icon-grid .it .ico3{font-size:2em}
+.icon-grid .it .cap{font-size:.85em;font-weight:700;color:var(--ink);margin-top:.2em}
+
+.video-badge{display:inline-flex;align-items:center;gap:8px;border:1px dashed var(--accent);color:var(--accent);
+  border-radius:10px;padding:6px 14px;font-size:.85em;font-weight:700}
+
+.road-cols{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+.road-cols .col{flex:1;min-width:200px;border:1px solid var(--line);border-radius:10px;padding:10px 16px}
+.road-cols .col h5{margin:.1em 0 .4em;color:var(--accent);text-align:center}
+.road-cols .col ul{margin:0;padding-inline-start:1.2em;font-size:.88em}
+.road-cols .col li{margin:.25em 0}
+
+nav{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 16px;border-top:1px solid var(--line);background:var(--card)}
+button{font:inherit;padding:8px 20px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-weight:600}
+button:hover{border-color:var(--accent);color:var(--accent)}
+#pos{min-width:5.5em;text-align:center;color:var(--muted);direction:ltr;unicode-bidi:isolate;font-weight:600}
+#hint{font-size:.8em;color:var(--muted)}
+
+@media (max-width:760px){
+  body{font-size:16px}
+  .stage{aspect-ratio:auto;min-height:80vh}
+  .banner{padding:18px 22px 12px}
+  .banner h2{font-size:1.4em}
+  .body{padding:10px 22px}
+  .slide.title{padding:0 24px}
+  .title-inner h1{font-size:2em}
+  .road-cols{flex-direction:column}
+}
+@media print{
+  html,body{height:auto;background:#fff}
+  nav{display:none}
+  .deck,main{display:block;padding:0}
+  .stage{position:static;aspect-ratio:auto}
+  .slide{position:static!important;opacity:1!important;width:100%;box-shadow:none;border:1px solid #ccc;
+    page-break-after:always;break-after:page;margin-bottom:12px;display:block!important;height:auto!important}
+  .slide:last-child{page-break-after:auto}
+  .frag{opacity:1!important;transform:none!important}
+  .qa .hint{display:none}
+  .body{overflow:visible!important;flex:none!important;height:auto!important;display:block!important}
+  .carousel{overflow:visible!important;flex:none!important;height:auto!important;display:block!important}
+  .carousel .example{display:block!important;margin-bottom:10px}
+}
+</style>
+</head>
+<body>
+<div class="deck">
+<main>
+<div class="stage">
+
+<section class="slide title on">
+  <div class="title-inner">
+    <p class="unit">שיעורים ⁦3.1–3.2⁩ - פתיחת שנת AI2</p>
+    <h1>איך מחשב רואה בלי עיניים?</h1>
+    <p class="sub">Quick, Draw!, נתונים ומפת הדרכים לשנה</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>מה כבר למדנו?</h2></div>
+  <div class="body">
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">↻</span><span>בינה מלאכותית (AI) לומדת מדוגמאות (נתונים) ומשתפרת עם הזמן - היא לא פועלת רק לפי חוקים קבועים.</span></li>
+      <li class="frag"><span class="ico">{}</span><span>תוכנית קלאסית עושה בדיוק מה שנכתב בה: אותו קלט נותן תמיד אותה תוצאה בדיוק.</span></li>
+      <li class="frag"><span class="ico">🛢️</span><span>נתונים הם ה"דלק" של הבינה המלאכותית.</span></li>
+    </ul>
+    <p class="frag takeaway" style="text-align:center">היום: נראה בעצמנו איך בינה מלאכותית לומדת לזהות דברים מתוך דוגמאות - ונגלה מה קורה כשהדוגמאות לא מגוונות מספיק.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>מה נלמד היום?</h2></div>
+  <div class="body">
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">✏️</span><span>נשחק ב-Quick, Draw! ונחקור איך המערכת לומדת לזהות ציורים.</span></li>
+      <li class="frag"><span class="ico">⚖️</span><span>נבין מהם נתונים מוטים (Bias), ולמה מגוון הדוגמאות קובע עד כמה המערכת מדויקת והוגנת.</span></li>
+      <li class="frag"><span class="ico">🚀</span><span>נגלה מה נלמד השנה, ונעבור ממצרכני AI ליצרנים שמשלבים אותו בקוד.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>הכירו את Quick, Draw!</h2></div>
+  <div class="body">
+    <p style="text-align:center">משחק שפותח על-ידי מהנדסי Google, כחלק ממחקר על בינה מלאכותית שיודעת לזהות ציורי יד. אתם מציירים חפץ (כמו חתול, עץ או אופניים), והמחשב מנסה לנחש מה ציירתם - תוך כמה שניות.</p>
+    <p class="frag takeaway" style="text-align:center"><span class="tag">המטרה</span>לגרום למערכת לזהות את הציור שלכם תוך 20 שניות.</p>
+    <p class="frag bullet" style="text-align:center">המשחק באנגלית; אפשר לתרגם בדפדפן (התרגום האוטומטי לא תמיד מדויק). לא מקלידים שם או פרט אישי באף אתר.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>Quick, Draw! על הלוח</h2></div>
+  <div class="body">
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">🙋</span><span>3 מתנדבים, 2 סבבים כל אחד (6 סבבים בסך הכול). הכיתה רושמת על הלוח כמה זמן לקח לכל זיהוי.</span></li>
+      <li class="frag"><span class="ico">👀</span><span><strong>משימת הקהל:</strong> באיזה רגע המערכת זיהתה את הציור? האם הייתה קו מסוים שעזר לה?</span></li>
+    </ul>
+    <p class="frag bullet" style="text-align:center">ציורי המשחק פתוחים לציבור במאגר "The Data" - נחקור אותו בעצמנו במעבדה.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>שאלות סיכום</h2></div>
+  <div class="body">
+    <p style="text-align:center;font-size:.9em;color:var(--muted)">בכל שאלה: דונו בזוגות, ואז לחצו רווח / ← לתשובה.</p>
+    <div class="carousel">
+      <div class="ex-counter">שאלה <span id="exn">1</span> / 4</div>
+
+      <div class="example shown">
+        <p style="text-align:center">באיזה שלב המשחק הצליח לזהות את הציור? מתי הוא לא הצליח?</p>
+        <p class="frag out">→ תלוי בכל סבב - נדווח על מה שראינו על הלוח.</p>
+      </div>
+
+      <div class="example">
+        <p style="text-align:center">האם קרה שהמשחק זיהה את הציור <strong>עוד לפני</strong> שהציירת/ן סיימו לצייר אותו?</p>
+        <p class="frag out">→ כן, לפעמים - נחקור למה בהמשך הלב.</p>
+      </div>
+
+      <div class="example">
+        <p style="text-align:center">האם המשחק פועל לפי "ספר חוקים" קבוע, כמו תוכנית קלאסית?</p>
+        <p class="frag out">→ <span class="pill false">לא</span></p>
+        <p class="frag bullet">הוא לומד מתוך דוגמאות רבות של ציורים אחרים - בדיוק כמו שלמדנו על בינה מלאכותית.</p>
+      </div>
+
+      <div class="example">
+        <p style="text-align:center">אם הדוגמאות הן ה"דלק" של הבינה המלאכותית - האם לדעתכם הדוגמאות עצמן חשובות?</p>
+        <p class="frag out">→ <span class="pill true">כן, מאוד</span></p>
+        <p class="frag bullet">נראה במעבדה שדווקא זה קובע אם המערכת תזהה ציור בהצלחה, או תיכשל.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>תפקיד המתכנתים</h2></div>
+  <div class="body">
+    <p style="text-align:center">לפני שממשיכים, שאלה למחשבה: מה בעצם תפקיד המתכנתים בעולם שלנו?</p>
+    <p class="frag takeaway" style="text-align:center">תפקיד המתכנתים הוא לפתור בעיות בעזרת טכנולוגיה.</p>
+    <p class="frag bullet" style="text-align:center">פעם עשו זאת בעזרת קוד שפועל לפי כללים קבועים. היום אפשר לשלב בקוד גם בינה מלאכותית, כדי לקבל פתרונות חכמים יותר.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>בינה מלאכותית משנה את העולם</h2></div>
+  <div class="body">
+    <p style="text-align:center">השילוב של בינה מלאכותית בתוכנה כבר פותר בעיות אמיתיות בכל התחומים:</p>
+    <div class="icon-grid">
+      <div class="it frag"><div class="ico3">📚</div><div class="cap">למידה</div></div>
+      <div class="it frag"><div class="ico3">💚</div><div class="cap">בריאות</div></div>
+      <div class="it frag"><div class="ico3">🌳</div><div class="cap">סביבה</div></div>
+      <div class="it frag"><div class="ico3">🤝</div><div class="cap">חברתי</div></div>
+      <div class="it frag"><div class="ico3">🌍</div><div class="cap">אקלים</div></div>
+    </div>
+    <p class="frag" style="text-align:center"><span class="video-badge">🎬 סרטון</span> המורה מציג דוגמה מקורית מתחום החברתי (יוזמה של מהנדסת Google בישראל). לאחר הצפייה: מה דעתכם על היוזמה? איזו בעיה היא רצתה לפתור?</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>מצרכנים ליצרנים</h2></div>
+  <div class="body">
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">🛒</span><span>רובנו כבר יודעים להשתמש בצ'אטבוטים כמו Gemini, ChatGPT או Copilot - אבל עד עכשיו היינו רק <strong>צרכנים</strong>.</span></li>
+      <li class="frag"><span class="ico">🏗️</span><span>השנה נהפוך ל<strong>יצרנים</strong>: נרתום את הבינה המלאכותית כמרכיב בתוך פתרונות טכנולוגיים שאנחנו בונים בעצמנו.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>שילוב הבינה המלאכותית בקוד שלנו</h2></div>
+  <div class="body">
+    <div class="codebox">from google import genai
+
+# API settings
+client = genai.Client(api_key="WRITE_YOUR_API_KEY_HERE")
+# input from the user
+sender = input("Who is wishing? (grandson/granddaughter): ")
+hobbies = input("What does Grandma Sarah love? ")
+style = input("Which style? (moving/rhymes/funny): ")
+# build the prompt
+prompt = ("Write a birthday greeting for Grandma Sarah.\n"
+          "Style: " + style + ". Sender: " + sender + ".\n"
+          "Her hobby: " + hobbies + ".")
+# send the prompt to the language model
+response = client.models.generate_content(
+    model="gemini-2.5-flash",
+    contents=prompt)
+# print the result
+print(response.text)</div>
+    <p class="frag takeaway" style="text-align:center"><span class="tag">אין צורך להבין</span>את הקוד הזה עדיין - נבין אותו בהמשך הלימודים השנה.</p>
+    <p class="frag bullet" style="text-align:center">בשיעורים 3.0–3.1 כל שורה בברכה נכתבה על-ידינו. כאן המשפט עצמו נכתב על-ידי המודל - ואנחנו מחליטים איך להשתמש בו.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>מה עוד נלמד השנה?</h2></div>
+  <div class="body">
+    <div class="road-cols">
+      <div class="col frag">
+        <h5>פייתון</h5>
+        <ul><li>פעולות (functions)</li><li>מחרוזות</li><li>רשימות</li></ul>
+      </div>
+      <div class="col frag">
+        <h5>בינה מלאכותית</h5>
+        <ul><li>מודל שפה מתקדם</li><li>סיווג</li><li>מערכות המלצה</li></ul>
+      </div>
+      <div class="col frag">
+        <h5>פרויקטים</h5>
+        <ul><li>מתכנן יום מאוזן</li><li>משחק ניחושים</li><li>זיהוי תנועות יד</li></ul>
+      </div>
+    </div>
+    <p class="frag bullet" style="text-align:center">במעבדה היום: דף העבודה "איך מחשב רואה בלי עיניים?" - החקירה שלכם במאגר הציורים.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>עם טכנולוגיה גדולה מגיעה אחריות גדולה</h2></div>
+  <div class="body">
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">🏢</span><span><strong>קרה במציאות (2014–2018):</strong> אמזון פיתחה כלי AI לסינון קורות חיים. הוא אומן על נתוני עבר שבהם רוב העובדים היו גברים - ולמד להעדיף גברים ולפסול קורות חיים של נשים. הפרויקט נגנז.</span></li>
+      <li class="frag"><span class="ico">🪧</span><span>בישראל שלט העצור כולל ציור כף יד; במאגר הציורים כל הדוגמאות כתובות STOP באנגלית, בלי יד כלל.</span></li>
+    </ul>
+    <p class="frag takeaway" style="text-align:center">כשהמחשב טועה, זה בגלל חוסר בנתונים. האחריות שלנו כמפתחים היא לאסוף נתונים מגוונים והוגנים, כדי לבנות טכנולוגיה שרואה את כולם ומשרתת את כולם בצורה שווה.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>בדיקת הבנה מהירה</h2></div>
+  <div class="body">
+    <p style="text-align:center;font-size:.9em;color:var(--muted)">בכל דוגמה: ענו על השאלה, ואז לחצו רווח / ← לבדיקה.</p>
+    <div class="carousel">
+      <div class="ex-counter">שאלה <span id="exn">1</span> / 3</div>
+
+      <div class="example shown">
+        <p style="text-align:center">המשחק נכשל לזהות ציור של קומקום חשמלי. מה כנראה חסר במאגר הנתונים שלו?</p>
+        <p class="frag out">→ מספיק ציורים של קומקומים חשמליים מודרניים (לא רק קומקומים מסורתיים עם זרבובית).</p>
+        <p class="frag bullet">מאגר שלא מייצג את כל סוגי החפץ "נכשל" לא כי הוא רע, אלא כי הוא לא ראה מספיק דוגמאות מהסוג הזה.</p>
+      </div>
+
+      <div class="example">
+        <p style="text-align:center">תנו דוגמה אחת למערכת אמיתית שבה נתונים מוטים עלולים לגרום להחלטה לא הוגנת או מסוכנת.</p>
+        <p class="frag out">→ תוכנת קבלה לעבודה שלמדה בעיקר מקורות חיים של גברים; מכונית אוטונומית שלא מזהה שלט עצור ישראלי; מערכת רפואית שלמדה בעיקר מקבוצת אנשים אחת.</p>
+      </div>
+
+      <div class="example">
+        <p style="text-align:center">המחשב במשחק לפעמים "ניחש" את הציור לפני שסיימתם לצייר אותו. איך הוא עושה את זה?</p>
+        <p class="frag out">→ הוא שומר לא רק את התמונה הסופית אלא את כל תנועת היד (סדר הקווים), ומזהה דפוסים מתוך ציורים קודמים.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+<nav><button id="prev" type="button">הקודם</button><span id="pos"></span><span id="hint">רווח / ← להמשך</span><button id="next" type="button">הבא</button></nav>
+</div>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')),i=0,pos=document.getElementById('pos');
+
+  function frags(el){ return [].slice.call(el.querySelectorAll('.frag')); }
+
+  function examples(slide){
+    var c = slide.querySelector('.carousel');
+    return c ? [].slice.call(c.querySelectorAll('.example')) : null;
+  }
+
+  function updateExCounter(slide, idx){
+    var n = slide.querySelector('#exn');
+    if(n) n.textContent = idx+1;
+  }
+
+  function setFragState(el, shown){
+    el.classList.toggle('shown', shown);
+    var qa = el.closest ? el.closest('.qa') : null;
+    if(qa) qa.classList.toggle('revealed', shown);
+  }
+
+  function enter(n, revealAll){
+    i = Math.max(0, Math.min(slides.length-1, n));
+    slides.forEach(function(e,k){ e.classList.toggle('on', k===i); });
+    var exs = examples(slides[i]);
+    if(exs){
+      var exIndex = revealAll ? exs.length-1 : 0;
+      exs.forEach(function(ex,k){ ex.classList.toggle('shown', k===exIndex); });
+      var efs = frags(exs[exIndex]);
+      var estep = revealAll ? efs.length : 0;
+      efs.forEach(function(f,k){ setFragState(f, k<estep); });
+      slides[i].dataset.exIndex = exIndex;
+      slides[i].dataset.exStep = estep;
+      updateExCounter(slides[i], exIndex);
+    } else {
+      var fs = frags(slides[i]);
+      var step = revealAll ? fs.length : 0;
+      slides[i].dataset.step = step;
+      fs.forEach(function(f,k){ setFragState(f, k<step); });
+    }
+    pos.textContent=(i+1)+' / '+slides.length;
+    try{ history.replaceState(null,'','#'+(i+1)); }catch(e){}
+  }
+
+  function advance(){
+    var exs = examples(slides[i]);
+    if(exs){
+      var exIndex = parseInt(slides[i].dataset.exIndex||'0',10);
+      var exStep = parseInt(slides[i].dataset.exStep||'0',10);
+      var efs = frags(exs[exIndex]);
+      if(exStep < efs.length){
+        setFragState(efs[exStep], true);
+        slides[i].dataset.exStep = exStep+1;
+      } else if(exIndex < exs.length-1){
+        exs[exIndex].classList.remove('shown');
+        exIndex++;
+        exs[exIndex].classList.add('shown');
+        frags(exs[exIndex]).forEach(function(f){ setFragState(f, false); });
+        slides[i].dataset.exIndex = exIndex;
+        slides[i].dataset.exStep = 0;
+        updateExCounter(slides[i], exIndex);
+      } else {
+        enter(i+1, false);
+      }
+      return;
+    }
+    var fs = frags(slides[i]);
+    var step = parseInt(slides[i].dataset.step||'0',10);
+    if(step < fs.length){
+      setFragState(fs[step], true);
+      slides[i].dataset.step = step+1;
+    } else {
+      enter(i+1, false);
+    }
+  }
+
+  function back(){
+    var exs = examples(slides[i]);
+    if(exs){
+      var exIndex = parseInt(slides[i].dataset.exIndex||'0',10);
+      var exStep = parseInt(slides[i].dataset.exStep||'0',10);
+      if(exStep > 0){
+        var efs = frags(exs[exIndex]);
+        setFragState(efs[exStep-1], false);
+        slides[i].dataset.exStep = exStep-1;
+      } else if(exIndex > 0){
+        exs[exIndex].classList.remove('shown');
+        exIndex--;
+        exs[exIndex].classList.add('shown');
+        var efs2 = frags(exs[exIndex]);
+        efs2.forEach(function(f){ setFragState(f, true); });
+        slides[i].dataset.exIndex = exIndex;
+        slides[i].dataset.exStep = efs2.length;
+        updateExCounter(slides[i], exIndex);
+      } else {
+        enter(i-1, true);
+      }
+      return;
+    }
+    var fs = frags(slides[i]);
+    var step = parseInt(slides[i].dataset.step||'0',10);
+    if(step > 0){
+      setFragState(fs[step-1], false);
+      slides[i].dataset.step = step-1;
+    } else {
+      enter(i-1, true);
+    }
+  }
+
+  document.getElementById('next').onclick = advance;
+  document.getElementById('prev').onclick = back;
+  document.addEventListener('keydown', function(e){
+    var k=e.key;
+    if(k==='ArrowLeft'||k===' '||k==='PageDown'){ e.preventDefault(); advance(); }
+    else if(k==='ArrowRight'||k==='PageUp'){ e.preventDefault(); back(); }
+  });
+
+  var h=parseInt((location.hash||'').slice(1),10);
+  enter(h>0?h-1:0, false);
+})();
+</script>
+</body>
+</html>

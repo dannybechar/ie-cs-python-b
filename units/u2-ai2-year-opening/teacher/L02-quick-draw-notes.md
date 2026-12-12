@@ -8,7 +8,7 @@
 **Structure:** 45 min Knowledge + Guided Practice, then 45 min Lab  
 **Minutes (theory / practice):** 45 / 45  
 **Current tool:** Quick, Draw! and its data page (web), Ministry worksheet 3.2 (Classroom); Thonny only for the if-time block  
-**Source of inspiration:** the Ministry deck **3.1** (slides 35–50: Quick, Draw! with three volunteers, its rules, the summary questions, the programmers' role, "AI changes the world", consumers to creators with the language-model code teaser, the year's road map, the summary and "with great technology comes great responsibility") and the Ministry worksheet **3.2 "תרגול לפיצוח — איך מחשב רואה בלי עיניים?"** with the teacher's solution **3.2.0** (the whole lab: early recognition, the Data page, a failure, can a person recognise it, the Israeli stop sign, why biased data is dangerous, "guessing the future" from the stroke animation, the four fill-in sentences). **Changed from the previous version (Data, Bias and Responsibility):** the three stations, bias before and after training, cultural vs social bias, the improvement plan and the developer checklist are replaced by the Ministry worksheet and its model answers; the kettle failure is now the Ministry's own example. **Kept from the old version:** the dataset audit in Python (the kettle warm-up bug and `car_data_audit()`) — now only an "if time" block for fast finishers, because it turns the worksheet's question "is the dataset representative?" into numbers. **Changed from the Ministry:** the teaser code shows English strings and is labelled "no need to understand yet"; it is never run (no API key in any file; the API is the API block (lessons 5.0–6.2)).  
+**Source of inspiration:** the Ministry deck **3.1** (slides 35–50: Quick, Draw! with three volunteers, its rules, the summary questions, the programmers' role, "AI changes the world", consumers to creators with the language-model code teaser, the year's road map, the summary and "with great technology comes great responsibility") and the Ministry worksheet **3.2 "תרגול לפיצוח — איך מחשב רואה בלי עיניים?"** with the teacher's solution **3.2.0** (the whole lab: early recognition, the Data page, a failure, can a person recognise it, the Israeli stop sign, why biased data is dangerous, "guessing the future" from the stroke animation, the four fill-in sentences). **Changed from the previous version (Data, Bias and Responsibility):** the three stations, bias before and after training, cultural vs social bias, the improvement plan and the developer checklist are replaced by the Ministry worksheet and its model answers; the kettle failure is now the Ministry's own example. **Kept from the old version:** the dataset audit in Python (the kettle warm-up bug and the dataset-audit code, kept as plain code (no `def`, same as the strings block)) — now only an "if time" block for fast finishers, because it turns the worksheet's question "is the dataset representative?" into numbers. **Changed from the Ministry:** the teaser code shows English strings and is labelled "no need to understand yet"; it is never run (no API key in any file; the API is the API block (lessons 5.0–6.2)).  
 **Tool-dependence rule:** Keep lesson content IDE-neutral. Any tool-specific instruction must be isolated and labeled **Tool Note – Quick, Draw!** or **Tool Note – Thonny**.
 
 ---
@@ -88,9 +88,9 @@ sender = input("Who is wishing? (grandson/granddaughter): ")
 hobbies = input("What does Grandma Sarah love? ")
 style = input("Which style? (moving/rhymes/funny): ")
 # build the prompt
-prompt = ("Write a birthday greeting for Grandma Sarah in a " + style + " style.\n"
-          "The sender is her " + sender + " and her hobbies are " + hobbies + ".\n"
-          "Weave the hobbies in naturally.")
+prompt = ("Write a birthday greeting for Grandma Sarah.\n"
+          "Style: " + style + ". Sender: " + sender + ".\n"
+          "Her hobby: " + hobbies + ".")
 # send the prompt to the language model
 response = client.models.generate_content(
     model="gemini-2.5-flash",
@@ -131,7 +131,7 @@ a) Why does the computer recognise drawings before you finish? b) Detective: on 
 
 1) A bigger dataset → easier to **learn / recognise** objects from the real world. 2) More diverse examples (countries and cultures) → more **accurate** and fairer for everyone. 3) "Bad fuel" (examples that fit only one culture) → wrong or **biased** results. 4) The game keeps the **order and movement of the strokes**, so it guesses before we finish.
 
-Fast finishers: [`Audit_Starter.py`](../exercises/Audit_Starter.py) — fix the warm-up bug (`>` should be `<`), then write `car_data_audit()`.
+Fast finishers: [`Audit_Starter.py`](../exercises/Audit_Starter.py) — fix the warm-up bug (`>` should be `<`), comment those lines out, then write the day/night/rain audit as a new plain-code stage below.
 
 ## 86–88 — Summary and responsibility (teacher)
 

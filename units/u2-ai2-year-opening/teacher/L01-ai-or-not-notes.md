@@ -85,31 +85,32 @@ Neural-network internals, training mathematics, the language-model API (lessons 
 
 Starter: [`Greeting_Starter.py`](../exercises/Greeting_Starter.py). Reference: [`Greeting_Reference.py`](solutions/Greeting_Reference.py).
 
+No functions yet (the class has not reached the functions block, lessons 4.1–4.6): every stage below is plain code, and each stage **replaces** the stage before it — students comment out the previous stage's lines before writing the next one (same convention as the strings block).
+
 ## 45–50 — Warm-up bug: the card that says "friend"
 
 ```python
-def birthday_card():
-    friend = input("Friend's name: ")
-    print("Happy birthday, friend!")
+friend = input("Friend's name: ")
+print("Happy birthday, friend!")
 ```
 
 Typed `Dana` → `Happy birthday, friend!`. The word `friend` is inside the quotes, so it is text, not the variable. Fix: `print("Happy birthday, " + friend + "!")`. Say it: a variable name inside quotes is just letters.
 
-## 50–58 — Task 1: `greeting_1()`
+## 50–58 — Task 1: a fixed greeting
 
 Two `print` lines: `Happy birthday, Grandma Sarah!` and `I wish you health and happiness!`. Run it three times. Change one word. Who decided what the program says? (the person who typed it)
 
-## 58–69 — Task 2: `greeting_2()`
+## 58–69 — Task 2: who is wishing?
 
-Ask `Who is wishing? (grandson/granddaughter): `, print the first line, then a last line that depends on the answer. Tests: `grandson` → `Your grandson wishes you health and happiness!` · `granddaughter` → `Your granddaughter wishes you health and happiness!`. (The Ministry version branches on a gendered Hebrew verb; in English the sign-off line carries the difference.)
+Comment out Task 1's two lines. Ask `Who is wishing? (grandson/granddaughter): `, print the first line again, then a last line that depends on the answer. Tests: `grandson` → `Your grandson wishes you health and happiness!` · `granddaughter` → `Your granddaughter wishes you health and happiness!`. (The Ministry version branches on a gendered Hebrew verb; in English the sign-off line carries the difference.)
 
-## 69–80 — Task 3: `greeting_3()`
+## 69–80 — Task 3: the hobby
 
-Add a question about the hobby and use the answer in one line with `+`. Test: `grandson`, `hiking` → the middle line `I wish you lots of joy with hiking!`. Run twice with the same answers: identical output — **classic code never surprises**.
+Comment out Task 2's lines, keep everything in a new copy, and add a question about the hobby, joined into one line with `+`. Test: `grandson`, `hiking` → the middle line `I wish you lots of joy with hiking!`. Run twice with the same answers: identical output — **classic code never surprises**.
 
 ## 80–85 — If time (choose one)
 
-- `greeting_4()`: ask for her age (`int`) and add a line when she is 80 or older.
+- Comment out Task 3's lines, copy them below (don't retype), and add: ask for her age (`int`) and print a line when she is 80 or older.
 - Pairs: ask a chatbot for a greeting with the same facts (no real names — only "Grandma Sarah"), twice. Write one difference between the two answers and one sentence in them that you would want to check.
 
 ## 85–90 — Save and exit check
@@ -117,7 +118,7 @@ Add a question about the hobby and use the answer in one line with `+`. Test: `g
 Save: `File › Save As` → `G8_U2_M1_Greeting_<Name>.py`. Exit check (in the brief): 1) a program that always gives the same greeting for the same answers — classic or AI? 2) one thing a chatbot's greeting needs checking for; 3) why is the calculator not AI while the autocorrect is?
 
 ### Tool Note – Thonny
-Remove the `#` from one call at the bottom for each task and put it back on the previous one.
+Put a `#` in front of every line of the previous stage before writing and running the next one — only one stage's lines should run at a time.
 
 ### Tool Note – Chatbot
 **Before class (Ministry teacher notes 3.0):** open the Gemini (or school chatbot) window in advance and use a clean, signed-out or school account, so that no personal chat history, name or account details appear on the projector. Use the chatbot the school allows. Never type a real person's name or personal details; the model's text is a draft that a person checks.
@@ -139,6 +140,6 @@ Remove the `#` from one call at the bottom for each task and put it back on the 
 # 8. Assessment Evidence (formative)
 
 - Quiz answers with a reason for each of the six products
-- `greeting_1`–`greeting_3` run with the listed tests; the warm-up fixed
+- Tasks 1–3 run with the listed tests; the warm-up fixed
 - A sentence on what differs between the classic and the AI greeting
 - Exit check

@@ -47,8 +47,8 @@ Python B (Grade 8, AI + Python), in the order of the Ministry master table. Ever
 
 ### [AI2 Year Opening, lessons 3.0–3.2](units/u2-ai2-year-opening/README.md)
 
-- Lessons 3.0–3.1 · AI or Not? A Greeting for Grandma Sarah — Classic Code vs AI: [md](units/u2-ai2-year-opening/lessons/L01-ai-or-not.md) · [html](units/u2-ai2-year-opening/lessons/L01-ai-or-not.html)
-- Lessons 3.1–3.2 · How Does a Computer See Without Eyes? Quick, Draw!, Data and the Road Ahead: [md](units/u2-ai2-year-opening/lessons/L02-quick-draw.md) · [html](units/u2-ai2-year-opening/lessons/L02-quick-draw.html)
+- Lessons 3.0–3.1 · AI or Not? A Greeting for Grandma Sarah — Classic Code vs AI: [md](units/u2-ai2-year-opening/lessons/L01-ai-or-not.md) · [html](units/u2-ai2-year-opening/lessons/L01-ai-or-not.html) · [slide deck draft](units/u2-ai2-year-opening/lessons/L01-ai-or-not/slides-draft-he.html)
+- Lessons 3.1–3.2 · How Does a Computer See Without Eyes? Quick, Draw!, Data and the Road Ahead: [md](units/u2-ai2-year-opening/lessons/L02-quick-draw.md) · [html](units/u2-ai2-year-opening/lessons/L02-quick-draw.html) · [slide deck draft](units/u2-ai2-year-opening/lessons/L02-quick-draw/slides-draft-he.html)
 
 ### [Functions, lessons 4.1–4.6](units/u3-functions/README.md)
 

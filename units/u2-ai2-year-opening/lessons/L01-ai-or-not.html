@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>שיעורים 3.0–3.1 – פתיחת שנת AI2</title>
+<title>שיעורים ⁦3.0–3.1⁩ - פתיחת שנת AI2</title>
 <style>
 :root{--bg:#f6f7fb;--card:#fff;--fg:#1d2433;--muted:#5a6478;--accent:#1f5fbf;--line:#d7dcea;--code:#eef1f8;--note:#e8f0ff;--tip:#e6f6ec;--warn:#fff3d6}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10141c;--card:#171d29;--fg:#e8ecf5;--muted:#9aa5bd;--accent:#7fb0ff;--line:#2a3347;--code:#0e121a;--note:#16233d;--tip:#12301f;--warn:#3a2f10}}
@@ -35,7 +35,7 @@ button:hover{border-color:var(--accent)}#pos{min-width:5em;text-align:center;col
 <div class="deck">
 <main>
 <section class="slide">
-<h1>שיעורים 3.0–3.1 – פתיחת שנת AI2</h1>
+<h1>שיעורים ⁦3.0–3.1⁩ - פתיחת שנת AI2</h1>
 <p>כיתה ח׳ · AI + Python B · <strong>בינה מלאכותית או לא? ברכה לסבתא שרה</strong></p>
 <p><strong>חוזים ← כותבים ← מריצים ← משווים</strong></p>
 <div class="alert important">
@@ -67,6 +67,7 @@ button:hover{border-color:var(--accent)}#pos{min-width:5em;text-align:center;col
 </div>
 <pre><code class="language-python">sender = input(&quot;Who is wishing? (grandson/granddaughter): &quot;)
 hobby = input(&quot;What does Grandma Sarah love to do? &quot;)
+print(&quot;Happy birthday, Grandma Sarah!&quot;)
 print(&quot;I wish you lots of joy with &quot; + hobby + &quot;!&quot;)
 if sender == &quot;grandson&quot;:
     print(&quot;Your grandson wishes you health and happiness!&quot;)
@@ -87,16 +88,19 @@ else:
 </section>
 <section class="slide">
 <h2>1. חימום: הכרטיס שכתוב בו "friend"</h2>
-<p>פתחו את <code>Greeting_Starter.py</code> והריצו את <code>birthday_card()</code>. הקלידו <code>Dana</code>.</p>
-<pre><code class="language-python">def birthday_card():
-    friend = input(&quot;Friend's name: &quot;)
-    print(&quot;Happy birthday, friend!&quot;)
+<p>פתחו את <code>Greeting_Starter.py</code> והריצו אותו. הקלידו <code>Dana</code>.</p>
+<pre><code class="language-python">friend = input(&quot;Friend's name: &quot;)
+print(&quot;Happy birthday, friend!&quot;)
 </code></pre>
 <p>חזו מה יודפס, הריצו ובדקו. מצאו את התקלה ותקנו כך שיודפס <code>Happy birthday, Dana!</code>.</p>
+<div class="alert note">
+<p><span class="t">NOTE</span></p>
+<p>עדיין לא למדנו פעולות (<code>def</code>) — כל שלב בתרגיל הזה הוא קוד רגיל, לא עטוף בפעולה. כל שלב <strong>מחליף</strong> את הקוד של השלב הקודם: לפני שכותבים שלב חדש, שמים <code>#</code> בתחילת כל שורה של השלב הקודם.</p>
+</div>
 </section>
 <section class="slide">
 <h2>2. משימה 1: ברכה קבועה</h2>
-<p>כתבו פונקציה בשם <code>greeting_1()</code> שמדפיסה שתי שורות:</p>
+<p>מתחת לקוד המתוקן של החימום, כתבו שתי שורות שמדפיסות:</p>
 <pre><code class="language-text">Happy birthday, Grandma Sarah!
 I wish you health and happiness!
 </code></pre>
@@ -104,31 +108,22 @@ I wish you health and happiness!
 </section>
 <section class="slide">
 <h2>3. משימה 2: מי מברך?</h2>
-<p>כתבו <code>greeting_2()</code>: שאלו <code>Who is wishing? (grandson/granddaughter):</code>, הדפיסו את השורה הראשונה, ואחריה שורה אחרונה שתלויה בתשובה (<code>if</code> / <code>else</code>).</p>
-<div dir="rtl">
-<table>
-<thead>
-<tr>
-<th>קלט</th>
-<th>פלט צפוי בשורה האחרונה</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>grandson</code></td>
-<td>&nbsp;</td>
-</tr>
-<tr>
-<td><code>granddaughter</code></td>
-<td>&nbsp;</td>
-</tr>
-</tbody>
-</table>
-</div>
+<p>שימו <code>#</code> לפני שתי השורות של משימה 1, וכתבו מתחתיהן:</p>
+<ul>
+<li>שאלו <code>Who is wishing? (grandson/granddaughter):</code> ושמרו את התשובה במשתנה.</li>
+<li>הדפיסו שוב את השורה <code>Happy birthday, Grandma Sarah!</code>.</li>
+<li>הדפיסו שורה אחרונה שתלויה בתשובה (<code>if</code> / <code>else</code>): עבור <code>grandson</code> — <code>Your grandson wishes you health and happiness!</code>; עבור <code>granddaughter</code> — <code>Your granddaughter wishes you health and happiness!</code>.</li>
+</ul>
+<p>הריצו פעם אחת עם <code>grandson</code>, ופעם נוספת עם <code>granddaughter</code>.</p>
 </section>
 <section class="slide">
 <h2>4. משימה 3: התחביב של סבתא</h2>
-<p>כתבו <code>greeting_3()</code>: הוסיפו שאלה על התחביב של סבתא שרה, ושלבו את התשובה בשורה אחת בעזרת <code>+</code>. הריצו פעמיים עם אותן תשובות.</p>
+<p>שימו <code>#</code> לפני שורות משימה 2, וכתבו גרסה חדשה שכוללת את כל מה שבמשימה 2, ובנוסף:</p>
+<ul>
+<li>שאלו שאלה נוספת על התחביב של סבתא שרה.</li>
+<li>שלבו את התשובה בשורה נוספת בעזרת <code>+</code>: <code>I wish you lots of joy with &lt;התחביב&gt;!</code>.</li>
+</ul>
+<p>הריצו פעמיים עם אותן תשובות בדיוק.</p>
 <div dir="rtl">
 <p>מה שמתם לב? האם הברכה השתנתה? למה?</p>
 </div>
@@ -137,7 +132,7 @@ I wish you health and happiness!
 <h2>5. אם נשאר זמן (בחרו אחת)</h2>
 <div dir="rtl">
 <ul>
-<li><code>greeting_4()</code>: שאלו בת כמה סבתא שרה (<code>int</code>), והוסיפו שורה אם היא בת 80 ומעלה.</li>
+<li>שימו <code>#</code> לפני שורות משימה 3 (והעתיקו אותן, בלי <code>#</code>, לקטע חדש כדי שלא תצטרכו להקליד הכול מחדש), והוסיפו: שאלו בת כמה סבתא שרה (<code>int</code>), והדפיסו שורה נוספת אם היא בת 80 ומעלה.</li>
 <li>בזוגות: בקשו מצ׳אטבוט ברכה לסבתא שרה עם אותם פרטים, פעמיים. רשמו הבדל אחד בין שתי התשובות, ומשפט אחד בברכה שהייתם רוצים לבדוק.</li>
 </ul>
 </div>
