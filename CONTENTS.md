@@ -41,7 +41,7 @@ Python B (Grade 8, AI + Python), in the order of the Ministry master table. Ever
 
 ### [Python A Review, lessons 1.0–2.3](units/u1-python-a-review/README.md)
 
-- Lessons 1.0–1.1 · Who Can Come In? — Compound Conditions, `elif` and Input Validation: [md](units/u1-python-a-review/lessons/L01-who-can-come-in.md) · [html](units/u1-python-a-review/lessons/L01-who-can-come-in.html)
+- Lessons 1.0–1.1 · `for`-Loop Review — Range Forms, Counting and Categorizing: [md](units/u1-python-a-review/lessons/L01-the-shirt-order.md) · [html](units/u1-python-a-review/lessons/L01-the-shirt-order.html)
 - Lessons 1.2–1.4 · Counting Rounds — `for`, `range` and the Five-Scores Analyzer: [md](units/u1-python-a-review/lessons/L02-counting-rounds.md) · [html](units/u1-python-a-review/lessons/L02-counting-rounds.html)
 - Lessons 2.0–2.3 · Until It's Done — the `while` Loop, the Stop Condition and Loops That Never End (Unit Checkpoint): [md](units/u1-python-a-review/lessons/L03-until-its-done.md) · [html](units/u1-python-a-review/lessons/L03-until-its-done.html)
 

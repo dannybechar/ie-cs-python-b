@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעורים 1.0–1.1 – חזרה על פייתון א&#x27;</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--fg:#1d2433;--muted:#5a6478;--accent:#1f5fbf;--line:#d7dcea;--code:#eef1f8;--note:#e8f0ff;--tip:#e6f6ec;--warn:#fff3d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10141c;--card:#171d29;--fg:#e8ecf5;--muted:#9aa5bd;--accent:#7fb0ff;--line:#2a3347;--code:#0e121a;--note:#16233d;--tip:#12301f;--warn:#3a2f10}}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--fg);font:18px/1.6 "Segoe UI",Arial,sans-serif}
+.deck{display:flex;flex-direction:column;height:100%}
+main{flex:1;min-height:0;display:flex;justify-content:center;padding:16px}
+.slide{display:none;width:100%;max-width:980px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;overflow:auto}
+.slide.on{display:block}
+h1{font-size:2em;margin:.2em 0}h2{font-size:1.45em;margin:.1em 0 .6em;color:var(--accent)}
+table{border-collapse:collapse;width:100%;margin:.6em 0}th,td{border:1px solid var(--line);padding:6px 10px;text-align:start;unicode-bidi:plaintext}
+th{background:var(--code)}
+pre{direction:ltr;text-align:left;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:10px 14px;overflow:auto;font-size:.92em}
+code{display:inline-block;direction:ltr;unicode-bidi:isolate;background:var(--code);border-radius:4px;padding:0 4px;font-family:Consolas,"Courier New",monospace}
+pre code{background:none;padding:0}
+.alert{border-inline-start:5px solid var(--accent);background:var(--note);border-radius:8px;padding:6px 14px;margin:.8em 0}
+.alert.tip{background:var(--tip)}.alert.warning,.alert.caution{background:var(--warn)}
+.alert .t{font-weight:700;display:block;color:var(--muted);font-size:.8em;letter-spacing:.04em}
+nav{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 16px;border-top:1px solid var(--line);background:var(--card)}
+button{font:inherit;padding:8px 18px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+button:hover{border-color:var(--accent)}#pos{min-width:5em;text-align:center;color:var(--muted);direction:ltr;unicode-bidi:isolate}
+@media (max-width:600px){body{font-size:16px}.slide{padding:14px}main{padding:8px}}
+@media print{html,body{height:auto}body{background:#fff;color:#000;font-size:14pt}nav{display:none}.deck,main{display:block;padding:0}
+.slide{display:block!important;max-width:none;border:0;border-radius:0;padding:0;overflow:visible;page-break-after:always;break-after:page}
+.slide:last-child{page-break-after:auto}.alert,pre,th,code{background:#fff!important;border:1px solid #999}}
+</style>
+</head>
+<body>
+<div class="deck">
+<main>
+<section class="slide">
+<h1>שיעורים 1.0–1.1 – חזרה על פייתון א'</h1>
+<p>כיתה ח׳ · AI + Python B · <strong>לולאת for מחדש: טווחים, ספירה ומיון הזמנת חולצות</strong></p>
+<p><strong>קוראים ← חוזים ← מריצים ← בודקים ← מתקנים</strong></p>
+<div class="alert important">
+<p><span class="t">IMPORTANT</span></p>
+<p>ב-<code>range(start, stop, step)</code> הערך <code>stop</code> <strong>לא נכלל אף פעם</strong>. עם <code>step</code> שלילי <code>start</code> חייב להיות גדול מ-<code>stop</code>.</p>
+</div>
+</section>
+<section class="slide">
+<h2>דף עזר</h2>
+<pre><code class="language-python">for item in range(100, 120, 5):
+    print(item, end=&quot; &quot;)
+</code></pre>
+<div dir="rtl">
+<table>
+<thead>
+<tr>
+<th>תבנית</th>
+<th>דוגמה</th>
+<th>ערכים</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>range(stop)</code></td>
+<td><code>range(5)</code></td>
+<td>0, 1, 2, 3, 4</td>
+</tr>
+<tr>
+<td><code>range(start, stop)</code></td>
+<td><code>range(3, 9)</code></td>
+<td>3, 4, 5, 6, 7, 8</td>
+</tr>
+<tr>
+<td><code>range(start, stop, step)</code></td>
+<td><code>range(10, 2, -2)</code></td>
+<td>10, 8, 6, 4</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div dir="rtl">
+<ul>
+<li><code>start</code> נכלל, <code>stop</code> לא נכלל אף פעם.</li>
+<li><code>step</code> חיובי סופר קדימה, <code>step</code> שלילי סופר לאחור — ואז <code>start</code> חייב להיות <strong>גדול</strong> מ-<code>stop</code>.</li>
+<li>שרשרת <code>if</code> / <code>elif</code> / <code>else</code> מריצה ענף אחד בלבד — הראשון שהתנאי שלו <code>True</code> (חזרה מפייתון א').</li>
+</ul>
+</div>
+</section>
+<section class="slide">
+<h2>1. חימום: המספרים הזוגיים שנעצרים מוקדם</h2>
+<p>פתחו את <code>Shirts_Starter.py</code>.</p>
+<pre><code class="language-python">def even_numbers():
+    for num in range(2, 20, 2):
+        print(num)
+</code></pre>
+<p>הריצו. איזה מספר אמור להיות אחרון, ואיזה מספר הודפס בפועל? תקנו שורה אחת.</p>
+</section>
+<section class="slide">
+<h2>2. משימה 1: קוראים סימנים</h2>
+<p>כתבו פונקציה בשם <code>sign_reader()</code>: קולטת כמה מספרים יגיעו, ואז קולטת כל מספר ומדפיסה <code>+</code> אם הוא 0 ומעלה, ו-<code>-</code> אחרת.</p>
+<p>בדקו עם 5 מספרים: 3, מינוס 5, 6, מינוס 7, 0 — הפלט: <code>+</code>, <code>-</code>, <code>+</code>, <code>-</code>, <code>+</code>.</p>
+</section>
+<section class="slide">
+<h2>3. משימה 2: כמה מתחלקים ב-5</h2>
+<p>כתבו פונקציה בשם <code>divisible_by_5()</code>: קולטת כמה מספרים יגיעו, ואז עבור כל מספר מדפיסה אם הוא מתחלק ב-5, ובסוף את הכמות הכוללת שמתחלקת.</p>
+<p>בדקו עם 3 מספרים: 15, 7, 20:</p>
+<div dir="rtl">
+<table>
+<thead>
+<tr>
+<th>פלט</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15 - Divided by 5</td>
+</tr>
+<tr>
+<td>7 - Not divided by 5</td>
+</tr>
+<tr>
+<td>20 - Divided by 5</td>
+</tr>
+<tr>
+<td>Total divided by 5: 2</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="slide">
+<h2>4. משימה 3: הד</h2>
+<p>כתבו פונקציה בשם <code>echo()</code>: קולטת תו אחד ומספר, ומדפיסה את התו אותו מספר פעמים, הכל בשורה אחת. השתמשו ב-<code>print(..., end="")</code> בתוך הלולאה.</p>
+<p>בדקו עם התו <code>x</code> ו-4 פעמים ← <code>xxxx</code>.</p>
+</section>
+<section class="slide">
+<h2>5. אם נשאר זמן: סכום הספרות</h2>
+<p>כתבו פונקציה בשם <code>digit_sums()</code>: קולטת כמה מספרים יגיעו, ואז עבור כל מספר תלת-ספרתי מדפיסה את סכום ספרותיו.</p>
+<div dir="rtl">
+<ul>
+<li>הספרה האחרונה: <code>num % 10</code>. הספרה האמצעית: <code>num // 10 % 10</code>. הספרה הראשונה: <code>num // 100</code>.</li>
+</ul>
+</div>
+<p>בדקו עם 789 (סכום 24) ו-123 (סכום 6).</p>
+</section>
+<section class="slide">
+<h2>6. מתעדים ושומרים</h2>
+<p>מעל כל פונקציה — הערה. רק זימון אחד פעיל.</p>
+<p>שומרים: <code>File › Save As</code> ← <code>G8_U1_M1_Shirts_&lt;Name&gt;.py</code></p>
+<hr />
+<p><strong>בדיקת יציאה:</strong></p>
+<div dir="rtl">
+<ol>
+<li>כמה ערכים נותן <code>range(3, 9)</code>, ומה הערך הראשון והאחרון שלהם?</li>
+<li>מה נותן <code>range(10, 2, -2)</code>?</li>
+<li>בפעולה שמיינה חולצות לפי מידה S / M / L, תלמיד הקליד <code>m</code> באות קטנה. איזה ענף רץ, ולמה?</li>
+</ol>
+</div>
+</section>
+</main>
+<nav><button id="prev" type="button">הקודם</button><span id="pos"></span><button id="next" type="button">הבא</button></nav>
+</div>
+<script>
+(function(){var s=[].slice.call(document.querySelectorAll('.slide')),i=0,pos=document.getElementById('pos');
+function show(n){i=Math.max(0,Math.min(s.length-1,n));s.forEach(function(e,k){e.classList.toggle('on',k===i)});s[i].scrollTop=0;
+pos.textContent=(i+1)+' / '+s.length;try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+document.getElementById('prev').onclick=function(){show(i-1)};document.getElementById('next').onclick=function(){show(i+1)};
+document.addEventListener('keydown',function(e){var k=e.key;
+if(k==='ArrowLeft'||k===' '||k==='PageDown'){e.preventDefault();show(i+1)}else if(k==='ArrowRight'||k==='PageUp'){e.preventDefault();show(i-1)}});
+var h=parseInt((location.hash||'').slice(1),10);show(h>0?h-1:0)})();
+</script>
+</body>
+</html>

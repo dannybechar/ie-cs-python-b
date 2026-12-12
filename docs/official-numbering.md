@@ -18,7 +18,7 @@ that includes **the numbers**. Meetings, decks, briefs, worksheets, the course m
 
 | File key | Official lessons (label) | English label | Theme | Main official files |
 |---|---|---|---|---|
-| `u1/m1` | שיעורים 1.0–1.1 | Lessons 1.0–1.1 | Python A review: conditions | 1.0, 1.1 (for-loop review; our content is mostly Python A conditions, partial match) |
+| `u1/m1` | שיעורים 1.0–1.1 | Lessons 1.0–1.1 | Python A review: `for`-loop review (range forms, counting, categorizing) | 1.0, 1.1 (full match — rebuilt 15 Dec 2026; the previous conditions-themed build is archived, see `units/u1-python-a-review/teacher/archived-1.0-1.1-conditions/`) |
 | `u1/m2` | שיעורים 1.2–1.4 | Lessons 1.2–1.4 | Python A review: counting rounds | 1.2 worksheet, 1.4 summary (partial match) |
 | `u1/m3` | שיעורים 2.0–2.3 | Lessons 2.0–2.3 | the `while` loop | 2.0, 2.1, 2.3 loop-trap deck |
 | `u2/m1` | שיעורים 3.0–3.1 | Lessons 3.0–3.1 | AI2 year opening: AI or not | 3.0 notes, 3.1 deck (first half) |
@@ -53,7 +53,9 @@ Whole blocks (old "Unit N"): Python A review = lessons 1.0–2.3 · AI2 year ope
 Strings = 7.1–8.7 · Advanced language model = 10.0–11.3 · Lists = 9.1–9.5 and 12.0–14.5 · Classification = 16.0–19.1 · Recommender systems = 20.0–22.1.
 In prose write the block as "the strings block (lessons 7.1–8.7)", never "Unit 5".
 
-Open points: (1) 1.1 and 1.2 have only a partial official match (official 1.x reviews the `for` loop; ours also covers conditions and counters);
+Open points: (1) `u1/m2` (1.2–1.4) still has only a partial official match (its five-scores-analyzer content goes
+beyond the Ministry's own 1.2 worksheet and 1.4 summary, though in the same spirit — `u1/m1` was brought to a full
+match on 15 Dec 2026);
 (2) our four recommender meetings cover three official lessons (21.1 is split across two meetings);
 (3) official lesson 15.x (exam preparation) and 9.2/12.2–12.4/13.4–13.5/14.3 exist only as links in `links.md`.
 

@@ -68,7 +68,7 @@ Repository layout changed on 14 Nov 2026 (lessons/teacher/exercises/assessment p
 
 | # | Meeting | Class | Notes |
 |---:|---|:---:|---|
-| 1 | `u1/m1` Lessons 1.0–1.1 Python A Review | ✅ | |
+| 1 | `u1/m1` Lessons 1.0–1.1 Python A Review | ✅ | Taught Oct 2026 under the original conditions-themed build (archived 15 Dec 2026 at `teacher/archived-1.0-1.1-conditions/`); the repo's current build of this meeting was rebuilt the same day to the official Ministry `for`-loop scope — the class was **not** retaught under the new content |
 | 2 | `u1/m2` Lessons 1.2–1.4 Python A Review | ✅ | |
 | 3 | `u1/m3` Lessons 2.0–2.3 Python A Review | ✅ | Unit checkpoint |
 | — | **Python A review written test (lessons 1.0–2.3)** | ✅ | Form A given Oct 2026 and graded; Form B retest (2 students) on 11 Nov 2026. Results stay outside the repo; see [`course-map.md`](course-map.md), Assessments |

@@ -19,7 +19,7 @@ Status: ✅ built and approved by the teacher · 🔶 built, awaiting teacher ap
 
 | # | Program unit (block) | Official hours (T/P) | Official minutes (T/P) | Meetings | Planned minutes (T/P) | Remaining | Built |
 |---|---|---:|---:|---:|---:|---:|---|
-| 1 | [Python A Review](units/u1-python-a-review) (lessons 1.0–2.3) | 6 (1 / 5) | 270 (45 / 225) | 3 | 270 (45 / 225) | 0 | ✅ 2/3 · 🔶 1/3 (Lessons 2.0–2.3 reworked) |
+| 1 | [Python A Review](units/u1-python-a-review) (lessons 1.0–2.3) | 6 (1 / 5) | 270 (45 / 225) | 3 | 270 (45 / 225) | 0 | ✅ 1/3 (Lessons 1.2–1.4) · 🔶 2/3 (Lessons 1.0–1.1 rebuilt 15 Dec 2026 to the Ministry `for`-loop scope; Lessons 2.0–2.3 reworked) |
 | 2 | [AI2 Year Opening](units/u2-ai2-year-opening) (lessons 3.0–3.2) | 4 (2 / 2) | 180 (90 / 90) | 2 | 180 (90 / 90) | 0 | 🔶 2/2 (reworked) |
 | 3 | [Functions](units/u3-functions) (lessons 4.1–4.6) | 6 (2 / 4) | 270 (90 / 180) | 3 | 270 (90 / 180) | 0 | ✅ consolidated review session approved (12 Dec 2026); superseded 3-meeting plan not separately approved |
 | 4 | [Bringing AI into Code (API)](units/u4-api) (lessons 5.0–6.2) | 4 (1 / 3) | 180 (45 / 135) | 2 | 180 (45 / 135) | 0 | 🔶 2/2 (reworked) |
@@ -28,7 +28,7 @@ Status: ✅ built and approved by the teacher · 🔶 built, awaiting teacher ap
 | 7 | [Lists](units/u7-lists) (lessons 9.1–9.5, 12.0–14.5) | 10 (3 / 7) | 450 (135 / 315) | 5 | 450 (135 / 315) | 0 | 🔶 5/5 (reworked 8 Nov 2026 to Ministry 12–14) |
 | 8 | [Classification](units/u8-classification) (lessons 16.0–19.1) | 8 (4 / 4) | 360 (180 / 180) | 4 | 360 (180 / 180) | 0 | 🔶 4/4 (reworked 8 Nov 2026 to Ministry 16–19) |
 | 9 | [Recommender Systems](units/u9-recommender-systems) (lessons 20.0–22.1) | 8 (4 / 4) | 360 (180 / 180) | 4 | 360 (180 / 180) | 0 | 🔶 4/4 (reworked 8 Nov 2026 to Ministry 20–22) |
-|  | **TOTAL** | **60 (21 / 39)** | **2,700 (945 / 1,755)** | **30** | **2,700 (990 / 1,710)** | **0** | **30/30 built; 28 meetings reworked to the Ministry materials (🔶 awaiting re-approval), 2 approved (✅: Lessons 1.0–1.1 and 1.2–1.4)** |
+|  | **TOTAL** | **60 (21 / 39)** | **2,700 (945 / 1,755)** | **30** | **2,700 (990 / 1,710)** | **0** | **30/30 built; 29 meetings reworked or rebuilt to the Ministry materials (🔶 awaiting re-approval), 1 approved (✅: Lessons 1.2–1.4)** |
 
 A unit has one Knowledge + Lab meeting (45 / 45) per theory hour; its other meetings are Lab + Lab (0 / 90).
 Folders (`units/u<N>-<slug>/`) keep their names; the file key `u<N>/m<M>` below points to the folder and file (`u5/m4` = `units/u5-strings/m4-…`). The official lesson numbers are the numbers of this repo ([`docs/official-numbering.md`](docs/official-numbering.md)).
@@ -75,7 +75,7 @@ Folders (`units/u<N>-<slug>/`) keep their names; the file key `u<N>/m<M>` below 
 
 - Dates Lessons 7.1–8.1 were taught, the weekly meeting day and the first meeting date (for the pace check).
 - When lessons 3.0–6.2 will be taught (skipped so far, 6 Nov 2026; the API block uses functions, so it must follow the functions block) — see [`class-progress.md`](class-progress.md).
-- Re-approval of the 12 reworked meetings (Lessons 2.0–2.3, 3.0–3.1, 3.1–3.2, 4.1–4.2, 4.4–4.5, 4.3 and 4.6, 5.0–5.2, 6.1–6.2, 7.1, 7.1–7.2, 8.0–8.1, 8.2–8.7) and their new NotebookLM decks.
+- Re-approval of the 13 reworked/rebuilt meetings (Lessons 1.0–1.1, 2.0–2.3, 3.0–3.1, 3.1–3.2, 4.1–4.2, 4.4–4.5, 4.3 and 4.6, 5.0–5.2, 6.1–6.2, 7.1, 7.1–7.2, 8.0–8.1, 8.2–8.7) and their new NotebookLM decks or hand-built decks.
 - Lesson + lab packages of Lessons 7.1–7.2 and 8.0–8.1 (built 6 Nov 2026 with the Lesson 7.1 recipe): confirm the themes, that Lessons 8.0–8.1 use `find`/slicing/`count` from Lessons 7.1–7.2 in stage 6 and the lab, and that Lessons 7.1–7.2 leave `lower`/`upper` to Lessons 8.0–8.1.
 - Lesson 7.1 live lesson: it brings `for … in range(len(name))` and `while` into Lesson 7.1 (the unit plan teaches the `for` loop over strings in Lessons 8.0–8.7) — confirm that is wanted, and whether the deck stays at 54 minutes.
 - Lessons 8.2–8.7 countdown: which loop per case is shown first, whether the worksheet is collected at the end of class, whether a deck is wanted.
@@ -135,7 +135,7 @@ One row per built meeting. Minutes come from the **Duration** and **Structure** 
 
 | Program unit | Meeting (file key, official lessons) | Minutes | Theory / Practice | Structure | Source | Notes |
 |---|---|---:|---:|---|---|---|
-| 1 | `u1/m1` Lessons 1.0–1.1 Python A Review | 90 | 45 / 45 | 45 knowledge + 45 lab | [`L01-who-can-come-in-notes.md`](units/u1-python-a-review/teacher/L01-who-can-come-in-notes.md) | From the codex deck + the raw Lessons 1.0–1.1; slides: `m1-slides-he.pdf` (20 slides, 90 min; NotebookLM, patched) |
+| 1 | `u1/m1` Lessons 1.0–1.1 Python A Review | 90 | 45 / 45 | 45 knowledge + 45 lab | [`L01-the-shirt-order-notes.md`](units/u1-python-a-review/teacher/L01-the-shirt-order-notes.md) | Rebuilt 15 Dec 2026 from the Ministry's own 1.0/1.1 files (`for`-loop review: range forms, counting, categorizing); previous conditions-themed build archived (taught/tested, kept as historical record); slides: `slides-draft-he.html` (13 slides, hand-built, draft) |
 | 1 | `u1/m2` Lessons 1.2–1.4 Python A Review | 90 | 0 / 90 | Lab + Lab | [`L02-counting-rounds-notes.md`](units/u1-python-a-review/teacher/L02-counting-rounds-notes.md) | From the codex deck + the raw Lessons 1.2–1.4; slides: `m2-slides-he.pdf` (17 slides, 90 min; NotebookLM, patched) |
 | 1 | `u1/m3` Lessons 2.0–2.3 Python A Review | 90 | 0 / 90 | Lab + Lab | [`L03-until-its-done-notes.md`](units/u1-python-a-review/teacher/L03-until-its-done-notes.md) | Reworked to Ministry 2.0, 2.1 and the loop-trap deck; unit checkpoint (`cubes_sum`); slides: superseded — pending new NotebookLM deck (prep folder ready, 20 slides, 90 min). |
 | 2 | `u2/m1` Lessons 3.0–3.1 AI2 Year Opening | 90 | 45 / 45 | 45 knowledge + 45 lab | [`L01-ai-or-not-notes.md`](units/u2-ai2-year-opening/teacher/L01-ai-or-not-notes.md) | Reworked to Ministry deck 3.1; classic Python greeting vs an AI greeting; slides: superseded — pending new NotebookLM deck (prep folder ready, 20 slides, 90 min). |

@@ -25,7 +25,7 @@ The unit's background paper (`background-paper.md`) is **not yet added**; it is 
 
 | # | Lesson (label · theme · Hebrew lab brief as `.md`, HTML deck, slide PDFs and worksheets) | Theory / practice min | Review status |
 |---|---|---|---|
-| 1 | **Lessons 1.0–1.1**<br>Who Can Come In? — Compound Conditions, `elif` and Input Validation<br>[md](lessons/L01-who-can-come-in.md) · [html](lessons/L01-who-can-come-in.html) · [slides PDF](lessons/L01-who-can-come-in/slides-he.pdf) | 45 / 45 | Approved by the teacher |
+| 1 | **Lessons 1.0–1.1**<br>`for`-Loop Review — Range Forms, Counting and Categorizing<br>[md](lessons/L01-the-shirt-order.md) · [html](lessons/L01-the-shirt-order.html) · [slides draft](lessons/L01-the-shirt-order/slides-draft-he.html) | 45 / 45 | Rebuilt 15 Dec 2026 — draft, not yet teacher-reviewed |
 | 2 | **Lessons 1.2–1.4**<br>Counting Rounds — `for`, `range` and the Five-Scores Analyzer<br>[md](lessons/L02-counting-rounds.md) · [html](lessons/L02-counting-rounds.html) · [slides PDF](lessons/L02-counting-rounds/slides-he.pdf) | 0 / 90 | Approved by the teacher |
 | 3 | **Lessons 2.0–2.3**<br>Until It's Done — the `while` Loop, the Stop Condition and Loops That Never End (Unit Checkpoint)<br>[md](lessons/L03-until-its-done.md) · [html](lessons/L03-until-its-done.html) · [slides PDF](lessons/L03-until-its-done/slides-he.pdf) | 0 / 90 | Built, awaiting approval |
 
@@ -35,10 +35,11 @@ The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-de
 
 | File | What it is |
 |---|---|
-| [`teacher/L01-who-can-come-in-notes.md`](teacher/L01-who-can-come-in-notes.md) | Lesson notes: minute-by-minute teacher plan |
+| [`teacher/L01-the-shirt-order-notes.md`](teacher/L01-the-shirt-order-notes.md) | Lesson notes: minute-by-minute teacher plan |
 | [`teacher/L02-counting-rounds-notes.md`](teacher/L02-counting-rounds-notes.md) | Lesson notes: minute-by-minute teacher plan |
 | [`teacher/L03-until-its-done-notes.md`](teacher/L03-until-its-done-notes.md) | Lesson notes: minute-by-minute teacher plan |
 | [`teacher/solutions/`](teacher/solutions) | Reference solutions, one `.py` per task or question (5 files) |
+| [`teacher/archived-1.0-1.1-conditions/`](teacher/archived-1.0-1.1-conditions/README.md) | **Historical record only** — the original Lessons 1.0–1.1 build (compound conditions, `elif`, validation), actually taught and tested Oct–Nov 2026, superseded 15 Dec 2026 by the `for`-loop-themed rebuild above |
 | [`teacher/unit-1-test-answer-key.md`](teacher/unit-1-test-answer-key.md) | Answer key and rubric |
 | [`teacher/unit-1-test-chatgpt-review-prompt.md`](teacher/unit-1-test-chatgpt-review-prompt.md) | Test material |
 | [`teacher/unit-1-test-for-chatgpt-review.md`](teacher/unit-1-test-for-chatgpt-review.md) | Test material |
@@ -46,9 +47,12 @@ The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-de
 
 ## Status and open checks
 
-- 2 of 3 lessons approved by the teacher; the rest are built and awaiting approval.
+- 2 of 3 lessons approved by the teacher under their *previous* build; Lessons 1.0–1.1 was rebuilt 15 Dec 2026
+  around the official Ministry `for`-loop scope and needs fresh teacher review (see its lesson notes, "Why this
+  meeting was rebuilt"); Lessons 2.0–2.3 is still built and awaiting approval.
 - Background paper: not yet added. The anchor-link check cannot run for this unit until it exists.
 - HTML decks: generated from the lab briefs; not reviewed by the teacher. Layout was checked in a browser on a sample only.
+- Lessons 1.0–1.1 also has a hand-built, animated slide deck (draft) per [`docs/standards/README.md`](../../docs/standards/README.md#presentation-slide-deck-standard-hand-built-animated) — not yet a NotebookLM PDF, not yet teacher-reviewed.
 - File names inside the folders changed in the 14 Nov 2026 restructure; older notes use the flat `m<K>-…` names (map in [`units/README.md`](../README.md)).
 
 ## Detailed materials index
@@ -59,17 +63,18 @@ The text below is the unit's earlier README, links updated to the new layout.
 
 ### Lessons 1.0–1.1 — Python A Review
 
-**Topic:** Who Can Come In? (compound conditions, `elif` and input validation)
+**Topic:** `for`-Loop Review (range forms, counting and categorizing) · 🔶 rebuilt 15 Dec 2026 to match the official Ministry scope — see the lesson notes' "Why this meeting was rebuilt"
 
-90 minutes: 45 knowledge + 45 lab · **comparisons → and / or / not → elif → trace → validate first**
+90 minutes: 45 knowledge + 45 lab · **three range forms → predict values → same-or-different → shirt-order counting with elif**
 
 | For | File | What it is |
 |---|---|---|
-| Teacher | [`L01-who-can-come-in-notes.md`](teacher/L01-who-can-come-in-notes.md) | Lesson plan |
-| Student | [`L01-who-can-come-in.md`](lessons/L01-who-can-come-in.md) | Hebrew lab brief |
-| Student | [`Entry_Starter.py`](exercises/Entry_Starter.py) | `int()` warm-up bug, the two-bug gate, stubs for Tasks 2–3 |
-| Teacher | [`Entry_Reference.py`](teacher/solutions/Entry_Reference.py) | Solutions, one function per task |
-| Teacher | [`slides-he.pdf`](lessons/L01-who-can-come-in/slides-he.pdf) | Hebrew slide deck (20 slides, NotebookLM, patched) |
+| Teacher | [`L01-the-shirt-order-notes.md`](teacher/L01-the-shirt-order-notes.md) | Lesson plan |
+| Student | [`L01-the-shirt-order.md`](lessons/L01-the-shirt-order.md) | Hebrew lab brief |
+| Student | [`Shirts_Starter.py`](exercises/Shirts_Starter.py) | Range off-by-one warm-up bug, stubs for Tasks 1–3 |
+| Teacher | [`Shirts_Reference.py`](teacher/solutions/Shirts_Reference.py) | Solutions, one function per task |
+| Teacher | [`slides-draft-he.html`](lessons/L01-the-shirt-order/slides-draft-he.html) | Hand-built animated slide deck (13 slides, draft, not yet teacher-reviewed) |
+| Teacher | [`archived-1.0-1.1-conditions/`](teacher/archived-1.0-1.1-conditions/README.md) | The original build (conditions/`elif`/validation) — historical record of what was actually taught and tested |
 
 ### Lessons 1.2–1.4 — Python A Review
 

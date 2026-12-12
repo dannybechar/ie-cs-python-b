@@ -20,7 +20,7 @@ Where the class actually is in the course: [`class-progress.md`](class-progress.
 See [`course-map.md`](course-map.md) for the unit-by-unit breakdown, the schedule and the pace check, and
 [`docs/annual-strategy.md`](docs/annual-strategy.md) for the year plan.
 
-- [Python A Review, lessons 1.0–2.3](units/u1-python-a-review) — ✅ approved (2/3: Lessons 1.0–1.1, 1.2–1.4); 🔶 Lessons 2.0–2.3 reworked to the Ministry materials, awaiting approval
+- [Python A Review, lessons 1.0–2.3](units/u1-python-a-review) — ✅ approved (1/3: Lessons 1.2–1.4); 🔶 Lessons 1.0–1.1 rebuilt 15 Dec 2026 to the official Ministry `for`-loop scope, awaiting fresh approval; 🔶 Lessons 2.0–2.3 reworked to the Ministry materials, awaiting approval
 - [AI2 Year Opening, lessons 3.0–3.2](units/u2-ai2-year-opening) — 🔶 reworked to the Ministry materials, awaiting approval (2/2)
 - [Functions, lessons 4.1–4.6](units/u3-functions) — ✅ taught as one consolidated review deck, approved by the teacher (12 Dec 2026); the 3 built lessons are superseded, kept for reference
 - [Bringing AI into Code (API), lessons 5.0–6.2](units/u4-api) — 🔶 reworked to the Ministry materials, awaiting approval (2/2)

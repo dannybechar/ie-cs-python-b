@@ -28,6 +28,10 @@ The files for the Ministry's lessons 10–22 arrived on **8 Nov 2026** (the adva
 
 | Ministry file | What it is | Our meeting (file key, official lessons) |
 |---|---|---|
+| 1.0 מצגת למורה — פייתון ב' — ביצוע חוזר | teacher deck, 30 slides: `for`-loop review | `u1/m1` Lessons 1.0–1.1 |
+| 1.1 פייתון ב' — חזרה על לולאת for | student deck, 20 slides (trimmed cut of 1.0) | `u1/m1` Lessons 1.0–1.1 |
+| 1.2 תרגול לפיצוח — לולאת for | worksheet, 3 questions | `u1/m1` (shirt-order problem reused for practice), `u1/m2` Lessons 1.2–1.4 |
+| 1.4 סיכום בקטנה — לולאות — חזרה | one-page summary sheet (range rules) | `u1/m2` Lessons 1.2–1.4 |
 | 2.0 מצגת למורה — לולאת תנאי while — חזרה | deck, 12 slides | `u1/m3` Lessons 2.0–2.3 |
 | 2.1 תרגול לפיצוח — לולאת while | worksheet, 4 questions | `u1/m3` Lessons 2.0–2.3 |
 | מלכודת הלולאה האינסופית | teacher's NotebookLM deck, 14 slides (image-only): diagnosing infinite `while` loops | `u1/m3` Lessons 2.0–2.3 |
@@ -140,7 +144,8 @@ Limits: the audits mostly read lesson notes, not every brief, starter, answer ke
 
 | Meeting (file key, official lessons) | Verdict | Main findings |
 |---|---|---|
-| `u1/m1`, `u1/m2` Lessons 1.0–1.1, 1.2–1.4 | OK | Partial official counterpart (official 1.x reviews the `for` loop); official 1.0–1.4 for-loop tasks are optional enrichment |
+| `u1/m1` Lessons 1.0–1.1 | OK | Rebuilt 15 Dec 2026 directly from the official 1.0/1.1 `for`-loop decks (full match); previous conditions-themed build archived |
+| `u1/m2` Lessons 1.2–1.4 | OK | Partial official counterpart (goes beyond the 1.2 worksheet and 1.4 summary, same spirit — five-scores analyzer, trace tables) |
 | `u1/m3` Lessons 2.0–2.3 | OK | Covers 2.0 and part of 2.1; add the other 2.1 series tasks and the Forms links |
 | `u2/m1` Lessons 3.0–3.1 | PATCH (minor) | Add the Pichai quote (3.1 slide 23) and the Gemini-window privacy tip (3.0) |
 | `u2/m2` Lessons 3.1–3.2 | PATCH | Add the Amazon CV-screening story, make the Sapir video question explicit, check our key against 3.2.0 |
