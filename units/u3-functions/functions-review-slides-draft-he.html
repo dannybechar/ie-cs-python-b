@@ -80,12 +80,6 @@ code{direction:ltr;unicode-bidi:isolate;background:#f3f4f6;border-radius:4px;pad
 .qa .hint{color:var(--muted);font-size:.8em;font-style:italic}
 .qa.revealed .hint{display:none}
 
-.preset-picker{display:flex;gap:10px;justify-content:center;margin:.2em 0}
-.preset-picker button{font:inherit;font-size:.88em;padding:4px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-weight:700;font-family:Consolas,'Courier New',monospace}
-.preset-picker button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-.combine-age{display:none}
-.combine-age.shown{display:block}
-
 .frag{opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease}
 .frag.shown{opacity:1;transform:none}
 
@@ -115,8 +109,6 @@ button:hover{border-color:var(--accent);color:var(--accent)}
   .frag{opacity:1!important;transform:none!important}
   .qa .hint{display:none}
   .carousel .example{display:block!important;margin-bottom:10px}
-  .preset-picker{display:none}
-  .combine-age{display:block!important;margin-bottom:10px}
 }
 </style>
 </head>
@@ -292,44 +284,155 @@ print("Perimeter:", res)</div>
 </section>
 
 <section class="slide">
-  <div class="banner"><h2>כתבו במחברת: תקנו את הבאג</h2></div>
+  <div class="banner"><h2>משתנה מקומי מול גלובלי — נחשו ואז בדקו</h2></div>
   <div class="body">
-    <div class="codebox">def triple(num):
-    num * 3
+    <p style="text-align:center;font-size:.9em;color:var(--muted)">בכל דוגמה: קראו את הקוד, כתבו במחברת מה יודפס, ואז לחצו רווח / ← לבדיקה.</p>
+    <div class="carousel">
+      <div class="ex-counter">דוגמה <span id="exn">1</span> / 10</div>
 
-x = triple(7)
-print(x)</div>
-    <p style="text-align:center">מה יודפס? ואיך מתקנים את הבאג — במילה אחת?</p>
-    <p style="text-align:center"><span class="frag big-reveal">None</span></p>
-    <p class="frag out" style="text-align:center">התיקון: חסרה המילה <code>return</code> → <code>return num * 3</code> → <code>21</code></p>
-  </div>
-  <div class="taskbar"><span>⏱ 2 דקות · כתבו במחברת, ואז נבדוק יחד</span></div>
-</section>
+      <div class="example shown">
+        <div class="codebox">count = 10
 
-<section class="slide">
-  <div class="banner"><h2>משתנה מקומי מול גלובלי</h2></div>
-  <div class="body">
-    <p style="text-align:center;margin:.15em 0"><code>score</code> מתחיל ב-<code>0</code>. מה קורה כש-<code>change_score()</code> משנה אותו?</p>
-    <div class="codebox" style="margin:.2em 0">score = 0
-def change_score():
-    score = 100
-    print("Inside the function:", score)
-change_score()
-print("Outside the function:", score)</div>
+def show_count():
+    print("Count is:", count)
 
-    <div class="preset-picker" data-group="globalDemo" style="margin:.1em 0">
-      <button type="button" data-val="without" class="active">בלי global</button>
-      <button type="button" data-val="with">עם global</button>
+
+show_count()</div>
+        <p class="frag out">→ <code>Count is: 10</code></p>
+        <p class="frag bullet">אפשר לקרוא משתנה גלובלי מתוך פעולה בלי לפתוח אותו כפרמטר ובלי <code>global</code>.</p>
+      </div>
+
+      <div class="example">
+        <div class="codebox">count = 10
+
+def change_count():
+    count = 99
+    print("Inside:", count)
+
+
+change_count()
+print("Outside:", count)</div>
+        <p class="frag out">→ Inside: <code>99</code>&nbsp;&nbsp;Outside: <code>10</code></p>
+        <p class="frag bullet">ה-<code>count</code> שנוצר בתוך הפעולה הוא משתנה מקומי חדש — הוא לא נוגע במשתנה הגלובלי.</p>
+      </div>
+
+      <div class="example">
+        <div class="codebox">def calculate_area():
+    area = 5 * 3
+    print("Area:", area)
+
+
+calculate_area()
+print(area)</div>
+        <p class="frag out">→ <code>Area: 15</code></p>
+        <p class="frag out">→ 💥 <code>NameError: name 'area' is not defined</code></p>
+        <p class="frag bullet"><code>area</code> נוצר בתוך הפעולה ונמחק כשהיא מסתיימת — אין לו קיום מחוץ לה.</p>
+      </div>
+
+      <div class="example">
+        <div class="codebox">score = 50
+
+def double_score(score):
+    score = score * 2
+    print("Inside:", score)
+
+
+double_score(score)
+print("Outside:", score)</div>
+        <p class="frag out">→ Inside: <code>100</code>&nbsp;&nbsp;Outside: <code>50</code></p>
+        <p class="frag bullet">הפרמטר <code>score</code> הוא עותק מקומי — גם אם יש לו את אותו השם כמו המשתנה הגלובלי.</p>
+      </div>
+
+      <div class="example">
+        <div class="codebox">score = 50
+
+def double_score():
+    global score
+    score = score * 2
+
+
+double_score()
+print(score)</div>
+        <p class="frag out">→ <code>100</code></p>
+        <p class="frag bullet"><code>global</code> מצמיד את השם למשתנה הגלובלי עצמו, בלי ליצור עותק מקומי.</p>
+      </div>
+
+      <div class="example">
+        <div class="codebox">def area_of_rectangle(width, height):
+    result = width * height
+    return result
+
+
+def average_of_two(a, b):
+    result = (a + b) / 2
+    return result
+
+
+print(area_of_rectangle(4, 5))
+print(average_of_two(10, 20))</div>
+        <p class="frag out">→ <code>20</code><br>→ <code>15.0</code></p>
+        <p class="frag bullet">לשתי הפעולות יש משתנה מקומי בשם <code>result</code> — כל אחת חיה רק בפעולה שלה, אין התנגשות.</p>
+      </div>
+
+      <div class="example">
+        <div class="codebox">total = 0
+
+def add_ten():
+    total += 10
+    print(total)
+
+
+add_ten()</div>
+        <p class="frag out">→ 💥 <code>UnboundLocalError: cannot access local<br>variable 'total' where it is not associated<br>with a value</code></p>
+        <p class="frag bullet"><code>total += 10</code> זו בעצם <code>total = total + 10</code> — יש השמה ל-<code>total</code> בתוך הפעולה, אז פייתון קובעת שהוא מקומי; אבל הוא עדיין בלי ערך כשמנסים לקרוא אותו.</p>
+      </div>
+
+      <div class="example">
+        <div class="codebox">total = 0
+
+def add_ten():
+    global total
+    total += 10
+
+
+add_ten()
+add_ten()
+print(total)</div>
+        <p class="frag out">→ <code>20</code></p>
+        <p class="frag bullet">עם <code>global</code>, כל קריאה מוסיפה למשתנה הגלובלי שנשאר קיים בין הקריאות.</p>
+      </div>
+
+      <div class="example">
+        <div class="codebox">attempts = 0
+
+def try_again():
+    global attempts
+    if attempts < 3:
+        attempts = attempts + 1
+
+
+try_again()
+try_again()
+print("Attempts:", attempts)</div>
+        <p class="frag out">→ <code>Attempts: 2</code></p>
+        <p class="frag bullet">גם בתוך <code>if</code>, <code>global</code> משנה את המשתנה הגלובלי האמיתי.</p>
+      </div>
+
+      <div class="example">
+        <div class="codebox">price = 20
+quantity = 3
+
+def total_price():
+    total = price * quantity
+    print("Total:", total)
+
+
+total_price()</div>
+        <p class="frag out">→ <code>Total: 60</code></p>
+        <p class="frag bullet">קריאה משני משתנים גלובליים, בלי לשנות אותם, לא דורשת <code>global</code> בכלל.</p>
+      </div>
+
     </div>
-
-    <div class="combine-age shown" data-age="without">
-      <p class="out" style="text-align:center;margin:.15em 0">Inside: <code>100</code> &nbsp;&nbsp; Outside: <code>0</code></p>
-    </div>
-    <div class="combine-age" data-age="with">
-      <p class="out" style="text-align:center;margin:.15em 0">Inside: <code>100</code> &nbsp;&nbsp; Outside: <code>100</code></p>
-    </div>
-
-    <p class="takeaway" style="margin:.15em 0"><span class="tag">העתיקו למחברת</span><code>global</code> מכוון למשתנה הגלובלי, במקום ליצור עותק מקומי חדש.</p>
   </div>
 </section>
 
@@ -520,19 +623,6 @@ print(total_points)</div>
 
   var h=parseInt((location.hash||'').slice(1),10);
   enter(h>0?h-1:0, false);
-})();
-</script>
-<script>
-(function(){
-  document.querySelectorAll('.preset-picker[data-group="globalDemo"]').forEach(function(w){
-    var btns = [].slice.call(w.querySelectorAll('button'));
-    var wraps = [].slice.call(document.querySelectorAll('.combine-age'));
-    function apply(val){
-      btns.forEach(function(b){ b.classList.toggle('active', b.dataset.val===val); });
-      wraps.forEach(function(s){ s.classList.toggle('shown', s.dataset.age===val); });
-    }
-    btns.forEach(function(b){ b.addEventListener('click', function(){ apply(b.dataset.val); }); });
-  });
 })();
 </script>
 </body>
