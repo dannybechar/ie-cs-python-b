@@ -28,6 +28,10 @@ pre code{background:none;padding:0}
 .frag{opacity:0;transform:translateY(6px);transition:opacity .35s ease,transform .35s ease}
 .frag.shown{opacity:1;transform:none}
 .out{direction:ltr;text-align:left;unicode-bidi:isolate;border-inline-start:3px solid var(--accent);background:var(--code);border-radius:6px;padding:4px 12px;margin:.3em 0;display:inline-block}
+.ex-counter{font-size:.85em;color:var(--muted);font-weight:700;margin:.2em 0}
+.carousel .example{display:none}
+.carousel .example.shown{display:block}
+.bullet{font-size:.9em;color:var(--muted)}
 nav{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 16px;border-top:1px solid var(--line);background:var(--card)}
 button{font:inherit;padding:8px 18px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
 button:hover{border-color:var(--accent)}#pos{min-width:5em;text-align:center;color:var(--muted);direction:ltr;unicode-bidi:isolate}
@@ -35,7 +39,7 @@ button:hover{border-color:var(--accent)}#pos{min-width:5em;text-align:center;col
 @media print{html,body{height:auto}body{background:#fff;color:#000;font-size:14pt}nav{display:none}.deck,main{display:block;padding:0}
 .slide{display:block!important;max-width:none;border:0;border-radius:0;padding:0;overflow:visible;page-break-after:always;break-after:page}
 .slide:last-child{page-break-after:auto}.alert,pre,th,code{background:#fff!important;border:1px solid #999}
-.frag{opacity:1!important;transform:none!important}}
+.frag{opacity:1!important;transform:none!important}.carousel .example{display:block!important;margin-bottom:10px}}
 </style>
 </head>
 <body>
@@ -80,27 +84,143 @@ greet(14, "Dana")
 </section>
 
 <section class="slide">
-<h2><code>print</code> מול <code>return</code> — וארבעת סוגי הפעולות</h2>
-<div class="cols">
-<div><pre><code class="language-python">def square_print(num):
-    print(num ** 2)
-</code></pre></div>
-<div><pre><code class="language-python">def square_return(num):
+<h2>מה הפעולה מחזירה? נחשו ואז בדקו</h2>
+<p>בכל דוגמה: קראו את הקוד, כתבו במחברת מה יודפס, ואז לחצו רווח / ← כדי לבדוק.</p>
+<div class="carousel">
+<div class="ex-counter">דוגמה <span id="exn">1</span> / 11</div>
+
+<div class="example shown">
+<pre><code class="language-python">def square_return(num):
     return num ** 2
-</code></pre></div>
+
+
+x = square_return(5)
+print(x)
+</code></pre>
+<p class="frag">→ <span class="out">25</span></p>
 </div>
-<p><code>square_print(5)</code> מדפיסה <code>25</code> ואי אפשר "לתפוס" אותו. <code>x = square_return(5)</code> — עכשיו <code>x</code> מכיל <code>25</code>.</p>
-<div class="alert warning frag">
-<p><span class="t">שימו לב — טעות נפוצה</span></p>
-<p>פעולה בלי <code>return</code> (או עם <code>num ** 2</code> בלי המילה <code>return</code>) מחזירה <code>None</code> — שכחת <code>return</code> היא אחת הטעויות הנפוצות ביותר.</p>
+
+<div class="example">
+<pre><code class="language-python">def double(num):
+    return num * 2
+
+
+result = double(6)
+print(result)
+</code></pre>
+<p class="frag">→ <span class="out">12</span></p>
 </div>
-<table>
-<thead><tr><th></th><th>פרמטר אחד</th><th>כמה פרמטרים</th></tr></thead>
-<tbody>
-<tr class="frag"><td><strong>ללא <code>return</code></strong></td><td><code>def f(n): print(n)</code></td><td><code>def f(a, b): print(a, b)</code></td></tr>
-<tr class="frag"><td><strong>עם <code>return</code></strong></td><td><code>def f(n): return n**2</code></td><td><code>def f(a, b): return a+b</code></td></tr>
-</tbody>
-</table>
+
+<div class="example">
+<pre><code class="language-python">def show_then_return(num):
+    return num
+    print("this line never runs")
+
+
+show_then_return(5)
+</code></pre>
+<p class="frag">→ <span class="out">כלום לא מודפס</span></p>
+<p class="frag bullet">הפקודה <code>print("this line never runs")</code> נמצאת אחרי <code>return</code> — <code>return</code> מסיימת את הפעולה מיד, השורה אחריה לא רצה.</p>
+</div>
+
+<div class="example">
+<pre><code class="language-python">def square_return(num):
+    return num ** 2
+
+
+print(square_return(5) + 10)
+</code></pre>
+<p class="frag">→ <span class="out">35</span></p>
+<p class="frag bullet">אפשר להשתמש בערך החוזר ישירות בתוך ביטוי חשבוני.</p>
+</div>
+
+<div class="example">
+<pre><code class="language-python">def square_return(num):
+    return num ** 2
+
+
+if square_return(5) > 20:
+    print("The number is big")
+</code></pre>
+<p class="frag">→ <span class="out">The number is big</span></p>
+<p class="frag bullet">אפשר להשתמש בערך החוזר ישירות בתוך <code>if</code>, בלי לשמור אותו במשתנה קודם.</p>
+</div>
+
+<div class="example">
+<pre><code class="language-python">def square_no_return(num):
+    num ** 2   # forgot the return!
+
+
+x = square_no_return(5)
+print(x)
+</code></pre>
+<p class="frag">→ <span class="out">None</span></p>
+<p class="frag bullet">בלי <code>return</code> הפעולה מחזירה אוטומטית את <code>None</code> — שכחת <code>return</code> היא אחת הטעויות הנפוצות ביותר.</p>
+</div>
+
+<div class="example">
+<pre><code class="language-python">def sum_prices(item1, item2, item3):
+    return item1 + item2 + item3
+
+
+total = sum_prices(25, 40, 30)
+print("Total price:", total)
+</code></pre>
+<p class="frag">→ <span class="out">Total price: 95</span></p>
+</div>
+
+<div class="example">
+<pre><code class="language-python">def sum_prices(item1, item2, item3):
+    return item1 + item2 + item3
+
+
+total = sum_prices(25, 40)
+</code></pre>
+<p class="frag">→ 💥 <span class="out">TypeError: sum_prices() missing 1 required<br>positional argument: 'item3'</span></p>
+<p class="frag bullet">שלושה פרמטרים בהגדרה, רק שני ארגומנטים בקריאה — חסר אחד.</p>
+</div>
+
+<div class="example">
+<pre><code class="language-python">def check_pass(grade):
+    if grade &gt;= 60:
+        return "Pass"
+        print("Congratulations!")
+    return "Fail"
+
+
+result = check_pass(85)
+print("Result:", result)
+</code></pre>
+<p class="frag">→ <span class="out">Result: Pass</span></p>
+<p class="frag bullet"><code>print("Congratulations!")</code> אחרי ה-<code>return</code> הראשון — לעולם לא רצה.</p>
+</div>
+
+<div class="example">
+<pre><code class="language-python">def get_cheaper(price1, price2):
+    if price1 &lt; price2:
+        return price1
+    else:
+        return price2
+
+
+print("Cheaper price is:", get_cheaper(80, 55))
+</code></pre>
+<p class="frag">→ <span class="out">Cheaper price is: 55</span></p>
+</div>
+
+<div class="example">
+<pre><code class="language-python">def rectangle_perimeter(length, width):
+    perimeter = 2 * (length + width)
+    return perimeter
+
+
+res = rectangle_perimeter(6, 3)
+print("Perimeter:", res)
+</code></pre>
+<p class="frag">→ <span class="out">Perimeter: 18</span></p>
+</div>
+
+</div>
 </section>
 
 <section class="slide">
@@ -216,19 +336,62 @@ print(counter)
 
   function frags(el){ return [].slice.call(el.querySelectorAll('.frag')); }
 
+  function examples(slide){
+    var c = slide.querySelector('.carousel');
+    return c ? [].slice.call(c.querySelectorAll('.example')) : null;
+  }
+
+  function updateExCounter(slide, idx){
+    var n = slide.querySelector('#exn');
+    if(n) n.textContent = idx+1;
+  }
+
   function enter(n, revealAll){
     i=Math.max(0,Math.min(slides.length-1,n));
     slides.forEach(function(e,k){ e.classList.toggle('on', k===i); });
     slides[i].scrollTop = 0;
-    var fs = frags(slides[i]);
-    var step = revealAll ? fs.length : 0;
-    slides[i].dataset.step = step;
-    fs.forEach(function(f,k){ f.classList.toggle('shown', k<step); });
+    var exs = examples(slides[i]);
+    if(exs){
+      var exIndex = revealAll ? exs.length-1 : 0;
+      exs.forEach(function(ex,k){ ex.classList.toggle('shown', k===exIndex); });
+      var efs = frags(exs[exIndex]);
+      var estep = revealAll ? efs.length : 0;
+      efs.forEach(function(f,k){ f.classList.toggle('shown', k<estep); });
+      slides[i].dataset.exIndex = exIndex;
+      slides[i].dataset.exStep = estep;
+      updateExCounter(slides[i], exIndex);
+    } else {
+      var fs = frags(slides[i]);
+      var step = revealAll ? fs.length : 0;
+      slides[i].dataset.step = step;
+      fs.forEach(function(f,k){ f.classList.toggle('shown', k<step); });
+    }
     pos.textContent=(i+1)+' / '+slides.length;
     try{ history.replaceState(null,'','#'+(i+1)); }catch(e){}
   }
 
   function advance(){
+    var exs = examples(slides[i]);
+    if(exs){
+      var exIndex = parseInt(slides[i].dataset.exIndex||'0',10);
+      var exStep = parseInt(slides[i].dataset.exStep||'0',10);
+      var efs = frags(exs[exIndex]);
+      if(exStep < efs.length){
+        efs[exStep].classList.add('shown');
+        slides[i].dataset.exStep = exStep+1;
+      } else if(exIndex < exs.length-1){
+        exs[exIndex].classList.remove('shown');
+        exIndex++;
+        exs[exIndex].classList.add('shown');
+        frags(exs[exIndex]).forEach(function(f){ f.classList.remove('shown'); });
+        slides[i].dataset.exIndex = exIndex;
+        slides[i].dataset.exStep = 0;
+        updateExCounter(slides[i], exIndex);
+      } else {
+        enter(i+1, false);
+      }
+      return;
+    }
     var fs = frags(slides[i]);
     var step = parseInt(slides[i].dataset.step||'0',10);
     if(step < fs.length){
@@ -240,6 +403,28 @@ print(counter)
   }
 
   function back(){
+    var exs = examples(slides[i]);
+    if(exs){
+      var exIndex = parseInt(slides[i].dataset.exIndex||'0',10);
+      var exStep = parseInt(slides[i].dataset.exStep||'0',10);
+      if(exStep > 0){
+        var efs = frags(exs[exIndex]);
+        efs[exStep-1].classList.remove('shown');
+        slides[i].dataset.exStep = exStep-1;
+      } else if(exIndex > 0){
+        exs[exIndex].classList.remove('shown');
+        exIndex--;
+        exs[exIndex].classList.add('shown');
+        var efs2 = frags(exs[exIndex]);
+        efs2.forEach(function(f){ f.classList.add('shown'); });
+        slides[i].dataset.exIndex = exIndex;
+        slides[i].dataset.exStep = efs2.length;
+        updateExCounter(slides[i], exIndex);
+      } else {
+        enter(i-1, true);
+      }
+      return;
+    }
     var fs = frags(slides[i]);
     var step = parseInt(slides[i].dataset.step||'0',10);
     if(step > 0){
