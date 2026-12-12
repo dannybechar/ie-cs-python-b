@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>שיעורים 4.1–4.6 – פעולות</title>
+<title>שיעורים ⁦4.1–4.6⁩ – פעולות</title>
 <style>
 :root{
   --ink:#111827; --muted:#6b7280; --line:#e5e7eb; --card:#ffffff; --bg:#f9fafb;
@@ -146,7 +146,7 @@ button:hover{border-color:var(--accent);color:var(--accent)}
 
 <section class="slide title on">
   <div class="title-inner">
-    <p class="unit">שיעורים 4.1–4.6 – פעולות</p>
+    <p class="unit">שיעורים ⁦4.1–4.6⁩ – פעולות</p>
     <h1>פרמטרים, ערך מוחזר ותחום הכרה (Scope)</h1>
     <p class="sub">איך בונים פעולה, איך היא מחזירה ערך, ואיפה המשתנים שלה "חיים"</p>
   </div>
@@ -192,7 +192,7 @@ total3 = add_tax(120)</div>
         <p class="bullet" style="text-align:center">כותבים את החישוב פעם אחת, משתמשים בו שוב ושוב.</p>
       </div>
     </div>
-    <p class="frag takeaway" style="text-align:center"><span class="tag">שאלה</span>מה קורה אם צריך לשנות את התוספת מ-10 ל-15 ש"ח? בגרסה הימנית — שינוי אחד, בשורה אחת. בגרסה השמאלית — צריך לזכור לשנות בכל מקום.</p>
+    <p class="frag takeaway" style="text-align:center"><span class="tag">שאלה</span>מה קורה אם צריך לשנות את התוספת מ-10 ל-15 ש"ח? בגרסה עם הפעולה מספיק לשנות שורה אחת. בגרסה ללא הפעולה צריך לשנות את החישוב בכל מקום שבו הוא מופיע.</p>
   </div>
 </section>
 
@@ -206,19 +206,22 @@ total3 = add_tax(120)</div>
 
 x = multiply(4, 3)
 print(x)</div>
-    <div class="exec-step frag"><span class="lbl">שלב 1:</span> התוכנית הראשית קוראת ל-<code>multiply(4, 3)</code>.
+    <div class="exec-step frag"><span class="lbl">שלב 1:</span> ההגדרה <code>def multiply(a, b):</code> רק <strong>מגדירה</strong> את הפעולה — הגוף שלה עדיין לא רץ.
       <div class="state">main: x = (עדיין לא קיים)</div>
     </div>
-    <div class="exec-step frag"><span class="lbl">שלב 2:</span> נפתח תחום הכרה חדש, רק לקריאה הזו, עם הפרמטרים.
+    <div class="exec-step frag"><span class="lbl">שלב 2:</span> התוכנית הראשית קוראת ל-<code>multiply(4, 3)</code>.
+      <div class="state">main: x = (עדיין לא קיים)</div>
+    </div>
+    <div class="exec-step frag"><span class="lbl">שלב 3:</span> נפתח תחום הכרה חדש, רק לקריאה הזו, עם הפרמטרים.
       <div class="state">multiply(): a = 4, b = 3, result = (עדיין לא קיים)</div>
     </div>
-    <div class="exec-step frag"><span class="lbl">שלב 3:</span> השורה <code>result = a * b</code> רצה ונשמרת מקומית.
+    <div class="exec-step frag"><span class="lbl">שלב 4:</span> השורה <code>result = a * b</code> רצה ונשמרת מקומית.
       <div class="state">multiply(): a = 4, b = 3, <b>result = 12</b></div>
     </div>
-    <div class="exec-step frag"><span class="lbl">שלב 4:</span> <code>return result</code> שולחת את 12 בחזרה לתוכנית הראשית, והתחום המקומי של הפעולה נסגר (<code>a</code>, <code>b</code>, <code>result</code> לא קיימים יותר).
+    <div class="exec-step frag"><span class="lbl">שלב 5:</span> <code>return result</code> שולחת את 12 בחזרה לתוכנית הראשית, והתחום המקומי של הפעולה נסגר (<code>a</code>, <code>b</code>, <code>result</code> לא קיימים יותר).
       <div class="state">main: <b>x = 12</b></div>
     </div>
-    <div class="exec-step frag"><span class="lbl">שלב 5:</span> <code>print(x)</code> מדפיס את הערך ששמור כרגע ב-<code>x</code>.
+    <div class="exec-step frag"><span class="lbl">שלב 6:</span> <code>print(x)</code> מדפיס את הערך ששמור כרגע ב-<code>x</code>.
       <div class="state">→ 12</div>
     </div>
   </div>
@@ -317,7 +320,7 @@ if square_return(5) > 20:
 
 print(square(5))</div>
     <p class="frag out" style="text-align:center">→ <code>25</code></p>
-    <p class="frag" style="text-align:center">שנו את הפעולה כך שתחזיר את המספר <strong>בחזקת שלוש</strong> (<code>num ** 3</code>) במקום בריבוע.</p>
+    <p class="frag" style="text-align:center">שנו את שם הפעולה ל-<code>cube</code> ואת החישוב כך שתחזיר את המספר <strong>בחזקת שלוש</strong> במקום בריבוע.</p>
     <p class="frag bullet" style="text-align:center">קראו לפעולה עם שלושה ערכים שונים ובדקו את התוצאות. משימת המשך: השתמשו בערך המוחזר בתוך ביטוי חשבוני נוסף (למשל <code>cube(2) + 1</code>).</p>
   </div>
   <div class="taskbar"><span>⏱ 3 דקות · כתבו, הריצו, בדקו</span></div>
@@ -353,7 +356,7 @@ print(result)</div>
 </section>
 
 <section class="slide">
-  <div class="banner"><h2>נתיבי החזרה מרובים</h2></div>
+  <div class="banner"><h2>ערך מוחזר — תנאים וטעויות נפוצות</h2></div>
   <div class="body">
     <p style="text-align:center;font-size:.9em;color:var(--muted)">בכל דוגמה: קראו את הקוד, כתבו במחברת מה יודפס, ואז לחצו רווח / ← לבדיקה.</p>
     <div class="carousel">
@@ -394,6 +397,7 @@ print(check_grade(85))
 print(check_grade(45))</div>
         <p class="frag out">→ <code>Pass</code><br>→ <code>None</code></p>
         <p class="frag bullet">אין <code>return</code> שרץ כשהציון נמוך מ-60 — הפעולה "נופלת מהסוף" ומחזירה <code>None</code>. חסר <code>else</code> או <code>return</code> נוסף.</p>
+        <p class="frag bullet">לפני שממשיכים: תקנו את הפעולה כך שתחזיר ערך תמיד — גם כשהציון נמוך מ-60.</p>
       </div>
 
       <div class="example">
@@ -431,7 +435,7 @@ print("Outside:", score)</div>
     <div class="exec-step frag"><span class="lbl">בתוך הקריאה:</span> נוצר פרמטר מקומי בשם <code>score</code>, שמקבל את הערך 50 — זה שם נפרד, בתחום הכרה נפרד.
       <div class="state">double_score(): score (מקומי) = 50</div>
     </div>
-    <div class="exec-step frag"><span class="lbl">ההשמה:</span> <code>score = score * 2</code> משנה רק את ההעתק המקומי.
+    <div class="exec-step frag"><span class="lbl">ההשמה:</span> <code>score = score * 2</code> משנה רק את הערך של המשתנה המקומי. המשתנה הגלובלי נשאר ללא שינוי.
       <div class="state">double_score(): score (מקומי) = <b>100</b> &nbsp;|&nbsp; global: score = 50 (ללא שינוי)</div>
     </div>
     <div class="exec-step frag"><span class="lbl">בסיום הקריאה:</span> התחום המקומי נעלם; הגלובלי לא השתנה.
@@ -585,7 +589,7 @@ print(points)</div>
         <p class="out" style="text-align:center">→ <code>20</code><br>→ <code>50</code></p>
       </div>
     </div>
-    <p class="frag takeaway" style="text-align:center"><span class="tag">העתיקו למחברת</span>שתי הדרכים מגיעות לאותה תוצאה. הגרסה עם פרמטר ו-<code>return</code> עדיפה בדרך כלל: היא מראה בדיוק אילו נתונים נכנסים ויוצאים מהפעולה, בלי להסתמך על <code>global</code>. נשתמש ב-<code>global</code> כשבאמת צריך כמה פעולות לשתף משתנה אחד.</p>
+    <p class="frag takeaway" style="text-align:center"><span class="tag">העתיקו למחברת</span>שתי הדרכים מגיעות לאותה תוצאה. הגרסה עם פרמטר ו-<code>return</code> עדיפה בדרך כלל: היא מראה בדיוק אילו נתונים נכנסים ויוצאים מהפעולה, בלי להסתמך על <code>global</code>. בדרך כלל נעביר מידע בין פעולות באמצעות פרמטרים וערכים מוחזרים; נשתמש ב-<code>global</code> כשאנחנו בוחרים במפורש לנהל משתנה גלובלי משותף.</p>
   </div>
 </section>
 
@@ -602,7 +606,7 @@ print(points)</div>
       </tbody>
     </table>
     <ul class="goal-list">
-      <li class="frag"><span class="ico">1</span><span><strong>מה זה <code>global</code>?</strong> משתנה שמוגדר מחוץ לכל פעולה הוא גלובלי מעצמו. המילה <code>global</code> בתוך פעולה לא יוצרת משתנה גלובלי חדש — היא מצהירה ששם מסוים, בתוך הפעולה, מתייחס למשתנה הגלובלי הקיים.</span></li>
+      <li class="frag"><span class="ico">1</span><span><strong>מה זה <code>global</code>?</strong> משתנה שמוגדר מחוץ לכל פעולה הוא גלובלי מעצמו. המילה <code>global</code> בתוך פעולה לא יוצרת עותק מקומי — היא אומרת לפייתון: השם הזה, בתוך הפעולה, שייך לתחום ההכרה הגלובלי.</span></li>
       <li class="frag"><span class="ico">2</span><span><strong>מתי צריך אותה?</strong> רק כשרוצים <strong>לשנות</strong> משתנה גלובלי מתוך הפעולה. לקריאה בלבד (בלי שינוי) היא לא נדרשת.</span></li>
       <li class="frag"><span class="ico">3</span><span><strong>איך משתמשים נכון?</strong> אפשר לכתוב אותה בכל מקום בפעולה, כל עוד זה <strong>לפני</strong> שקוראים לערך או כותבים לו; מקובל לכתוב אותה כשורה הראשונה, לשם סדר ובהירות.</span></li>
       <li class="frag"><span class="ico">4</span><span><strong>טעות נפוצה:</strong> לשכוח <code>global</code> — ההשמה יוצרת משתנה מקומי חדש, ועם <code>+=</code> מתקבל <code>UnboundLocalError</code>.</span></li>
@@ -612,50 +616,82 @@ print(points)</div>
 </section>
 
 <section class="slide">
-  <div class="banner"><h2>אתגר (לא חובה): פעולות עובדות יחד</h2></div>
+  <div class="banner"><h2>פעולה שקוראת לפעולות אחרות</h2></div>
   <div class="body">
-    <p style="text-align:center">במשחק מחשב השחקן מקבל 10 נקודות על כל מטבע שאסף, ו-50 נקודות על כל שלב שסיים.</p>
-    <div class="compose-diagram frag">
-      <div class="box">coins</div>
-      <span class="arrow2">→</span>
-      <div class="box">coin_points(coins)</div>
-      <span class="arrow2">↘</span>
+    <p style="text-align:center">חנות מחשבת את המחיר הסופי של הזמנה: מחיר לפי כמות הפריטים, בתוספת דמי משלוח לפי המשקל.</p>
+    <div class="compose-diagram frag" style="flex-direction:column;gap:4px">
+      <div style="display:flex;gap:36px;justify-content:center;flex-wrap:wrap">
+        <div class="box" style="flex:1;max-width:220px">base_cost(items)</div>
+        <div class="box" style="flex:1;max-width:220px">shipping_cost(weight)</div>
+      </div>
+      <div style="display:flex;gap:36px;justify-content:center">
+        <div class="arrow2" style="flex:1;max-width:220px;text-align:center">↓</div>
+        <div class="arrow2" style="flex:1;max-width:220px;text-align:center">↓</div>
+      </div>
+      <div class="box" style="font-weight:700">order_total(items, weight)<br><span style="font-weight:400;font-size:.9em">קוראת לשתי הפעולות ומחברת את שני הערכים המוחזרים</span></div>
     </div>
-    <div class="compose-diagram frag">
-      <div class="box">levels</div>
-      <span class="arrow2">→</span>
-      <div class="box">level_points(levels)</div>
-      <span class="arrow2">↗</span>
-    </div>
-    <div class="compose-diagram frag">
-      <span class="arrow2">⇒</span>
-      <div class="box">total_score(coins, levels)</div>
-    </div>
-    <p class="frag bullet" style="text-align:center">כתבו את שלוש הפעולות: <code>coin_points(coins)</code>, <code>level_points(levels)</code>, ו-<code>total_score(coins, levels)</code> שמשתמשת בשתי האחרות.</p>
-    <table class="frag">
-      <thead><tr><th>coins</th><th>levels</th><th>total_score</th></tr></thead>
-      <tbody>
-        <tr><td>4</td><td>2</td><td>140</td></tr>
-        <tr><td>0</td><td>3</td><td>150</td></tr>
-        <tr><td>5</td><td>0</td><td>50</td></tr>
-      </tbody>
-    </table>
+    <p class="frag bullet" style="text-align:center">פעולה אחת (<code>order_total</code>) לא חייבת לעשות את כל החישוב בעצמה — היא יכולה לקרוא לפעולות אחרות ולהשתמש בערכים שהן מחזירות.</p>
+    <p class="frag takeaway" style="text-align:center"><span class="tag">דיון</span>מה צריך לקרות בתוך <code>order_total</code> כדי שהיא תשתמש בשתי הפעולות האחרות, ולא תחשב הכול בעצמה?</p>
+    <p class="frag" style="text-align:center">במעבדה (שאלה 7, לא חובה) תכתבו בעצמכם שלוש פעולות בנויות באותו רעיון, על דוגמה אחרת.</p>
   </div>
 </section>
 
 <section class="slide">
-  <div class="banner"><h2>סיכום ובדיקת יציאה</h2></div>
+  <div class="banner"><h2>סיכום</h2></div>
   <div class="body">
     <ul class="goal-list">
       <li class="frag"><span class="ico">()</span><span>פרמטרים מתאימים לארגומנטים <strong>לפי הסדר</strong>; במקרים שלמדנו, מספר הארגומנטים חייב להתאים בדיוק למספר הפרמטרים.</span></li>
       <li class="frag"><span class="ico">→</span><span><code>return</code> שולחת ערך בחזרה לקוד שקרא לפעולה; <code>print</code> רק מציגה על המסך. בלי <code>return</code> מתקבל <code>None</code>.</span></li>
       <li class="frag"><span class="ico">#</span><span>משתנה מקומי חי רק בתוך הפעולה; לשנות משתנה גלובלי מבפנים צריך <code>global</code>.</span></li>
     </ul>
-    <ul class="goal-list">
-      <li class="frag"><span class="ico">1</span><span>פעולה אמורה להחזיר את הכפולה של מספר, אבל הקריאה מדפיסה <code>None</code>. מה חסר?</span></li>
-      <li class="frag"><span class="ico">2</span><span>משתנה <code>area</code> נוצר בתוך <code>calculate_rectangle</code>. למה הקריאה <code>print(area)</code> אחרי הקריאה מפילה <code>NameError</code>?</span></li>
-      <li class="frag"><span class="ico">3</span><span>פעולה מבצעת <code>total = total + 5</code> ונכשלת בשגיאה. מה חסר?</span></li>
-    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>בדיקת יציאה — בדיקת הבנה מהירה</h2></div>
+  <div class="body">
+    <p style="text-align:center;font-size:.9em;color:var(--muted)">בכל דוגמה: קראו את הקוד, ענו על השאלה, ואז לחצו רווח / ← לבדיקה.</p>
+    <div class="carousel">
+      <div class="ex-counter">שאלה <span id="exn">1</span> / 3</div>
+
+      <div class="example shown">
+        <div class="codebox">def double(x):
+    print(x * 2)
+
+
+result = double(5)
+print(result)</div>
+        <p style="text-align:center">מה יודפס? מדוע?</p>
+        <p class="frag out">→ <code>10</code><br>→ <code>None</code></p>
+        <p class="frag bullet"><code>print</code> מציגה את 10 על המסך, אבל לא מחזירה אותו. בלי <code>return</code>, <code>double</code> מחזירה <code>None</code> — וזה מה שנשמר ב-<code>result</code> ומודפס אחר כך.</p>
+      </div>
+
+      <div class="example">
+        <div class="codebox">x = 10
+
+def update(x):
+    x = x + 5
+
+
+update(x)
+print(x)</div>
+        <p style="text-align:center">מה יודפס? מדוע?</p>
+        <p class="frag out">→ <code>10</code></p>
+        <p class="frag bullet">הפרמטר <code>x</code> בתוך <code>update</code> הוא משתנה מקומי נפרד מה-<code>x</code> הגלובלי, גם אם יש להם אותו שם. השינוי בתוך הפעולה לא משפיע על הגלובלי.</p>
+      </div>
+
+      <div class="example">
+        <div class="codebox">def add(a, b):
+    return a + b
+
+
+print(add(5))</div>
+        <p style="text-align:center">מה הבעיה בקריאה לפעולה? איך מתקנים אותה?</p>
+        <p class="frag out">→ 💥 <code>TypeError: add() missing 1 required<br>positional argument: 'b'</code></p>
+        <p class="frag bullet">לפעולה יש שני פרמטרים (<code>a</code> ו-<code>b</code>), אבל הקריאה סיפקה ארגומנט אחד בלבד. צריך להוסיף ערך שני, למשל <code>add(5, 3)</code>.</p>
+      </div>
+
+    </div>
   </div>
 </section>
 

@@ -31,13 +31,16 @@ The unit's background paper (`background-paper.md`) is **not yet added**; it is 
 ## What is actually taught
 
 **[`functions-review-slides-draft-he.html`](functions-review-slides-draft-he.html)** — a single consolidated,
-animated 18-slide deck covering lessons 4.1–4.6: what a function is and why (with a duplicated-code motivating
-example), a step-by-step function-execution trace, parameter order and the parameter/argument distinction, return
-values (including a dedicated `print`-vs-`return` comparison and a missing-return-on-one-path example), and local
-vs global scope (including a reading-vs-receiving-data comparison and a global-vs-parameters-and-return comparison
-for accumulating a value), plus an optional function-composition challenge. This is the **source of truth for
-the Functions lesson** (teacher decision, 12 Dec 2026) and is still a draft being improved directly — do not
-regenerate it from the Ministry materials or the lessons below.
+animated 19-slide deck covering lessons 4.1–4.6: what a function is and why (with a duplicated-code motivating
+example), a step-by-step function-execution trace (including the "defining a function does not run its body" step),
+parameter order and the parameter/argument distinction, return values (including a dedicated `print`-vs-`return`
+comparison and a missing-return-on-one-path example students are asked to fix), and local vs global scope
+(including a reading-vs-receiving-data comparison and a global-vs-parameters-and-return comparison for accumulating
+a value), a function-composition discussion (a different scenario from the lab's optional challenge, so the lab
+stays independent practice), and a closing comprehension-check carousel (`print` vs `return`, local vs global,
+a missing-argument `TypeError`). This is the **source of truth for the Functions lesson** (teacher decision,
+12 Dec 2026) and is still a draft being improved directly — do not regenerate it from the Ministry materials or
+the lessons below.
 
 **Computer lab:** [`assessment/functions-review-lab-he.md`](assessment/functions-review-lab-he.md) ·
 [`assessment/functions-review-lab-he.docx`](assessment/functions-review-lab-he.docx) — six Hebrew word-problem
