@@ -7,8 +7,14 @@ Status: ✅ taught · ▶ next · ⏭ skipped for now (to be taught later) · �
 
 Repository layout changed on 14 Nov 2026 (lessons/teacher/exercises/assessment per unit): file names mentioned below may use the old flat `m<K>-…` names; see [`units/README.md`](units/README.md).
 
-## Where we are (28 Nov 2026)
+## Where we are (12 Dec 2026)
 
+- **Update 12 Dec (teacher):** P2 (loops-in-depth review + strings) was taught, **without Quiz Q1** — the teacher is
+  folding that content into a single test in the first week of January, now set for **Tuesday 5 Jan 2027**. Quiz Q1
+  as a standalone checkpoint is dropped; its material (loops `for i in range(len(st))` vs `for ch in st`, and the
+  strings-block content it covered) rolls into the 5 Jan test instead. The exact relationship between this test and
+  the plan's existing **Quiz Q2** (P5, 20 Dec) and **Test T1** (P8, 10 Jan) is not yet settled — confirm with the
+  teacher before relying on those rows. **Next up: the functions block, starting with Lessons 4.1–4.2 (`u3/m1`, P3).**
 - **Update 28 Nov — P2 plan changed (teacher):** P2 (29 Nov) is now a full strings session, not strings+functions: a
   40-minute loops-in-depth review deck, then the strings quiz Q1 — **now 40 minutes too** (round 4, was 25; absorbs
   what used to be a separate practice block, so P2 is review(40) + quiz(40) with a short buffer, not review+practice+quiz).
@@ -60,7 +66,7 @@ Repository layout changed on 14 Nov 2026 (lessons/teacher/exercises/assessment p
 | — | **Python A review written test (lessons 1.0–2.3)** | ✅ | Form A given Oct 2026 and graded; Form B retest (2 students) on 11 Nov 2026. Results stay outside the repo; see [`course-map.md`](course-map.md), Assessments |
 | 4 | `u2/m1` Lessons 3.0–3.1 AI2 Year Opening | ⏭ | Built; not taught yet |
 | 5 | `u2/m2` Lessons 3.1–3.2 AI2 Year Opening | ⏭ | Built; not taught yet |
-| 6 | `u3/m1` Lessons 4.1–4.2 Functions | ⏭ | Built; not taught yet |
+| 6 | `u3/m1` Lessons 4.1–4.2 Functions | ▶ | Built; not taught yet |
 | 7 | `u3/m2` Lessons 4.4–4.5 Functions | ⏭ | Built; not taught yet |
 | 8 | `u3/m3` Lessons 4.3, 4.6 Functions | ⏭ | Built; not taught yet |
 | 9 | `u4/m1` Lessons 5.0–5.2 Bringing AI into Code (API) | ⏭ | Built; needs the functions block first and a live run with a real key |
@@ -79,13 +85,14 @@ Repository layout changed on 14 Nov 2026 (lessons/teacher/exercises/assessment p
 | P | Sunday | Content | Quiz / test | Class |
 |---|---|---|---|:---:|
 | P1 | 22 Nov | Lessons 8.2–8.7 Strings | — | ✅ |
-| P2 | 29 Nov | Loops-in-depth review (40 min, strings) | Quiz Q1 (strings, 40 min) | ▶ |
-| P3 | 6 Dec | Lessons 4.1–4.2 Functions (bumped from P2, 28 Nov) | — | ⏳ |
+| P2 | 29 Nov | Loops-in-depth review (40 min, strings) | Quiz Q1 dropped — merged into the 5 Jan test | ✅ |
+| P3 | 6 Dec | Lessons 4.1–4.2 Functions (bumped from P2, 28 Nov) | — | ▶ |
 | P4 | 13 Dec | Lessons 4.4–4.5 Functions | — | ⏳ |
-| P5 | 20 Dec | Lessons 4.3, 4.6 (trimmed) + mixed lab | Quiz Q2 | ⏳ |
+| P5 | 20 Dec | Lessons 4.3, 4.6 (trimmed) + mixed lab | Quiz Q2 (relation to 5 Jan test TBD) | ⏳ |
 | P6 | 27 Dec | Lessons 5.0–5.2 API | — | ⏳ |
+| — | **Tue 5 Jan 2027** | **Test (loops + strings; content formerly Quiz Q1)** | **Test** | ⏳ |
 | P7 | 3 Jan | Lessons 6.1–6.2 API project | Quiz Q3 | ⏳ |
-| P8 | 10 Jan | Mixed lab | Test T1 | ⏳ |
+| P8 | 10 Jan | Mixed lab | Test T1 (relation to 5 Jan test TBD) | ⏳ |
 | P9 | 17 Jan | T1 feedback, Lessons 10.0–10.2 | — | ⏳ |
 | P10 | 24 Jan | Lessons 11.1–11.2 | Quiz Q4 | ⏳ |
 | P11 | 31 Jan | Mixed lab | Test T2 | ⏳ |
@@ -108,7 +115,7 @@ Per focus chapter (✅ taught · ◐ partly · ⏳ not yet). "Missing" = still t
 | 3 | Four kinds of function (with / without parameters, with / without return) | ⏳ | all of it (P3–P5) |
 | 4 | AI in code, API key (with functions), prompts, project | ⏳ | all of it (P6–P7); live run with a key |
 | 5 | Empty string, `+` `*`, `in`, slicing `[]` and `[::]`, `len` `find` `upper` `lower` `count` `replace` | ✅ Lessons 7.1–8.1 | — |
-| 5 | Loops: `for i in range(len(st))` vs `for ch in st` | ◐ Lessons 8.0–8.1; in-depth review + quiz Q1 on P2 | index-vs-content practice (P2, P13) |
+| 5 | Loops: `for i in range(len(st))` vs `for ch in st` | ◐ Lessons 8.0–8.1; in-depth review taught P2 (29 Nov); Quiz Q1 dropped, content moves to the 5 Jan test | index-vs-content practice (P13) |
 | 5 | Not on the exam: `startswith`, `endswith`, `isalpha`, `isnumeric` | taught in 8.0–8.1 (optional) | never examined |
 | 6 | Tokens; meaning map; self-attention | ⏳ | P9–P10 |
 | 2, 7, 8, 9 | Not on the exam | — | after 17 Mar |
