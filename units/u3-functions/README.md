@@ -31,17 +31,22 @@ The unit's background paper (`background-paper.md`) is **not yet added**; it is 
 ## What is actually taught
 
 **[`functions-review-slides-draft-he.html`](functions-review-slides-draft-he.html)** — a single consolidated,
-animated 8-slide deck covering lessons 4.1–4.6 (parameters and their order, `print` vs `return`/`None`, local vs
-global, `global`), with an activity slide after every couple of content slides. This is the **source of truth for
+animated 18-slide deck covering lessons 4.1–4.6: what a function is and why (with a duplicated-code motivating
+example), a step-by-step function-execution trace, parameter order and the parameter/argument distinction, return
+values (including a dedicated `print`-vs-`return` comparison and a missing-return-on-one-path example), and local
+vs global scope (including a reading-vs-receiving-data comparison and a global-vs-parameters-and-return comparison
+for accumulating a value), plus an optional function-composition challenge. This is the **source of truth for
 the Functions lesson** (teacher decision, 12 Dec 2026) and is still a draft being improved directly — do not
 regenerate it from the Ministry materials or the lessons below.
 
 **Computer lab:** [`assessment/functions-review-lab-he.md`](assessment/functions-review-lab-he.md) ·
 [`assessment/functions-review-lab-he.docx`](assessment/functions-review-lab-he.docx) — six Hebrew word-problem
-questions, same shape as `ie-cs-python-a`'s `L01-comparisons-lab-he.docx`: a short scenario per question, the
-student writes and runs the function on the lab computer, one shared file (`G8_U3_M1_FunctionsLab_<Name>.py`), no
-debug/fix-the-code tasks, no printed time budget or points. Covers parameter order, `return` vs using the value in
-an `if`, reading a global without changing it, and writing to a global with `global`. Reference solutions:
+questions plus an optional challenge, same shape as `ie-cs-python-a`'s `L01-comparisons-lab-he.docx`: a short
+scenario per question, the student writes and runs the function on the lab computer, one shared file
+(`G8_U3_M1_FunctionsLab_<Name>.py`), no printed time budget or points. Covers parameter order, `return` vs using
+the value in an `if`, reading a global without changing it, writing to a global with `global`, and (question 4) a
+find-and-fix debugging task with no runtime error — arguments passed in the wrong order. Question 7 is an optional
+challenge combining three functions. Reference solutions:
 [`teacher/solutions/FunctionsReviewLab_Reference.py`](teacher/solutions/FunctionsReviewLab_Reference.py) (every
 output verified by running it).
 

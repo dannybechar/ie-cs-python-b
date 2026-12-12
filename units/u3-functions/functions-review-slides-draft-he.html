@@ -83,6 +83,30 @@ code{direction:ltr;unicode-bidi:isolate;background:#f3f4f6;border-radius:4px;pad
 .frag{opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease}
 .frag.shown{opacity:1;transform:none}
 
+/* step-by-step execution / scope traces (frag-revealed, no extra JS) */
+.exec-step{border:1px solid var(--line);border-radius:8px;padding:7px 14px;margin:.22em 0;background:#fafafa}
+.exec-step .lbl{font-weight:700;color:var(--accent);font-size:.95em}
+.exec-step .state{direction:ltr;unicode-bidi:isolate;text-align:left;font-size:.88em;margin-top:.15em;
+  font-family:Consolas,"Courier New",monospace;color:var(--ink)}
+.exec-step .state b{color:var(--accent)}
+
+/* side-by-side comparisons (print vs return, global vs parameter, incorrect vs correct call) */
+.compare-two{display:flex;gap:18px;align-items:stretch}
+.compare-two>div{flex:1;border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-width:0}
+.compare-two h4{margin:0 0 .3em;font-size:1em;color:var(--accent);text-align:center}
+.compare-two .codebox{margin:.2em 0}
+
+/* parameter/argument mapping rows */
+.map-row{display:flex;align-items:center;gap:8px;direction:ltr;unicode-bidi:isolate;
+  font-family:Consolas,"Courier New",monospace;font-size:.92em;margin:.2em 0;justify-content:center}
+.map-row .arrow{color:var(--accent);font-weight:700}
+
+/* function-composition diagram */
+.compose-diagram{display:flex;align-items:center;justify-content:center;gap:10px;direction:ltr;unicode-bidi:isolate;flex-wrap:wrap}
+.compose-diagram .box{border:1px solid var(--line);border-radius:10px;padding:8px 14px;background:#fff;
+  text-align:center;font-family:Consolas,"Courier New",monospace;font-size:.85em}
+.compose-diagram .arrow2{font-size:1.3em;color:var(--accent)}
+
 nav{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 16px;border-top:1px solid var(--line);background:var(--card)}
 button{font:inherit;padding:8px 20px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-weight:600}
 button:hover{border-color:var(--accent);color:var(--accent)}
@@ -97,6 +121,7 @@ button:hover{border-color:var(--accent);color:var(--accent)}
   .body{padding:10px 22px}
   .slide.title{padding:0 24px}
   .title-inner h1{font-size:2em}
+  .compare-two{flex-direction:column}
 }
 @media print{
   html,body{height:auto;background:#fff}
@@ -104,10 +129,12 @@ button:hover{border-color:var(--accent);color:var(--accent)}
   .deck,main{display:block;padding:0}
   .stage{position:static;aspect-ratio:auto}
   .slide{position:static!important;opacity:1!important;width:100%;box-shadow:none;border:1px solid #ccc;
-    page-break-after:always;break-after:page;margin-bottom:12px}
+    page-break-after:always;break-after:page;margin-bottom:12px;display:block!important;height:auto!important}
   .slide:last-child{page-break-after:auto}
   .frag{opacity:1!important;transform:none!important}
   .qa .hint{display:none}
+  .body{overflow:visible!important;flex:none!important;height:auto!important;display:block!important}
+  .carousel{overflow:visible!important;flex:none!important;height:auto!important;display:block!important}
   .carousel .example{display:block!important;margin-bottom:10px}
 }
 </style>
@@ -129,11 +156,71 @@ button:hover{border-color:var(--accent);color:var(--accent)}
   <div class="banner"><h2>מהי פעולה? ולמה משתמשים בה?</h2></div>
   <div class="body">
     <ul class="goal-list">
-      <li class="frag"><span class="ico">()</span><span><strong>פעולה (function):</strong> קטע קוד עם שם, שאפשר להפעיל ("לקרוא לו") שוב ושוב מכל מקום בתוכנית.</span></li>
+      <li class="frag"><span class="ico">()</span><span><strong>פעולה (function):</strong> קטע קוד עם שם, שאפשר להפעיל ("לקרוא לו") שוב ושוב.</span></li>
       <li class="frag"><span class="ico">↻</span><span>כותבים את הקוד <strong>פעם אחת</strong> בתוך הפעולה, וקוראים לה כמה פעמים שצריך — בלי להעתיק קוד.</span></li>
       <li class="frag"><span class="ico">⇄</span><span>פעולה יכולה לקבל מידע מבחוץ (<strong>פרמטרים</strong>) ולהחזיר תוצאה (<strong>ערך מוחזר</strong>) לקוד שקרא לה.</span></li>
-      <li class="frag"><span class="ico">?</span><span>היום: כמה פרמטרים ובאיזה סדר, ההבדל בין <code>return</code> ל-<code>print</code>, ואיך משתנים בתוך פעולה מתנהגים.</span></li>
+      <li class="frag"><span class="ico">?</span><span>אפשר לקרוא לפעולה מכל מקום בקוד שבו השם שלה נגיש — אחרי שהיא הוגדרה.</span></li>
     </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>קוד כפול — הבעיה שפעולות פותרות</h2></div>
+  <div class="body">
+    <div class="compare-two">
+      <div>
+        <h4>בלי פעולה</h4>
+        <div class="codebox">price1 = 50
+total1 = price1 + 10
+
+price2 = 80
+total2 = price2 + 10
+
+price3 = 120
+total3 = price3 + 10</div>
+        <p class="bullet" style="text-align:center">אותו חישוב (<code>+ 10</code>) מופיע שוב ושוב.</p>
+      </div>
+      <div>
+        <h4>עם פעולה</h4>
+        <div class="codebox">def add_tax(price):
+    return price + 10
+
+
+total1 = add_tax(50)
+total2 = add_tax(80)
+total3 = add_tax(120)</div>
+        <p class="bullet" style="text-align:center">כותבים את החישוב פעם אחת, משתמשים בו שוב ושוב.</p>
+      </div>
+    </div>
+    <p class="frag takeaway" style="text-align:center"><span class="tag">שאלה</span>מה קורה אם צריך לשנות את התוספת מ-10 ל-15 ש"ח? בגרסה הימנית — שינוי אחד, בשורה אחת. בגרסה השמאלית — צריך לזכור לשנות בכל מקום.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>איך קריאה לפעולה עובדת בפועל</h2></div>
+  <div class="body">
+    <div class="codebox">def multiply(a, b):
+    result = a * b
+    return result
+
+
+x = multiply(4, 3)
+print(x)</div>
+    <div class="exec-step frag"><span class="lbl">שלב 1:</span> התוכנית הראשית קוראת ל-<code>multiply(4, 3)</code>.
+      <div class="state">main: x = (עדיין לא קיים)</div>
+    </div>
+    <div class="exec-step frag"><span class="lbl">שלב 2:</span> נפתח תחום הכרה חדש, רק לקריאה הזו, עם הפרמטרים.
+      <div class="state">multiply(): a = 4, b = 3, result = (עדיין לא קיים)</div>
+    </div>
+    <div class="exec-step frag"><span class="lbl">שלב 3:</span> השורה <code>result = a * b</code> רצה ונשמרת מקומית.
+      <div class="state">multiply(): a = 4, b = 3, <b>result = 12</b></div>
+    </div>
+    <div class="exec-step frag"><span class="lbl">שלב 4:</span> <code>return result</code> שולחת את 12 בחזרה לתוכנית הראשית, והתחום המקומי של הפעולה נסגר (<code>a</code>, <code>b</code>, <code>result</code> לא קיימים יותר).
+      <div class="state">main: <b>x = 12</b></div>
+    </div>
+    <div class="exec-step frag"><span class="lbl">שלב 5:</span> <code>print(x)</code> מדפיס את הערך ששמור כרגע ב-<code>x</code>.
+      <div class="state">→ 12</div>
+    </div>
   </div>
 </section>
 
@@ -153,11 +240,38 @@ greet(14, "Dana")</div>
 </section>
 
 <section class="slide">
-  <div class="banner"><h2>מה הפעולה מחזירה? נחשו ואז בדקו</h2></div>
+  <div class="banner"><h2>התאמת פרמטרים וארגומנטים</h2></div>
+  <div class="body">
+    <div class="compare-two">
+      <div>
+        <h4>קריאה שגויה: <code>greet(14, "Dana")</code></h4>
+        <div class="map-row">name <span class="arrow">←</span> 14</div>
+        <div class="map-row">age <span class="arrow">←</span> "Dana"</div>
+        <p class="out" style="text-align:center">→ <code>14 is Dana years old</code></p>
+      </div>
+      <div>
+        <h4>קריאה נכונה: <code>greet("Dana", 14)</code></h4>
+        <div class="map-row">name <span class="arrow">←</span> "Dana"</div>
+        <div class="map-row">age <span class="arrow">←</span> 14</div>
+        <p class="out" style="text-align:center">→ <code>Dana is 14 years old</code></p>
+      </div>
+    </div>
+    <table class="frag">
+      <thead><tr><th>מונח</th><th>משמעות</th><th>דוגמה</th></tr></thead>
+      <tbody>
+        <tr><td>פרמטר (parameter)</td><td>משתנה שמוגדר בהגדרת הפעולה</td><td><code>name</code></td></tr>
+        <tr><td>ארגומנט (argument)</td><td>הערך שמעבירים בקריאה לפעולה</td><td><code>"Dana"</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>ערך מוחזר — נחשו ואז בדקו</h2></div>
   <div class="body">
     <p style="text-align:center;font-size:.9em;color:var(--muted)">בכל דוגמה: קראו את הקוד, כתבו במחברת מה יודפס, ואז לחצו רווח / ← לבדיקה.</p>
     <div class="carousel">
-      <div class="ex-counter">דוגמה <span id="exn">1</span> / 11</div>
+      <div class="ex-counter">דוגמה <span id="exn">1</span> / 3</div>
 
       <div class="example shown">
         <div class="codebox">def square_return(num):
@@ -167,27 +281,6 @@ greet(14, "Dana")</div>
 x = square_return(5)
 print(x)</div>
         <p class="frag out">→ <code>25</code></p>
-      </div>
-
-      <div class="example">
-        <div class="codebox">def double(num):
-    return num * 2
-
-
-result = double(6)
-print(result)</div>
-        <p class="frag out">→ <code>12</code></p>
-      </div>
-
-      <div class="example">
-        <div class="codebox">def show_then_return(num):
-    return num
-    print("this line never runs")
-
-
-show_then_return(5)</div>
-        <p class="frag out">→ כלום לא מודפס</p>
-        <p class="frag bullet"><code>print("this line never runs")</code> נמצאת אחרי <code>return</code> — <code>return</code> מסיימת את הפעולה מיד, השורה אחריה לא רצה.</p>
       </div>
 
       <div class="example">
@@ -211,7 +304,62 @@ if square_return(5) > 20:
         <p class="frag bullet">אפשר להשתמש בערך החוזר ישירות בתוך <code>if</code>, בלי לשמור אותו במשתנה קודם.</p>
       </div>
 
-      <div class="example">
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>תרגול קצר בכיתה</h2></div>
+  <div class="body">
+    <div class="codebox">def square(num):
+    return num ** 2
+
+
+print(square(5))</div>
+    <p class="frag out" style="text-align:center">→ <code>25</code></p>
+    <p class="frag" style="text-align:center">שנו את הפעולה כך שתחזיר את המספר <strong>בחזקת שלוש</strong> (<code>num ** 3</code>) במקום בריבוע.</p>
+    <p class="frag bullet" style="text-align:center">קראו לפעולה עם שלושה ערכים שונים ובדקו את התוצאות. משימת המשך: השתמשו בערך המוחזר בתוך ביטוי חשבוני נוסף (למשל <code>cube(2) + 1</code>).</p>
+  </div>
+  <div class="taskbar"><span>⏱ 3 דקות · כתבו, הריצו, בדקו</span></div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2><code>print</code> לעומת <code>return</code></h2></div>
+  <div class="body">
+    <div class="compare-two">
+      <div>
+        <h4>פעולה שמדפיסה</h4>
+        <div class="codebox">def double(x):
+    print(x * 2)
+
+
+result = double(5)
+print(result)</div>
+        <p class="frag out" style="text-align:center">→ <code>10</code><br>→ <code>None</code></p>
+      </div>
+      <div>
+        <h4>פעולה שמחזירה ערך</h4>
+        <div class="codebox">def double(x):
+    return x * 2
+
+
+result = double(5)
+print(result)</div>
+        <p class="frag out" style="text-align:center">→ <code>10</code></p>
+      </div>
+    </div>
+    <p class="frag takeaway" style="text-align:center"><span class="tag">העתיקו למחברת</span><code>print</code> רק <strong>מציג</strong> ערך למשתמש על המסך. <code>return</code> <strong>שולחת</strong> ערך בחזרה לקוד שקרא לפעולה, כדי שאפשר יהיה להשתמש בו בהמשך (לשמור, לחשב, להדפיס).</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>נתיבי החזרה מרובים</h2></div>
+  <div class="body">
+    <p style="text-align:center;font-size:.9em;color:var(--muted)">בכל דוגמה: קראו את הקוד, כתבו במחברת מה יודפס, ואז לחצו רווח / ← לבדיקה.</p>
+    <div class="carousel">
+      <div class="ex-counter">דוגמה <span id="exn">1</span> / 4</div>
+
+      <div class="example shown">
         <div class="codebox">def square_no_return(num):
     num ** 2   # forgot the return!
 
@@ -220,26 +368,6 @@ x = square_no_return(5)
 print(x)</div>
         <p class="frag out">→ <code>None</code></p>
         <p class="frag bullet">בלי <code>return</code> הפעולה מחזירה אוטומטית <code>None</code> — שכחת <code>return</code> היא אחת הטעויות הנפוצות ביותר.</p>
-      </div>
-
-      <div class="example">
-        <div class="codebox">def sum_prices(item1, item2, item3):
-    return item1 + item2 + item3
-
-
-total = sum_prices(25, 40, 30)
-print("Total price:", total)</div>
-        <p class="frag out">→ <code>Total price: 95</code></p>
-      </div>
-
-      <div class="example">
-        <div class="codebox">def sum_prices(item1, item2, item3):
-    return item1 + item2 + item3
-
-
-total = sum_prices(25, 40)</div>
-        <p class="frag out">→ 💥 <code>TypeError: sum_prices() missing 1 required<br>positional argument: 'item3'</code></p>
-        <p class="frag bullet">שלושה פרמטרים בהגדרה, רק שני ארגומנטים בקריאה — חסר אחד.</p>
       </div>
 
       <div class="example">
@@ -257,6 +385,18 @@ print("Result:", result)</div>
       </div>
 
       <div class="example">
+        <div class="codebox">def check_grade(grade):
+    if grade >= 60:
+        return "Pass"
+
+
+print(check_grade(85))
+print(check_grade(45))</div>
+        <p class="frag out">→ <code>Pass</code><br>→ <code>None</code></p>
+        <p class="frag bullet">אין <code>return</code> שרץ כשהציון נמוך מ-60 — הפעולה "נופלת מהסוף" ומחזירה <code>None</code>. חסר <code>else</code> או <code>return</code> נוסף.</p>
+      </div>
+
+      <div class="example">
         <div class="codebox">def get_cheaper(price1, price2):
     if price1 < price2:
         return price1
@@ -266,17 +406,7 @@ print("Result:", result)</div>
 
 print("Cheaper price is:", get_cheaper(80, 55))</div>
         <p class="frag out">→ <code>Cheaper price is: 55</code></p>
-      </div>
-
-      <div class="example">
-        <div class="codebox">def rectangle_perimeter(length, width):
-    perimeter = 2 * (length + width)
-    return perimeter
-
-
-res = rectangle_perimeter(6, 3)
-print("Perimeter:", res)</div>
-        <p class="frag out">→ <code>Perimeter: 18</code></p>
+        <p class="frag bullet">שני נתיבי <code>return</code> אפשריים — בכל קריאה רץ בדיוק אחד מהם.</p>
       </div>
 
     </div>
@@ -284,53 +414,9 @@ print("Perimeter:", res)</div>
 </section>
 
 <section class="slide">
-  <div class="banner"><h2>משתנה מקומי מול גלובלי — נחשו ואז בדקו</h2></div>
+  <div class="banner"><h2>משתנה מקומי ומשתנה גלובלי באותו שם</h2></div>
   <div class="body">
-    <p style="text-align:center;font-size:.9em;color:var(--muted)">בכל דוגמה: קראו את הקוד, כתבו במחברת מה יודפס, ואז לחצו רווח / ← לבדיקה.</p>
-    <div class="carousel">
-      <div class="ex-counter">דוגמה <span id="exn">1</span> / 10</div>
-
-      <div class="example shown">
-        <div class="codebox">count = 10
-
-def show_count():
-    print("Count is:", count)
-
-
-show_count()</div>
-        <p class="frag out">→ <code>Count is: 10</code></p>
-        <p class="frag bullet">אפשר לקרוא משתנה גלובלי מתוך פעולה בלי לפתוח אותו כפרמטר ובלי <code>global</code>.</p>
-      </div>
-
-      <div class="example">
-        <div class="codebox">count = 10
-
-def change_count():
-    count = 99
-    print("Inside:", count)
-
-
-change_count()
-print("Outside:", count)</div>
-        <p class="frag out">→ Inside: <code>99</code>&nbsp;&nbsp;Outside: <code>10</code></p>
-        <p class="frag bullet">ה-<code>count</code> שנוצר בתוך הפעולה הוא משתנה מקומי חדש — הוא לא נוגע במשתנה הגלובלי.</p>
-      </div>
-
-      <div class="example">
-        <div class="codebox">def calculate_area():
-    area = 5 * 3
-    print("Area:", area)
-
-
-calculate_area()
-print(area)</div>
-        <p class="frag out">→ <code>Area: 15</code></p>
-        <p class="frag out">→ 💥 <code>NameError: name 'area' is not defined</code></p>
-        <p class="frag bullet"><code>area</code> נוצר בתוך הפעולה ונמחק כשהיא מסתיימת — אין לו קיום מחוץ לה.</p>
-      </div>
-
-      <div class="example">
-        <div class="codebox">score = 50
+    <div class="codebox">score = 50
 
 def double_score(score):
     score = score * 2
@@ -339,26 +425,35 @@ def double_score(score):
 
 double_score(score)
 print("Outside:", score)</div>
-        <p class="frag out">→ Inside: <code>100</code>&nbsp;&nbsp;Outside: <code>50</code></p>
-        <p class="frag bullet">הפרמטר <code>score</code> הוא עותק מקומי — גם אם יש לו את אותו השם כמו המשתנה הגלובלי.</p>
-      </div>
+    <div class="exec-step frag"><span class="lbl">לפני הקריאה:</span> <code>score</code> הגלובלי שווה 50.
+      <div class="state">global: score = 50</div>
+    </div>
+    <div class="exec-step frag"><span class="lbl">בתוך הקריאה:</span> נוצר פרמטר מקומי בשם <code>score</code>, שמקבל את הערך 50 — זה שם נפרד, בתחום הכרה נפרד.
+      <div class="state">double_score(): score (מקומי) = 50</div>
+    </div>
+    <div class="exec-step frag"><span class="lbl">ההשמה:</span> <code>score = score * 2</code> משנה רק את ההעתק המקומי.
+      <div class="state">double_score(): score (מקומי) = <b>100</b> &nbsp;|&nbsp; global: score = 50 (ללא שינוי)</div>
+    </div>
+    <div class="exec-step frag"><span class="lbl">בסיום הקריאה:</span> התחום המקומי נעלם; הגלובלי לא השתנה.
+      <div class="state">→ Inside: 100<br>→ Outside: 50</div>
+    </div>
+  </div>
+</section>
 
-      <div class="example">
-        <div class="codebox">score = 50
+<section class="slide">
+  <div class="banner"><h2>משתנה מקומי שאין לו קיום מחוץ לפעולה</h2></div>
+  <div class="body">
+    <div class="codebox">def calculate_area():
+    area = 5 * 3
+    print("Area:", area)
 
-def double_score():
-    global score
-    score = score * 2
 
-
-double_score()
-print(score)</div>
-        <p class="frag out">→ <code>100</code></p>
-        <p class="frag bullet"><code>global</code> מצמיד את השם למשתנה הגלובלי עצמו, בלי ליצור עותק מקומי.</p>
-      </div>
-
-      <div class="example">
-        <div class="codebox">def area_of_rectangle(width, height):
+calculate_area()
+print(area)</div>
+    <p class="frag out">→ <code>Area: 15</code></p>
+    <p class="frag out">→ 💥 <code>NameError: name 'area' is not defined</code></p>
+    <p class="frag bullet">השם <code>area</code> שייך לתחום ההכרה של <code>calculate_area</code> בלבד. מחוץ לפעולה השם הזה פשוט לא נגיש — לכן <code>NameError</code>.</p>
+    <div class="codebox frag" style="margin-top:.5em">def area_of_rectangle(width, height):
     result = width * height
     return result
 
@@ -370,11 +465,45 @@ def average_of_two(a, b):
 
 print(area_of_rectangle(4, 5))
 print(average_of_two(10, 20))</div>
-        <p class="frag out">→ <code>20</code><br>→ <code>15.0</code></p>
-        <p class="frag bullet">לשתי הפעולות יש משתנה מקומי בשם <code>result</code> — כל אחת חיה רק בפעולה שלה, אין התנגשות.</p>
-      </div>
+    <p class="frag out">→ <code>20</code><br>→ <code>15.0</code></p>
+    <p class="frag bullet">לשתי הפעולות יש משתנה מקומי בשם <code>result</code> — כל אחת חיה בתחום ההכרה של עצמה, אין התנגשות.</p>
+  </div>
+</section>
 
-      <div class="example">
+<section class="slide">
+  <div class="banner"><h2>קריאת משתנה גלובלי: תלות מול עצמאות</h2></div>
+  <div class="body">
+    <div class="compare-two">
+      <div>
+        <h4>תלויה במשתנים גלובליים</h4>
+        <div class="codebox">price = 20
+quantity = 3
+
+def total_price():
+    return price * quantity</div>
+        <p class="out" style="text-align:center">→ <code>total_price()</code> → <code>60</code></p>
+        <p class="bullet" style="text-align:center">עובד, אבל תלוי בשני משתנים שמוגדרים מחוץ לפעולה.</p>
+      </div>
+      <div>
+        <h4>מקבלת את הנתונים שלה</h4>
+        <div class="codebox">def total_price(price, quantity):
+    return price * quantity</div>
+        <p class="out" style="text-align:center">→ <code>total_price(20, 3)</code> → <code>60</code><br>→ <code>total_price(50, 2)</code> → <code>100</code></p>
+        <p class="bullet" style="text-align:center">אפשר לקרוא לה עם כל ערכים, בלי לגעת במשתנים גלובליים.</p>
+      </div>
+    </div>
+    <p class="frag takeaway" style="text-align:center"><span class="tag">העתיקו למחברת</span>שתי הגרסאות חוקיות בפייתון. הגרסה שמקבלת פרמטרים בדרך כלל ניתנת לשימוש חוזר ולבדיקה בקלות רבה יותר.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>שינוי משתנה גלובלי — נחשו ואז בדקו</h2></div>
+  <div class="body">
+    <p style="text-align:center;font-size:.9em;color:var(--muted)">בכל דוגמה: קראו את הקוד, כתבו במחברת מה יודפס, ואז לחצו רווח / ← לבדיקה.</p>
+    <div class="carousel">
+      <div class="ex-counter">דוגמה <span id="exn">1</span> / 3</div>
+
+      <div class="example shown">
         <div class="codebox">total = 0
 
 def add_ten():
@@ -384,7 +513,7 @@ def add_ten():
 
 add_ten()</div>
         <p class="frag out">→ 💥 <code>UnboundLocalError: cannot access local<br>variable 'total' where it is not associated<br>with a value</code></p>
-        <p class="frag bullet"><code>total += 10</code> זו בעצם <code>total = total + 10</code> — יש השמה ל-<code>total</code> בתוך הפעולה, אז פייתון קובעת שהוא מקומי; אבל הוא עדיין בלי ערך כשמנסים לקרוא אותו.</p>
+        <p class="frag bullet"><code>total += 10</code> זו בעצם <code>total = total + 10</code> — יש השמה ל-<code>total</code> בתוך הפעולה, ולכן פייתון מתייחסת אליו כמשתנה מקומי; אבל הוא עדיין בלי ערך כשמנסים לקרוא אותו באותה שורה.</p>
       </div>
 
       <div class="example">
@@ -399,7 +528,7 @@ add_ten()
 add_ten()
 print(total)</div>
         <p class="frag out">→ <code>20</code></p>
-        <p class="frag bullet">עם <code>global</code>, כל קריאה מוסיפה למשתנה הגלובלי שנשאר קיים בין הקריאות.</p>
+        <p class="frag bullet"><code>global total</code> אומרת לפייתון: השם <code>total</code> בתוך הפעולה הזו מתייחס למשתנה הגלובלי עצמו, לא למשתנה מקומי חדש. כל קריאה מוסיפה למשתנה שנשאר קיים בין הקריאות.</p>
       </div>
 
       <div class="example">
@@ -418,21 +547,45 @@ print("Attempts:", attempts)</div>
         <p class="frag bullet">גם בתוך <code>if</code>, <code>global</code> משנה את המשתנה הגלובלי האמיתי.</p>
       </div>
 
-      <div class="example">
-        <div class="codebox">price = 20
-quantity = 3
-
-def total_price():
-    total = price * quantity
-    print("Total:", total)
-
-
-total_price()</div>
-        <p class="frag out">→ <code>Total: 60</code></p>
-        <p class="frag bullet">קריאה משני משתנים גלובליים, בלי לשנות אותם, לא דורשת <code>global</code> בכלל.</p>
-      </div>
-
     </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>שתי דרכים לצבור ניקוד</h2></div>
+  <div class="body">
+    <div class="compare-two">
+      <div>
+        <h4>בעזרת <code>global</code></h4>
+        <div class="codebox">points = 0
+
+def add_bonus(bonus):
+    global points
+    points += bonus
+
+
+add_bonus(20)
+print(points)
+add_bonus(30)
+print(points)</div>
+        <p class="out" style="text-align:center">→ <code>20</code><br>→ <code>50</code></p>
+      </div>
+      <div>
+        <h4>בעזרת פרמטר ו-<code>return</code></h4>
+        <div class="codebox">points = 0
+
+def add_bonus(points, bonus):
+    return points + bonus
+
+
+points = add_bonus(points, 20)
+print(points)
+points = add_bonus(points, 30)
+print(points)</div>
+        <p class="out" style="text-align:center">→ <code>20</code><br>→ <code>50</code></p>
+      </div>
+    </div>
+    <p class="frag takeaway" style="text-align:center"><span class="tag">העתיקו למחברת</span>שתי הדרכים מגיעות לאותה תוצאה. הגרסה עם פרמטר ו-<code>return</code> עדיפה בדרך כלל: היא מראה בדיוק אילו נתונים נכנסים ויוצאים מהפעולה, בלי להסתמך על <code>global</code>. נשתמש ב-<code>global</code> כשבאמת צריך כמה פעולות לשתף משתנה אחד.</p>
   </div>
 </section>
 
@@ -442,45 +595,60 @@ total_price()</div>
     <table>
       <thead><tr><th></th><th>משתנה מקומי</th><th>משתנה גלובלי</th></tr></thead>
       <tbody>
-        <tr class="frag"><td>היכן חי?</td><td>רק בתוך הפעולה</td><td>בכל התוכנית</td></tr>
-        <tr class="frag"><td>נגיש מחוץ לפעולה?</td><td><span class="pill false">NameError</span></td><td><span class="pill true">כן</span></td></tr>
-        <tr class="frag"><td>איך יוצרים?</td><td>השמה רגילה בתוך הפעולה</td><td>המילה <code>global</code> + שם המשתנה</td></tr>
+        <tr class="frag"><td>היכן מוגדר?</td><td>בתוך פעולה, כולל הפרמטרים שלה</td><td>מחוץ לפעולות</td></tr>
+        <tr class="frag"><td>היכן נגיש?</td><td>בתוך הפעולה</td><td>בקוד הראשי ובפעולות, בהתאם לכללי תחום ההכרה</td></tr>
+        <tr class="frag"><td>אפשר לקרוא אותו מתוך פעולה?</td><td>כן, בתחום שלו</td><td>כן</td></tr>
+        <tr class="frag"><td>נדרש <code>global</code> כדי להשמה מחדש?</td><td>לא</td><td>כן, מתוך פעולה</td></tr>
       </tbody>
     </table>
     <ul class="goal-list">
-      <li class="frag"><span class="ico">1</span><span><strong>מה זה <code>global</code>?</strong> מילת מפתח שכותבים כ<strong>שורה הראשונה בתוך הפעולה</strong>, לפני השימוש במשתנה: <code>global</code> ואז שם המשתנה.</span></li>
+      <li class="frag"><span class="ico">1</span><span><strong>מה זה <code>global</code>?</strong> משתנה שמוגדר מחוץ לכל פעולה הוא גלובלי מעצמו. המילה <code>global</code> בתוך פעולה לא יוצרת משתנה גלובלי חדש — היא מצהירה ששם מסוים, בתוך הפעולה, מתייחס למשתנה הגלובלי הקיים.</span></li>
       <li class="frag"><span class="ico">2</span><span><strong>מתי צריך אותה?</strong> רק כשרוצים <strong>לשנות</strong> משתנה גלובלי מתוך הפעולה. לקריאה בלבד (בלי שינוי) היא לא נדרשת.</span></li>
-      <li class="frag"><span class="ico">3</span><span><strong>איך משתמשים נכון?</strong> אחרי ה-<code>global</code> קוראים וכותבים לשם הגלובלי כרגיל, גם עם <code>+=</code> — בלי להגדיר אותו שוב כפרמטר ובלי <code>return</code>.</span></li>
-      <li class="frag"><span class="ico">4</span><span><strong>טעות נפוצה:</strong> לשכוח <code>global</code> — ההשמה יוצרת עותק מקומי חדש, ועם <code>+=</code> מתקבל <code>UnboundLocalError</code>.</span></li>
+      <li class="frag"><span class="ico">3</span><span><strong>איך משתמשים נכון?</strong> אפשר לכתוב אותה בכל מקום בפעולה, כל עוד זה <strong>לפני</strong> שקוראים לערך או כותבים לו; מקובל לכתוב אותה כשורה הראשונה, לשם סדר ובהירות.</span></li>
+      <li class="frag"><span class="ico">4</span><span><strong>טעות נפוצה:</strong> לשכוח <code>global</code> — ההשמה יוצרת משתנה מקומי חדש, ועם <code>+=</code> מתקבל <code>UnboundLocalError</code>.</span></li>
     </ul>
     <p class="frag takeaway"><span class="tag">העתיקו למחברת</span>ברירת המחדל: כל משתנה שנוצר בתוך פעולה הוא מקומי. <code>global</code> הוא יוצא מן הכלל, לא ברירת המחדל.</p>
   </div>
 </section>
 
 <section class="slide">
-  <div class="banner"><h2>כתבו קוד: ניקוד גלובלי מצטבר</h2></div>
+  <div class="banner"><h2>אתגר (לא חובה): פעולות עובדות יחד</h2></div>
   <div class="body">
-    <p style="text-align:center">כתבו משתנה ניקוד גלובלי שמתחיל באפס, ופעולה שמקבלת בונוס כפרמטר ומוסיפה אותו לניקוד בעזרת <code>global</code>.</p>
-    <p class="bullet" style="text-align:center">משתנה גלובלי: <code>total_points</code> &nbsp;·&nbsp; פרמטר מקומי: <code>bonus</code> &nbsp;·&nbsp; פעולה: <code>add_bonus(bonus)</code></p>
-    <div class="codebox frag">total_points = 0
-
-def add_bonus(bonus):
-    global total_points
-    total_points = total_points + bonus
-
-add_bonus(20)
-print(total_points)</div>
-    <p class="frag out" style="text-align:center">→ <code>20</code></p>
+    <p style="text-align:center">במשחק מחשב השחקן מקבל 10 נקודות על כל מטבע שאסף, ו-50 נקודות על כל שלב שסיים.</p>
+    <div class="compose-diagram frag">
+      <div class="box">coins</div>
+      <span class="arrow2">→</span>
+      <div class="box">coin_points(coins)</div>
+      <span class="arrow2">↘</span>
+    </div>
+    <div class="compose-diagram frag">
+      <div class="box">levels</div>
+      <span class="arrow2">→</span>
+      <div class="box">level_points(levels)</div>
+      <span class="arrow2">↗</span>
+    </div>
+    <div class="compose-diagram frag">
+      <span class="arrow2">⇒</span>
+      <div class="box">total_score(coins, levels)</div>
+    </div>
+    <p class="frag bullet" style="text-align:center">כתבו את שלוש הפעולות: <code>coin_points(coins)</code>, <code>level_points(levels)</code>, ו-<code>total_score(coins, levels)</code> שמשתמשת בשתי האחרות.</p>
+    <table class="frag">
+      <thead><tr><th>coins</th><th>levels</th><th>total_score</th></tr></thead>
+      <tbody>
+        <tr><td>4</td><td>2</td><td>140</td></tr>
+        <tr><td>0</td><td>3</td><td>150</td></tr>
+        <tr><td>5</td><td>0</td><td>50</td></tr>
+      </tbody>
+    </table>
   </div>
-  <div class="taskbar"><span>⏱ 4 דקות · כתבו במחברת, ואז נבדוק יחד</span></div>
 </section>
 
 <section class="slide">
   <div class="banner"><h2>סיכום ובדיקת יציאה</h2></div>
   <div class="body">
     <ul class="goal-list">
-      <li class="frag"><span class="ico">()</span><span>פרמטרים מתאימים לארגומנטים <strong>לפי הסדר</strong>; מספרם חייב להתאים בדיוק.</span></li>
-      <li class="frag"><span class="ico">→</span><span><code>return</code> שולחת ערך ועוצרת את הפעולה מיד; בלי <code>return</code> מתקבל <code>None</code>.</span></li>
+      <li class="frag"><span class="ico">()</span><span>פרמטרים מתאימים לארגומנטים <strong>לפי הסדר</strong>; במקרים שלמדנו, מספר הארגומנטים חייב להתאים בדיוק למספר הפרמטרים.</span></li>
+      <li class="frag"><span class="ico">→</span><span><code>return</code> שולחת ערך בחזרה לקוד שקרא לפעולה; <code>print</code> רק מציגה על המסך. בלי <code>return</code> מתקבל <code>None</code>.</span></li>
       <li class="frag"><span class="ico">#</span><span>משתנה מקומי חי רק בתוך הפעולה; לשנות משתנה גלובלי מבפנים צריך <code>global</code>.</span></li>
     </ul>
     <ul class="goal-list">

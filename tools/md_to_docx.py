@@ -43,7 +43,10 @@ def add_runs(par, text, rtl, font=None):
         bold = chunk.startswith("**")
         code = chunk.startswith("`")
         chunk = chunk.strip("*") if bold else chunk.strip("`") if code else chunk
-        run = par.add_run(chunk)
+        # a code run inside an RTL paragraph needs a real Unicode directional isolate (not just an
+        # OOXML run property) or a mirrored/neutral character run like "()" can render reordered
+        # (e.g. before the function name) -- LRI (U+2066) ... PDI (U+2069)
+        run = par.add_run("⁦" + chunk + "⁩" if code and rtl else chunk)
         run.bold = bold or (code and WORKSHEET)
         if code or font:
             set_font(run, font or CODE_FONT)
@@ -68,8 +71,8 @@ def muted(doc, text):
     par = doc.add_paragraph()
     add_runs(par, text, rtl)
     for run in par.runs:
-        run.font.size = Pt(9.5)
-        run.font.color.rgb = RGBColor(0x66, 0x66, 0x66)
+        run.font.size = Pt(10)
+        run.font.color.rgb = RGBColor(0x4d, 0x4d, 0x4d)
     if rtl:
         set_rtl(par)
     return par
