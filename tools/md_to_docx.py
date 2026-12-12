@@ -1,5 +1,6 @@
 # Convert a simple Markdown file (headings, paragraphs, bullets, tables, code blocks) to .docx.
 # Hebrew paragraphs and tables become right-to-left; code blocks stay left-to-right.
+# "> text" is a quieter secondary line (smaller, grey) -- e.g. sample test values under a lab question.
 # Usage: python md_to_docx.py input.md output.docx [extra.py appended as a code block] [--worksheet]
 # --worksheet: code blocks become boxed grey squares, all code is bold Courier New, left-aligned and left-to-right;
 #              Hebrew paragraphs and Hebrew table cells are right-to-left and right-aligned.
@@ -12,7 +13,7 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_LINE_SPACING
-from docx.shared import Cm, Inches, Pt
+from docx.shared import Cm, Inches, Pt, RGBColor
 
 HEB = re.compile("[\u0590-\u05ff]")
 CODE_FONT = "Courier New"  # repository rule: all code is Courier New, left-to-right
@@ -56,6 +57,19 @@ def paragraph(doc, text, style=None):
     rtl = bool(HEB.search(text))
     par = doc.add_paragraph(style=style)
     add_runs(par, text, rtl)
+    if rtl:
+        set_rtl(par)
+    return par
+
+
+def muted(doc, text):
+    # "> text" -> a quieter secondary line (smaller, grey), e.g. sample test values under a lab question.
+    rtl = bool(HEB.search(text))
+    par = doc.add_paragraph()
+    add_runs(par, text, rtl)
+    for run in par.runs:
+        run.font.size = Pt(9.5)
+        run.font.color.rgb = RGBColor(0x66, 0x66, 0x66)
     if rtl:
         set_rtl(par)
     return par
@@ -217,6 +231,8 @@ def convert(src, dst, extra=None):
             prev = None
         elif re.match(r"\d+\. ", line):
             prev = paragraph(doc, line)
+        elif line.startswith("> "):
+            prev = muted(doc, line[2:])
         elif line.strip() == "<pagebreak>":
             pending_break = True  # the next heading starts a new page (invisible in Markdown renderers)
             prev = None

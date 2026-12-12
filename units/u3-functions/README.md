@@ -19,6 +19,7 @@ Python B, Grade 8 · 6 academic hours (official master table). Official scope: [
 | Read the background paper | *not yet added* (see below) |
 | See the lesson sequence, minutes and status | [`unit-plan.md`](unit-plan.md) |
 | Open a lesson (Hebrew lab brief, HTML deck, PDFs, worksheets) | [Lessons in teaching order](#lessons-in-teaching-order) |
+| Open the computer lab (Hebrew word-problem questions) | [`assessment/functions-review-lab-he.md`](assessment/functions-review-lab-he.md) · [`.docx`](assessment/functions-review-lab-he.docx) |
 | Get the student starter code and data files | [`exercises/`](exercises) |
 | Plan a lesson, see solutions, answer keys, live-demo code (**teacher-only, do not distribute**) | [`teacher/`](teacher) |
 | See external reviews | none yet: this repository has no per-unit `feedback/` folder |
@@ -34,6 +35,15 @@ animated 8-slide deck covering lessons 4.1–4.6 (parameters and their order, `p
 global, `global`), with an activity slide after every couple of content slides. This is the **source of truth for
 the Functions lesson** (teacher decision, 12 Dec 2026) and is still a draft being improved directly — do not
 regenerate it from the Ministry materials or the lessons below.
+
+**Computer lab:** [`assessment/functions-review-lab-he.md`](assessment/functions-review-lab-he.md) ·
+[`assessment/functions-review-lab-he.docx`](assessment/functions-review-lab-he.docx) — six Hebrew word-problem
+questions, same shape as `ie-cs-python-a`'s `L01-comparisons-lab-he.docx`: a short scenario per question, the
+student writes and runs the function on the lab computer, one shared file (`G8_U3_M1_FunctionsLab_<Name>.py`), no
+debug/fix-the-code tasks, no printed time budget or points. Covers parameter order, `return` vs using the value in
+an `if`, reading a global without changing it, and writing to a global with `global`. Reference solutions:
+[`teacher/solutions/FunctionsReviewLab_Reference.py`](teacher/solutions/FunctionsReviewLab_Reference.py) (every
+output verified by running it).
 
 ## Lessons in teaching order (superseded — archived background material, not taught)
 
@@ -53,6 +63,7 @@ The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-de
 | [`teacher/L02-returning-functions-practice-notes.md`](teacher/L02-returning-functions-practice-notes.md) | Lesson notes: minute-by-minute teacher plan |
 | [`teacher/L03-local-and-global-notes.md`](teacher/L03-local-and-global-notes.md) | Lesson notes: minute-by-minute teacher plan |
 | [`teacher/solutions/`](teacher/solutions) | Reference solutions, one `.py` per task or question (3 files) |
+| [`teacher/solutions/FunctionsReviewLab_Reference.py`](teacher/solutions/FunctionsReviewLab_Reference.py) | Solutions to the computer lab, one function per question |
 
 ## Status and open checks
 
