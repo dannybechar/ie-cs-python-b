@@ -26,7 +26,7 @@ The unit's background paper (`background-paper.md`) is **not yet added**; it is 
 | # | Lesson (label · theme · Hebrew lab brief as `.md`, HTML deck, slide PDFs and worksheets) | Theory / practice min | Review status |
 |---|---|---|---|
 | 1 | **Lessons 1.0–1.1**<br>`for`-Loop Review — Range Forms, Counting and Categorizing<br>[md](lessons/L01-the-shirt-order.md) · [html](lessons/L01-the-shirt-order.html) · [slides draft](lessons/L01-the-shirt-order/slides-draft-he.html) | 45 / 45 | Rebuilt 15 Dec 2026 — draft, not yet teacher-reviewed |
-| 2 | **Lessons 1.2–1.4**<br>Counting Rounds — `for`, `range` and the Five-Scores Analyzer<br>[md](lessons/L02-counting-rounds.md) · [html](lessons/L02-counting-rounds.html) · [slides PDF](lessons/L02-counting-rounds/slides-he.pdf) | 0 / 90 | Approved by the teacher |
+| 2 | **Lessons 1.2–1.4**<br>Counting Rounds — `for`, `range` and the Five-Scores Analyzer<br>[md](lessons/L02-counting-rounds.md) · [html](lessons/L02-counting-rounds.html) · [slides PDF](lessons/L02-counting-rounds/slides-he.pdf) · [slides draft](lessons/L02-counting-rounds/slides-draft-he.html) | 0 / 90 | Approved by the teacher (brief and NotebookLM deck); new hand-built deck draft not yet reviewed |
 | 3 | **Lessons 2.0–2.3**<br>Until It's Done — the `while` Loop, the Stop Condition and Loops That Never End (Unit Checkpoint)<br>[md](lessons/L03-until-its-done.md) · [html](lessons/L03-until-its-done.html) · [slides PDF](lessons/L03-until-its-done/slides-he.pdf) | 0 / 90 | Built, awaiting approval |
 
 The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-decks/`](../../tools/lesson-decks/README.md); they have not been reviewed by the teacher. GitHub shows `.html` as source: open a downloaded copy in a browser. Lesson folders `lessons/L<NN>-<slug>/` hold the PDFs (NotebookLM decks, live-lesson decks) and printable worksheets.
@@ -89,6 +89,7 @@ The text below is the unit's earlier README, links updated to the new layout.
 | Student | [`Scores_Starter.py`](exercises/Scores_Starter.py) | Overwritten-total warm-up bug, the trace task, stubs |
 | Teacher | [`Scores_Reference.py`](teacher/solutions/Scores_Reference.py) | Solutions, one function per task |
 | Teacher | [`slides-he.pdf`](lessons/L02-counting-rounds/slides-he.pdf) | Hebrew slide deck (17 slides, NotebookLM, patched) |
+| Teacher | [`slides-draft-he.html`](lessons/L02-counting-rounds/slides-draft-he.html) | Hand-built animated slide deck (10 slides, draft, not yet teacher-reviewed) — covers the meeting's guided-practice portion only |
 
 ### Lessons 2.0–2.3 — Python A Review
 
