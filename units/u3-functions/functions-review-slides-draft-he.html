@@ -90,6 +90,13 @@ code{direction:ltr;unicode-bidi:isolate;background:#f3f4f6;border-radius:4px;pad
   font-family:Consolas,"Courier New",monospace;color:var(--ink)}
 .exec-step .state b{color:var(--accent)}
 
+/* code-left / steps-right split layout (e.g. the multiply trace) */
+.exec-split{display:flex;gap:22px;flex:1;min-height:0;align-items:stretch}
+.exec-split .exec-code{flex:0 0 42%;display:flex;align-items:flex-start}
+.exec-split .exec-code .codebox{width:100%;margin:0}
+.exec-split .exec-steps{flex:1;min-width:0;display:flex;flex-direction:column;gap:.3em;overflow:auto}
+.exec-split .exec-steps .exec-step{margin:0}
+
 /* side-by-side comparisons (print vs return, global vs parameter, incorrect vs correct call) */
 .compare-two{display:flex;gap:18px;align-items:stretch}
 .compare-two>div{flex:1;border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-width:0}
@@ -199,30 +206,36 @@ total3 = add_tax(120)</div>
 <section class="slide">
   <div class="banner"><h2>איך קריאה לפעולה עובדת בפועל</h2></div>
   <div class="body">
-    <div class="codebox">def multiply(a, b):
+    <div class="exec-split" dir="ltr">
+      <div class="exec-code">
+        <div class="codebox">def multiply(a, b):
     result = a * b
     return result
 
 
 x = multiply(4, 3)
 print(x)</div>
-    <div class="exec-step frag"><span class="lbl">שלב 1:</span> ההגדרה <code>def multiply(a, b):</code> רק <strong>מגדירה</strong> את הפעולה — הגוף שלה עדיין לא רץ.
-      <div class="state">main: x = (עדיין לא קיים)</div>
-    </div>
-    <div class="exec-step frag"><span class="lbl">שלב 2:</span> התוכנית הראשית קוראת ל-<code>multiply(4, 3)</code>.
-      <div class="state">main: x = (עדיין לא קיים)</div>
-    </div>
-    <div class="exec-step frag"><span class="lbl">שלב 3:</span> נפתח תחום הכרה חדש, רק לקריאה הזו, עם הפרמטרים.
-      <div class="state">multiply(): a = 4, b = 3, result = (עדיין לא קיים)</div>
-    </div>
-    <div class="exec-step frag"><span class="lbl">שלב 4:</span> השורה <code>result = a * b</code> רצה ונשמרת מקומית.
-      <div class="state">multiply(): a = 4, b = 3, <b>result = 12</b></div>
-    </div>
-    <div class="exec-step frag"><span class="lbl">שלב 5:</span> <code>return result</code> שולחת את 12 בחזרה לתוכנית הראשית, והתחום המקומי של הפעולה נסגר (<code>a</code>, <code>b</code>, <code>result</code> לא קיימים יותר).
-      <div class="state">main: <b>x = 12</b></div>
-    </div>
-    <div class="exec-step frag"><span class="lbl">שלב 6:</span> <code>print(x)</code> מדפיס את הערך ששמור כרגע ב-<code>x</code>.
-      <div class="state">→ 12</div>
+      </div>
+      <div class="exec-steps" dir="rtl">
+        <div class="exec-step frag"><span class="lbl">שלב 1:</span> ההגדרה <code>def multiply(a, b):</code> רק <strong>מגדירה</strong> את הפעולה — הגוף שלה עדיין לא רץ.
+          <div class="state">main: x = (עדיין לא קיים)</div>
+        </div>
+        <div class="exec-step frag"><span class="lbl">שלב 2:</span> התוכנית הראשית קוראת ל-<code>multiply(4, 3)</code>.
+          <div class="state">main: x = (עדיין לא קיים)</div>
+        </div>
+        <div class="exec-step frag"><span class="lbl">שלב 3:</span> נפתח תחום הכרה חדש, רק לקריאה הזו, עם הפרמטרים.
+          <div class="state">multiply(): a = 4, b = 3, result = (עדיין לא קיים)</div>
+        </div>
+        <div class="exec-step frag"><span class="lbl">שלב 4:</span> השורה <code>result = a * b</code> רצה ונשמרת מקומית.
+          <div class="state">multiply(): a = 4, b = 3, <b>result = 12</b></div>
+        </div>
+        <div class="exec-step frag"><span class="lbl">שלב 5:</span> <code>return result</code> שולחת את 12 בחזרה לתוכנית הראשית, והתחום המקומי של הפעולה נסגר (<code>a</code>, <code>b</code>, <code>result</code> לא קיימים יותר).
+          <div class="state">main: <b>x = 12</b></div>
+        </div>
+        <div class="exec-step frag"><span class="lbl">שלב 6:</span> <code>print(x)</code> מדפיס את הערך ששמור כרגע ב-<code>x</code>.
+          <div class="state">→ 12</div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
