@@ -15,6 +15,11 @@
 pedagogical review. The lesson sequence below (`L01`–`L03`, originally 3 meetings) is **superseded for teaching**
 and kept only as archived reference, not separately approved.
 
+**It did not fit in one meeting.** 13 Dec 2026: deck slides 1–9 (through return values) and lab questions 1–4
+(classwork). 20 Dec 2026 (planned): deck slides 10–18 (local/global scope onward) and a new second lab,
+[`assessment/scope-practice-lab-he.md`](assessment/scope-practice-lab-he.md), which **replaces** lab questions 5–7 —
+built 19 Dec 2026, not yet approved by the teacher or taught.
+
 ## Lesson sequence (superseded — archived, not taught)
 
 | # | Lesson | Theory / practice min | Lesson page | Teacher notes | Status |

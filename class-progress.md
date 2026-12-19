@@ -7,8 +7,16 @@ Status: ✅ taught · ▶ next · ⏭ skipped for now (to be taught later) · �
 
 Repository layout changed on 14 Nov 2026 (lessons/teacher/exercises/assessment per unit): file names mentioned below may use the old flat `m<K>-…` names; see [`units/README.md`](units/README.md).
 
-## Where we are (12 Dec 2026)
+## Where we are (19 Dec 2026)
 
+- **Update 19 Dec (teacher):** the functions consolidated review (P4, 13 Dec 2026) **did not fit in one meeting** —
+  the teacher got through deck slides 1–9 (what a function is, the call trace, parameter order, return values) and
+  lab questions 1–4 (classwork) and plans to **complete the unit at the next meeting (P5, 20 Dec 2026)**: deck
+  slides 10–18 (local vs global scope, `global`, function composition, summary, exit check), then **a new second
+  lab**, [`units/u3-functions/assessment/scope-practice-lab-he.md`](units/u3-functions/assessment/scope-practice-lab-he.md)
+  (built 19 Dec 2026, verified, rendered and checked page-by-page, **not yet approved by the teacher**) — this
+  **replaces** the first lab's questions 5–7 (global variables, challenge) rather than continuing them, so students
+  do new scenarios instead. See the unit [`README.md`](units/u3-functions/README.md) for the full breakdown.
 - **Update 12 Dec (teacher):** lessons 4.1–4.6 Functions are now taught as **one consolidated review session** from
   `units/u3-functions/functions-review-slides-draft-he.html` — the **source of truth for this lesson** (parameters
   and their order, `return` vs `print`/`None`, local vs global, `global`), still a draft being improved directly.
@@ -74,11 +82,11 @@ Repository layout changed on 14 Nov 2026 (lessons/teacher/exercises/assessment p
 | — | **Python A review written test (lessons 1.0–2.3)** | ✅ | Form A given Oct 2026 and graded; Form B retest (2 students) on 11 Nov 2026. Results stay outside the repo; see [`course-map.md`](course-map.md), Assessments |
 | 4 | `u2/m1` Lessons 3.0–3.1 AI2 Year Opening | ⏭ | Built; not taught yet |
 | 5 | `u2/m2` Lessons 3.1–3.2 AI2 Year Opening | ⏭ | Built; not taught yet |
-| 6 | `u3/m1` Lessons 4.1–4.2 Functions | ▶ | Built; not taught yet |
-| 7 | `u3/m2` Lessons 4.4–4.5 Functions | ⏭ | Built; not taught yet |
-| 8 | `u3/m3` Lessons 4.3, 4.6 Functions | ⏭ | Built; not taught yet |
-| 9 | `u4/m1` Lessons 5.0–5.2 Bringing AI into Code (API) | ⏭ | Built; functions block prerequisite satisfied (consolidated review, taught 6 Dec, approved 12 Dec); not yet taught; still needs a live run with a real key before class |
-| 10 | `u4/m2` Lessons 6.1–6.2 Bringing AI into Code (API) | ⏭ | Built; functions block prerequisite satisfied (consolidated review, taught 6 Dec, approved 12 Dec); not yet taught |
+| 6 | `u3/m1` Lessons 4.1–4.2 Functions | ▶ | Superseded by the consolidated review session (see update above); its content (parameters, `return`) taught 13 Dec 2026 as part 1 of that session |
+| 7 | `u3/m2` Lessons 4.4–4.5 Functions | ⏭ | Superseded by the consolidated review session; not separately taught (its topics are folded into the single deck, not a distinct meeting) |
+| 8 | `u3/m3` Lessons 4.3, 4.6 Functions | ▶ | Superseded by the consolidated review session; its content (local/global scope, `global`) is part 2, planned 20 Dec 2026, not yet taught |
+| 9 | `u4/m1` Lessons 5.0–5.2 Bringing AI into Code (API) | ⏭ | Built; functions block prerequisite only partly satisfied — consolidated review part 1 (parameters, `return`) taught 13 Dec, part 2 (local/global scope) planned 20 Dec; not yet taught; still needs a live run with a real key before class |
+| 10 | `u4/m2` Lessons 6.1–6.2 Bringing AI into Code (API) | ⏭ | Built; functions block prerequisite only partly satisfied — see row 9; not yet taught |
 | 11 | `u5/m1` Lesson 7.1 Strings | ✅ | Date to confirm; live-lesson edition and a handwritten paper lab (45 min, one sheet, 2 questions × 4 sub-questions, [worksheet](units/u5-strings/lessons/L01-a-string-is-a-sequence/paper-lab-worksheet-he.md)) prepared 6 Nov 2026 |
 | 12 | `u5/m2` Lessons 7.1–7.2 Strings | ✅ | Date to confirm; live-lesson edition and a handwritten paper lab prepared 6 Nov 2026 ([worksheet](units/u5-strings/lessons/L02-slicing-and-searching/paper-lab-worksheet-he.md)) |
 | 13 | `u5/m3` Lessons 8.0–8.1 Strings | ✅ | Paper-classwork edition (45 / 45); worksheets to be graded; a separate live-lesson edition and paper lab prepared 6 Nov 2026 ([worksheet](units/u5-strings/lessons/L03-string-methods-and-for/paper-lab-worksheet-he.md)) |

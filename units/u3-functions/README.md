@@ -10,6 +10,13 @@ Python B, Grade 8 · 6 academic hours (official master table). Official scope: [
 > (`L01`–`L03`) are **superseded for teaching** and kept only as archived background material, not to be rebuilt or
 > reconciled against — they are not separately approved. What this frees at P4/P5 in `course-map.md` is **not yet
 > decided** — confirm with the teacher.
+>
+> **Taught in two parts (teacher, 13 & 20 Dec 2026):** the session did not fit in one meeting. **13 Dec:** slides 1–9
+> of the deck (what a function is, the duplicated-code motivation, the call trace, parameter order/matching, and
+> return values) and lab questions 1–4 (parameters, return, the argument-order debug task) as classwork. **20 Dec
+> (planned):** slides 10–18 (local vs global scope, `global`, function composition, summary, exit check), then a
+> second, separate lab, [`assessment/scope-practice-lab-he.md`](assessment/scope-practice-lab-he.md) — **it replaces
+> the first lab's questions 5–7** (the global-variable and challenge questions), which students do not do.
 
 [Back to the ordered table of contents](../../CONTENTS.md) · [Repository home](../../README.md)
 
@@ -21,7 +28,8 @@ Python B, Grade 8 · 6 academic hours (official master table). Official scope: [
 | Read the background paper | *not yet added* (see below) |
 | See the lesson sequence, minutes and status | [`unit-plan.md`](unit-plan.md) |
 | Open a lesson (Hebrew lab brief, HTML deck, PDFs, worksheets) | [Lessons in teaching order](#lessons-in-teaching-order) |
-| Open the computer lab (Hebrew word-problem questions) | [`assessment/functions-review-lab-he.md`](assessment/functions-review-lab-he.md) · [`.docx`](assessment/functions-review-lab-he.docx) |
+| Open the computer lab (Hebrew word-problem questions, Q1–4 only — taught 13 Dec) | [`assessment/functions-review-lab-he.md`](assessment/functions-review-lab-he.md) · [`.docx`](assessment/functions-review-lab-he.docx) |
+| Open the second lab (local/global variables, replaces Q5–7 above — planned 20 Dec) | [`assessment/scope-practice-lab-he.md`](assessment/scope-practice-lab-he.md) · [`.docx`](assessment/scope-practice-lab-he.docx) |
 | Get the student starter code and data files | [`exercises/`](exercises) |
 | Plan a lesson, see solutions, answer keys, live-demo code (**teacher-only, do not distribute**) | [`teacher/`](teacher) |
 | See external reviews | none yet: this repository has no per-unit `feedback/` folder |
@@ -53,7 +61,20 @@ the value in an `if`, reading a global without changing it, writing to a global 
 find-and-fix debugging task with no runtime error — arguments passed in the wrong order. Question 7 is an optional
 challenge combining three functions. Reference solutions:
 [`teacher/solutions/FunctionsReviewLab_Reference.py`](teacher/solutions/FunctionsReviewLab_Reference.py) (every
-output verified by running it).
+output verified by running it). **In practice (13 Dec 2026) only questions 1–4 were assigned as classwork** — the
+deck had not yet reached scope by then; questions 5–7 (global variables, challenge) are **not** done from this file —
+see the second lab below.
+
+**Second computer lab (planned 20 Dec 2026):**
+[`assessment/scope-practice-lab-he.md`](assessment/scope-practice-lab-he.md) ·
+[`assessment/scope-practice-lab-he.docx`](assessment/scope-practice-lab-he.docx) — four new Hebrew word-problem
+questions, same one-shared-file shape (`G8_U3_M1_ScopeLab_<Name>.py`), built to **replace** the first lab's
+questions 5–7 once the deck's local/global scope slides are taught: reading a global without changing it (new
+scenario, a cinema ticket price), writing to a global with `global` (a step counter), a find-and-fix debugging task
+whose runtime error is the classic forgotten-`global` `UnboundLocalError`, and an optional challenge combining three
+functions (a bakery order total). Reference solutions:
+[`teacher/solutions/ScopePracticeLab_Reference.py`](teacher/solutions/ScopePracticeLab_Reference.py) (every output
+verified by running it).
 
 ## Lessons in teaching order (superseded — archived background material, not taught)
 
@@ -77,12 +98,17 @@ The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-de
 
 ## Status and open checks
 
-- **Teaching now goes through `functions-review-slides-draft-he.html` and `assessment/functions-review-lab-he.md`
-  alone** (12 Dec 2026 decision); the 3 lessons (`L01`–`L03`) and their notes/starters/solutions are superseded for
+- **Teaching now goes through `functions-review-slides-draft-he.html`, `assessment/functions-review-lab-he.md`
+  (questions 1–4 only) and `assessment/scope-practice-lab-he.md`** (12 Dec 2026 decision, split across two class
+  sessions 13 & 20 Dec 2026); the 3 lessons (`L01`–`L03`) and their notes/starters/solutions are superseded for
   teaching, kept only as archived reference — not separately approved.
-- **The review deck and lab are approved by the teacher (12 Dec 2026)**, after two rounds of external pedagogical
-  review (ratings rose from 7.5/10 to 8.8/10 overall; see the git history of this unit for the full review text and
-  what changed). Further polish may still happen directly in place.
+- **The review deck and the first lab are approved by the teacher (12 Dec 2026)**, after two rounds of external
+  pedagogical review (ratings rose from 7.5/10 to 8.8/10 overall; see the git history of this unit for the full
+  review text and what changed). Further polish may still happen directly in place.
+- **⚠️ `assessment/scope-practice-lab-he.md` (built 19 Dec 2026) is not yet approved by the teacher** — it has not
+  gone through the external pedagogical review the first lab had, and has not been taught. Review before 20 Dec.
+- **Taught so far: only slides 1–9 of the deck and lab questions 1–4 (13 Dec 2026).** Slides 10–18 (local/global
+  scope, composition, summary, exit check) and the second lab are **planned, not yet taught**, for 20 Dec 2026.
 - Background paper: not yet added. The anchor-link check cannot run for this unit until it exists.
 - HTML decks (L01–L03): generated from the lab briefs; not reviewed by the teacher. Layout was checked in a browser on a sample only.
 - File names inside the folders changed in the 14 Nov 2026 restructure; older notes use the flat `m<K>-…` names (map in [`units/README.md`](../README.md)).

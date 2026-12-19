@@ -21,7 +21,7 @@ Status: ✅ built and approved by the teacher · 🔶 built, awaiting teacher ap
 |---|---|---:|---:|---:|---:|---:|---|
 | 1 | [Python A Review](units/u1-python-a-review) (lessons 1.0–2.3) | 6 (1 / 5) | 270 (45 / 225) | 3 | 270 (45 / 225) | 0 | ✅ 1/3 (Lessons 1.2–1.4) · 🔶 2/3 (Lessons 1.0–1.1 rebuilt 15 Dec 2026 to the Ministry `for`-loop scope; Lessons 2.0–2.3 reworked) |
 | 2 | [AI2 Year Opening](units/u2-ai2-year-opening) (lessons 3.0–3.2) | 4 (2 / 2) | 180 (90 / 90) | 2 | 180 (90 / 90) | 0 | 🔶 2/2 (reworked) |
-| 3 | [Functions](units/u3-functions) (lessons 4.1–4.6) | 6 (2 / 4) | 270 (90 / 180) | 3 | 270 (90 / 180) | 0 | ✅ consolidated review session approved (12 Dec 2026); superseded 3-meeting plan not separately approved |
+| 3 | [Functions](units/u3-functions) (lessons 4.1–4.6) | 6 (2 / 4) | 270 (90 / 180) | 3 | 270 (90 / 180) | 0 | 🔶 consolidated review deck + first lab approved (12 Dec 2026); second lab (`scope-practice-lab-he.md`, built 19 Dec 2026) not yet approved; superseded 3-meeting plan not separately approved |
 | 4 | [Bringing AI into Code (API)](units/u4-api) (lessons 5.0–6.2) | 4 (1 / 3) | 180 (45 / 135) | 2 | 180 (45 / 135) | 0 | 🔶 2/2 (reworked) |
 | 5 | [Strings](units/u5-strings) (lessons 7.1–8.7) | 8 (2 / 6) | 360 (90 / 270) | 4 | 360 (135 / 225) | 0 | 🔶 4/4 (reworked); Lessons 8.0–8.1 taught as 45 / 45 (teacher's decision) — 45 more theory, 45 less practice than official |
 | 6 | [Advanced Language Model](units/u6-advanced-language-model) (lessons 10.0–11.3) | 6 (2 / 4) | 270 (90 / 180) | 3 | 270 (90 / 180) | 0 | 🔶 3/3 (reworked 8 Nov 2026 to Ministry 10–11) |
@@ -92,8 +92,8 @@ What the class has actually completed is in [`class-progress.md`](class-progress
 | P1 | 22 Nov 2026 | `u5/m4` Lessons 8.2–8.7 Strings: exam review of the מיקוד strings topics (5 slides) + 5-question lab, index vs content loops (completes the strings block) | — | ✅ | 22 Nov 2026 |
 | P2 | 29 Nov | 40-min loops-in-depth review (trace tables, explain+modify, one logical bug, a stepped `while` loop — 7 slides, none of them the quiz's own algorithms) | ~~Quiz Q1~~ dropped — content merges into the 5 Jan test (teacher, 12 Dec) | ✅ approved | 29 Nov 2026 (review only; quiz not given) |
 | P3 | 6 Dec | Lessons 4.1–4.6 Functions: one consolidated review deck (`functions-review-slides-draft-he.html` — parameters and order, `return` vs `print`/`None`, local vs global, `global`), replacing the `u3/m1`–`u3/m3` three-meeting plan (teacher, 12 Dec) | — | ✅ approved 12 Dec 2026 | |
-| P4 | 13 Dec | Freed by the functions consolidation (teacher, 12 Dec) — content **not yet decided** | — | ❌ TBD | |
-| P5 | 20 Dec | Freed by the functions consolidation (teacher, 12 Dec) — content **not yet decided** | Quiz Q2 (functions; relation to the 5 Jan test and the freed slots TBD) | 🔶 | |
+| P4 | 13 Dec | Lessons 4.1–4.6 Functions, part 1: deck slides 1–9 (what a function is, the call trace, parameter order, return values) + lab `functions-review-lab-he.md` questions 1–4 as classwork | — | ✅ approved 12 Dec 2026 | 13 Dec 2026 |
+| P5 | 20 Dec | Lessons 4.1–4.6 Functions, part 2 (planned): deck slides 10–18 (local/global scope, `global`, composition, summary, exit check) + new lab `scope-practice-lab-he.md` (replaces lab questions 5–7) | Quiz Q2 (functions; relation to the 5 Jan test TBD) | 🔶 second lab not yet approved (built 19 Dec 2026) | |
 | P6 | 27 Dec | `u4/m1` Lessons 5.0–5.2 API: the key, the call, prompts | — | 🔶 (live run with a key) | |
 | — | **Tue 5 Jan 2027** | **Test (loops + strings; absorbs the dropped Quiz Q1)** — not a regular Sunday meeting | **Test** | ⏳ build needed | |
 | P7 | 3 Jan 2027 | `u4/m2` Lessons 6.1–6.2 API: "Balanced Day" project | Quiz Q3 (API, prompts) | 🔶 | |
@@ -114,9 +114,11 @@ What the class has actually completed is in [`class-progress.md`](class-progress
 and [`units/u3-functions/assessment/functions-review-lab-he.md`](units/u3-functions/assessment/functions-review-lab-he.md)
 — the **source of truth for this lesson**, approved by the teacher after two rounds of external pedagogical review —
 instead of the three built `u3/m1`–`u3/m3` meetings (`L01`–`L03`), which are superseded for teaching and kept only as
-archived reference, not separately approved. This frees P4 and P5 (previously the second and third functions
-meetings); **what replaces them there is not yet decided** — confirm with the teacher before building anything into
-those slots. See the unit [`README.md`](units/u3-functions/README.md) for the full status.
+archived reference, not separately approved. **It did not fit in P3's single meeting**: the teacher taught deck
+slides 1–9 and lab questions 1–4 as P4 (13 Dec 2026) instead, and plans to teach slides 10–18 plus a new second lab
+(`units/u3-functions/assessment/scope-practice-lab-he.md`, built 19 Dec 2026, replacing lab questions 5–7, not yet
+approved by the teacher) as P5 (20 Dec 2026). See the unit [`README.md`](units/u3-functions/README.md) for the full
+status.
 
 **28 Nov 2026 reshuffle:** splitting a 40-minute loops review + 40-minute Quiz Q1 out of P2 (no longer sharing the
 meeting with Lessons 4.1–4.2) bumped functions and everything after it down by one Sunday. Absorbed by dropping the
