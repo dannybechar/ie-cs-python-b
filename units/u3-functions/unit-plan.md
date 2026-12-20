@@ -17,11 +17,13 @@ and kept only as archived reference, not separately approved.
 
 **It did not fit in one meeting.** 13 Dec 2026: deck slides 1–9 (through return values) and lab questions 1–4
 (classwork). 20 Dec 2026: the teacher recapped and completed this same material (slides 1–9 again, plus a lab
-exercise) — local/global scope was **not** reached. 27 Dec 2026 (planned): its own meeting, from a new focused deck,
+exercise) — local/global scope was **not** reached. A focused deck and lab for it were built the same day,
 [`scope-review-slides-he.html`](scope-review-slides-he.html) (a short recap of 20 Dec, then local/global scope,
-`global`, the `UnboundLocalError` trap, function composition), and a new second lab,
-[`assessment/scope-practice-lab-he.md`](assessment/scope-practice-lab-he.md), which **replaces** lab questions 5–7 —
-both built 19–20 Dec 2026, not yet approved by the teacher or taught.
+`global`, the `UnboundLocalError` trap, function composition) and
+[`assessment/scope-practice-lab-he.md`](assessment/scope-practice-lab-he.md) (replaces lab questions 5–7), but the
+teacher then changed plans again (20 Dec): 27 Dec becomes a 90-minute test-prep review for the 3 Jan 2027 test
+instead (`exam-prep/2026-12-27-pre-test-review/`), so local/global scope is now planned for 10 Jan 2027 (P8). Not
+yet approved by the teacher or taught.
 
 ## Lesson sequence (superseded — archived, not taught)
 
