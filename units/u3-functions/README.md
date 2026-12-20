@@ -11,12 +11,17 @@ Python B, Grade 8 · 6 academic hours (official master table). Official scope: [
 > reconciled against — they are not separately approved. What this frees at P4/P5 in `course-map.md` is **not yet
 > decided** — confirm with the teacher.
 >
-> **Taught in two parts (teacher, 13 & 20 Dec 2026):** the session did not fit in one meeting. **13 Dec:** slides 1–9
-> of the deck (what a function is, the duplicated-code motivation, the call trace, parameter order/matching, and
-> return values) and lab questions 1–4 (parameters, return, the argument-order debug task) as classwork. **20 Dec
-> (planned):** slides 10–18 (local vs global scope, `global`, function composition, summary, exit check), then a
-> second, separate lab, [`assessment/scope-practice-lab-he.md`](assessment/scope-practice-lab-he.md) — **it replaces
-> the first lab's questions 5–7** (the global-variable and challenge questions), which students do not do.
+> **Taught in three parts (teacher, 13 & 20 Dec 2026, and planned 27 Dec 2026):** the session did not fit in one
+> meeting. **13 Dec:** slides 1–9 of the deck (what a function is, the duplicated-code motivation, the call trace,
+> parameter order/matching, and return values) and lab questions 1–4 (parameters, return, the argument-order debug
+> task) as classwork. **20 Dec:** the teacher **recapped and completed** this same material (slides 1–9 again, plus
+> a lab exercise) — local/global scope was **not** reached. **27 Dec (planned):** its own meeting — a short recap of
+> 20 Dec, then the full local/global lesson from a new focused deck,
+> [`scope-review-slides-he.html`](scope-review-slides-he.html) (local vs global, `global`, the `UnboundLocalError`
+> trap, function composition, exit check), then a second, separate lab,
+> [`assessment/scope-practice-lab-he.md`](assessment/scope-practice-lab-he.md) — **it replaces the first lab's
+> questions 5–7** (the global-variable and challenge questions), which students do not do. Neither the new deck nor
+> the lab is yet approved by the teacher or taught.
 
 [Back to the ordered table of contents](../../CONTENTS.md) · [Repository home](../../README.md)
 
@@ -28,8 +33,9 @@ Python B, Grade 8 · 6 academic hours (official master table). Official scope: [
 | Read the background paper | *not yet added* (see below) |
 | See the lesson sequence, minutes and status | [`unit-plan.md`](unit-plan.md) |
 | Open a lesson (Hebrew lab brief, HTML deck, PDFs, worksheets) | [Lessons in teaching order](#lessons-in-teaching-order) |
-| Open the computer lab (Hebrew word-problem questions, Q1–4 only — taught 13 Dec) | [`assessment/functions-review-lab-he.md`](assessment/functions-review-lab-he.md) · [`.docx`](assessment/functions-review-lab-he.docx) |
-| Open the second lab (local/global variables, replaces Q5–7 above — planned 20 Dec) | [`assessment/scope-practice-lab-he.md`](assessment/scope-practice-lab-he.md) · [`.docx`](assessment/scope-practice-lab-he.docx) |
+| Open the computer lab (Hebrew word-problem questions, Q1–4 only — taught 13 & 20 Dec) | [`assessment/functions-review-lab-he.md`](assessment/functions-review-lab-he.md) · [`.docx`](assessment/functions-review-lab-he.docx) |
+| Open the local/global scope deck (new, focused — planned 27 Dec) | [`scope-review-slides-he.html`](scope-review-slides-he.html) |
+| Open the second lab (local/global variables, replaces Q5–7 above — planned 27 Dec) | [`assessment/scope-practice-lab-he.md`](assessment/scope-practice-lab-he.md) · [`.docx`](assessment/scope-practice-lab-he.docx) |
 | Get the student starter code and data files | [`exercises/`](exercises) |
 | Plan a lesson, see solutions, answer keys, live-demo code (**teacher-only, do not distribute**) | [`teacher/`](teacher) |
 | See external reviews | none yet: this repository has no per-unit `feedback/` folder |
@@ -61,15 +67,23 @@ the value in an `if`, reading a global without changing it, writing to a global 
 find-and-fix debugging task with no runtime error — arguments passed in the wrong order. Question 7 is an optional
 challenge combining three functions. Reference solutions:
 [`teacher/solutions/FunctionsReviewLab_Reference.py`](teacher/solutions/FunctionsReviewLab_Reference.py) (every
-output verified by running it). **In practice (13 Dec 2026) only questions 1–4 were assigned as classwork** — the
-deck had not yet reached scope by then; questions 5–7 (global variables, challenge) are **not** done from this file —
-see the second lab below.
+output verified by running it). **In practice (13 & 20 Dec 2026) only questions 1–4 were assigned as classwork** — the
+20 Dec meeting recapped and completed this same material rather than reaching scope; questions 5–7 (global
+variables, challenge) are **not** done from this file — see the second lab below.
 
-**Second computer lab (planned 20 Dec 2026):**
+**Local/global scope deck (built 20 Dec 2026):**
+[`scope-review-slides-he.html`](scope-review-slides-he.html) — a new, focused, hand-built animated 12-slide deck
+(same style as `functions-review-slides-draft-he.html`): a short recap of parameters/`return` (what P5 taught), then
+local vs global scope with the same name, a local variable with no existence outside its function, reading a global
+without `global`, changing a global with `global` (including the `UnboundLocalError` trap for a forgotten one), two
+ways to accumulate a value (`global` vs. parameter+`return`), a summary table, function composition, and a
+scope-focused exit check (3 questions). Verified by running every code example. **Not yet taught or approved.**
+
+**Second computer lab (planned 27 Dec 2026):**
 [`assessment/scope-practice-lab-he.md`](assessment/scope-practice-lab-he.md) ·
 [`assessment/scope-practice-lab-he.docx`](assessment/scope-practice-lab-he.docx) — four new Hebrew word-problem
 questions, same one-shared-file shape (`G8_U3_M1_ScopeLab_<Name>.py`), built to **replace** the first lab's
-questions 5–7 once the deck's local/global scope slides are taught: reading a global without changing it (new
+questions 5–7 once the new deck's local/global scope slides are taught: reading a global without changing it (new
 scenario, a cinema ticket price), writing to a global with `global` (a step counter), a find-and-fix debugging task
 whose runtime error is the classic forgotten-`global` `UnboundLocalError`, and an optional challenge combining three
 functions (a bakery order total). Reference solutions:
@@ -99,16 +113,19 @@ The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-de
 ## Status and open checks
 
 - **Teaching now goes through `functions-review-slides-draft-he.html`, `assessment/functions-review-lab-he.md`
-  (questions 1–4 only) and `assessment/scope-practice-lab-he.md`** (12 Dec 2026 decision, split across two class
-  sessions 13 & 20 Dec 2026); the 3 lessons (`L01`–`L03`) and their notes/starters/solutions are superseded for
-  teaching, kept only as archived reference — not separately approved.
+  (questions 1–4 only), `scope-review-slides-he.html` and `assessment/scope-practice-lab-he.md`** (12 Dec 2026
+  decision, split across three class sessions 13 Dec, 20 Dec and planned 27 Dec 2026); the 3 lessons (`L01`–`L03`)
+  and their notes/starters/solutions are superseded for teaching, kept only as archived reference — not separately
+  approved.
 - **The review deck and the first lab are approved by the teacher (12 Dec 2026)**, after two rounds of external
   pedagogical review (ratings rose from 7.5/10 to 8.8/10 overall; see the git history of this unit for the full
   review text and what changed). Further polish may still happen directly in place.
-- **⚠️ `assessment/scope-practice-lab-he.md` (built 19 Dec 2026) is not yet approved by the teacher** — it has not
-  gone through the external pedagogical review the first lab had, and has not been taught. Review before 20 Dec.
-- **Taught so far: only slides 1–9 of the deck and lab questions 1–4 (13 Dec 2026).** Slides 10–18 (local/global
-  scope, composition, summary, exit check) and the second lab are **planned, not yet taught**, for 20 Dec 2026.
+- **⚠️ `scope-review-slides-he.html` and `assessment/scope-practice-lab-he.md` (built 20 and 19 Dec 2026) are not
+  yet approved by the teacher** — neither has gone through the external pedagogical review the first deck/lab had,
+  and neither has been taught. Review before 27 Dec.
+- **Taught so far: slides 1–9 of the first deck and lab questions 1–4, taught 13 Dec 2026 and recapped/completed
+  20 Dec 2026.** Local/global scope — the new focused deck `scope-review-slides-he.html` and the second lab — is
+  **planned, not yet taught**, for 27 Dec 2026.
 - Background paper: not yet added. The anchor-link check cannot run for this unit until it exists.
 - HTML decks (L01–L03): generated from the lab briefs; not reviewed by the teacher. Layout was checked in a browser on a sample only.
 - File names inside the folders changed in the 14 Nov 2026 restructure; older notes use the flat `m<K>-…` names (map in [`units/README.md`](../README.md)).

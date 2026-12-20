@@ -21,7 +21,7 @@ Status: ✅ built and approved by the teacher · 🔶 built, awaiting teacher ap
 |---|---|---:|---:|---:|---:|---:|---|
 | 1 | [Python A Review](units/u1-python-a-review) (lessons 1.0–2.3) | 6 (1 / 5) | 270 (45 / 225) | 3 | 270 (45 / 225) | 0 | ✅ 1/3 (Lessons 1.2–1.4) · 🔶 2/3 (Lessons 1.0–1.1 rebuilt 15 Dec 2026 to the Ministry `for`-loop scope; Lessons 2.0–2.3 reworked) |
 | 2 | [AI2 Year Opening](units/u2-ai2-year-opening) (lessons 3.0–3.2) | 4 (2 / 2) | 180 (90 / 90) | 2 | 180 (90 / 90) | 0 | 🔶 2/2 (reworked) |
-| 3 | [Functions](units/u3-functions) (lessons 4.1–4.6) | 6 (2 / 4) | 270 (90 / 180) | 3 | 270 (90 / 180) | 0 | 🔶 consolidated review deck + first lab approved (12 Dec 2026); second lab (`scope-practice-lab-he.md`, built 19 Dec 2026) not yet approved; superseded 3-meeting plan not separately approved |
+| 3 | [Functions](units/u3-functions) (lessons 4.1–4.6) | 6 (2 / 4) | 270 (90 / 180) | 3 | 270 (90 / 180) | 0 | 🔶 consolidated review deck + first lab approved (12 Dec 2026); parameters/`return` recapped and completed 20 Dec 2026; local/global scope deck (`scope-review-slides-he.html`, built 20 Dec 2026) + second lab (`scope-practice-lab-he.md`, built 19 Dec 2026) planned 27 Dec 2026, not yet approved; superseded 3-meeting plan not separately approved |
 | 4 | [Bringing AI into Code (API)](units/u4-api) (lessons 5.0–6.2) | 4 (1 / 3) | 180 (45 / 135) | 2 | 180 (45 / 135) | 0 | 🔶 2/2 (reworked) |
 | 5 | [Strings](units/u5-strings) (lessons 7.1–8.7) | 8 (2 / 6) | 360 (90 / 270) | 4 | 360 (135 / 225) | 0 | 🔶 4/4 (reworked); Lessons 8.0–8.1 taught as 45 / 45 (teacher's decision) — 45 more theory, 45 less practice than official |
 | 6 | [Advanced Language Model](units/u6-advanced-language-model) (lessons 10.0–11.3) | 6 (2 / 4) | 270 (90 / 180) | 3 | 270 (90 / 180) | 0 | 🔶 3/3 (reworked 8 Nov 2026 to Ministry 10–11) |
@@ -93,16 +93,16 @@ What the class has actually completed is in [`class-progress.md`](class-progress
 | P2 | 29 Nov | 40-min loops-in-depth review (trace tables, explain+modify, one logical bug, a stepped `while` loop — 7 slides, none of them the quiz's own algorithms) | ~~Quiz Q1~~ dropped — content merges into the 5 Jan test (teacher, 12 Dec) | ✅ approved | 29 Nov 2026 (review only; quiz not given) |
 | P3 | 6 Dec | Lessons 4.1–4.6 Functions: one consolidated review deck (`functions-review-slides-draft-he.html` — parameters and order, `return` vs `print`/`None`, local vs global, `global`), replacing the `u3/m1`–`u3/m3` three-meeting plan (teacher, 12 Dec) | — | ✅ approved 12 Dec 2026 | |
 | P4 | 13 Dec | Lessons 4.1–4.6 Functions, part 1: deck slides 1–9 (what a function is, the call trace, parameter order, return values) + lab `functions-review-lab-he.md` questions 1–4 as classwork | — | ✅ approved 12 Dec 2026 | 13 Dec 2026 |
-| P5 | 20 Dec | Lessons 4.1–4.6 Functions, part 2 (planned): deck slides 10–18 (local/global scope, `global`, composition, summary, exit check) + new lab `scope-practice-lab-he.md` (replaces lab questions 5–7) | Quiz Q2 (functions; relation to the 5 Jan test TBD) | 🔶 second lab not yet approved (built 19 Dec 2026) | |
-| P6 | 27 Dec | `u4/m1` Lessons 5.0–5.2 API: the key, the call, prompts | — | 🔶 (live run with a key) | |
+| P5 | 20 Dec | Lessons 4.1–4.6 Functions, recap and completion: deck slides 1–9 recapped and strengthened + a lab exercise (parameters, `return`) — **not** the planned local/global scope slides, which move to P6 | — | ✅ | 20 Dec 2026 |
+| P6 | 27 Dec | Lessons 4.3, 4.6 local/global scope: a short recap of P5's functions content, then a full lesson (`units/u3-functions/scope-review-slides-he.html` — local vs global, `global`, the `UnboundLocalError` trap, function composition) + lab `scope-practice-lab-he.md` | Quiz Q2 (functions; relation to the 5 Jan test TBD) | 🔶 deck + lab built 20 Dec 2026, not yet approved or taught | |
+| P7 | 3 Jan 2027 | `u4/m1` Lessons 5.0–5.2 API: the key, the call, prompts (bumped from P6, 27 Dec, by the new local/global meeting) | — | 🔶 (live run with a key) | |
 | — | **Tue 5 Jan 2027** | **Test (loops + strings; absorbs the dropped Quiz Q1)** — not a regular Sunday meeting | **Test** | ⏳ build needed | |
-| P7 | 3 Jan 2027 | `u4/m2` Lessons 6.1–6.2 API: "Balanced Day" project | Quiz Q3 (API, prompts) | 🔶 | |
-| P8 | 10 Jan | Mixed lab, chapters 1, 3, 4, 5 | **Test T1** (45 min; relation to the 5 Jan test TBD) | ❌ | |
-| P9 | 17 Jan | T1 feedback, then `u6/m1` Lessons 10.0–10.2 tokens | — | 🔶 | |
-| P10 | 24 Jan | `u6/m2` Lessons 11.1–11.2 meaning map, self-attention | Quiz Q4 (language model) | 🔶 | |
-| P11 | 31 Jan | Mixed lab, all chapters | **Test T2** (60 min, full scope) | ❌ | |
-| P12 | 7 Feb | T2 feedback and gap closing | retake quizzes by topic | ❌ | |
-| P13 | 14 Feb | Exam-style programs: loops, strings, functions | Quiz Q5 (strings, loops) | ❌ | |
+| P8 | 10 Jan | `u4/m2` Lessons 6.1–6.2 API: "Balanced Day" project | Quiz Q3 (API, prompts) | 🔶 | |
+| P9 | 17 Jan | Mixed lab, chapters 1, 3, 4, 5 | **Test T1** (45 min; relation to the 5 Jan test TBD) | ❌ | |
+| P10 | 24 Jan | T1 feedback, then `u6/m1` Lessons 10.0–10.2 tokens | — | 🔶 | |
+| P11 | 31 Jan | `u6/m2` Lessons 11.1–11.2 meaning map, self-attention | Quiz Q4 (language model) | 🔶 | |
+| P12 | 7 Feb | Mixed lab, all chapters | **Test T2** (60 min, full scope) | ❌ | |
+| P13 | 14 Feb | T2 feedback, gap closing **and** exam-style programs: loops, strings, functions (merged — see note below) | retake quizzes by topic; Quiz Q5 (strings, loops) | ❌ | |
 | P14 | 21 Feb | — | **Rehearsal R1** (past exam, exam conditions) | ❌ | |
 | P15 | 28 Feb | R1 review, exam technique | — | ❌ | |
 | P16 | 7 Mar | — | **Rehearsal R2** | ❌ | |
@@ -115,10 +115,20 @@ and [`units/u3-functions/assessment/functions-review-lab-he.md`](units/u3-functi
 — the **source of truth for this lesson**, approved by the teacher after two rounds of external pedagogical review —
 instead of the three built `u3/m1`–`u3/m3` meetings (`L01`–`L03`), which are superseded for teaching and kept only as
 archived reference, not separately approved. **It did not fit in P3's single meeting**: the teacher taught deck
-slides 1–9 and lab questions 1–4 as P4 (13 Dec 2026) instead, and plans to teach slides 10–18 plus a new second lab
-(`units/u3-functions/assessment/scope-practice-lab-he.md`, built 19 Dec 2026, replacing lab questions 5–7, not yet
-approved by the teacher) as P5 (20 Dec 2026). See the unit [`README.md`](units/u3-functions/README.md) for the full
-status.
+slides 1–9 and lab questions 1–4 as P4 (13 Dec 2026); **20 Dec 2026 (teacher): P5 recapped and completed the
+parameters/`return` material** (deck slides 1–9 again plus a lab exercise) — local/global scope was **not** reached,
+so it moves to its own meeting, P6 (27 Dec 2026), with a new focused deck,
+[`units/u3-functions/scope-review-slides-he.html`](units/u3-functions/scope-review-slides-he.html) (a short recap of
+P5 plus the full local/global lesson), and the second lab,
+[`units/u3-functions/assessment/scope-practice-lab-he.md`](units/u3-functions/assessment/scope-practice-lab-he.md)
+(built 19 Dec 2026, replacing the first lab's questions 5–7). Neither the new deck nor the lab is yet approved by the
+teacher. See the unit [`README.md`](units/u3-functions/README.md) for the full status.
+
+**20 Dec 2026 reshuffle (provisional):** giving local/global scope its own meeting (P6, 27 Dec) pushes Lessons
+5.0–5.2 API and everything after it down by one more Sunday (P7–P13 below). Absorbed by merging old P12 ("T2
+feedback and gap closing") with old P13 ("exam-style programs") into a single meeting at P13 (14 Feb) — the same
+"if a Sunday is lost" rule used in the 28 Nov reshuffle below. Rehearsals R1/R2 and the exam date are unaffected.
+**The teacher should confirm this merge**, or choose a different meeting to compress instead.
 
 **28 Nov 2026 reshuffle:** splitting a 40-minute loops review + 40-minute Quiz Q1 out of P2 (no longer sharing the
 meeting with Lessons 4.1–4.2) bumped functions and everything after it down by one Sunday. Absorbed by dropping the
@@ -144,7 +154,7 @@ One row per built meeting. Minutes come from the **Duration** and **Structure** 
 | 2 | `u2/m2` Lessons 3.1–3.2 AI2 Year Opening | 90 | 45 / 45 | 45 knowledge + 45 lab | [`L02-quick-draw-notes.md`](units/u2-ai2-year-opening/teacher/L02-quick-draw-notes.md) | Rebuilt 12 Dec 2026 against the Ministry source files read directly (deck 3.1, worksheet 3.2, solution 3.2.0); slides: hand-built animated deck, draft (`slides-draft-he.html`, 13 slides), old NotebookLM PDF kept as fallback. |
 | 3 | `u3/m1` Lessons 4.1–4.2 Functions | 90 | 45 / 45 | 45 knowledge + 45 lab | [`L01-parameters-and-return-notes.md`](units/u3-functions/teacher/L01-parameters-and-return-notes.md) | Reworked to Ministry 4.1, 4.2; slides: superseded — pending new NotebookLM deck (prep folder ready, 20 slides, 90 min). **Superseded for teaching (12 Dec 2026):** not taught — see the P3 note above and the unit README. |
 | 3 | `u3/m2` Lessons 4.4–4.5 Functions | 90 | 0 / 90 | Lab + Lab | [`L02-returning-functions-practice-notes.md`](units/u3-functions/teacher/L02-returning-functions-practice-notes.md) | Reworked to Ministry 4.2, 4.4, 4.5; slides: superseded — pending new NotebookLM deck (prep folder ready, 16 slides, 90 min). **Superseded for teaching (12 Dec 2026):** not taught — see the P3 note above and the unit README. |
-| 3 | `u3/m3` Lessons 4.3, 4.6 Functions | 90 | 45 / 45 | 45 knowledge + 45 lab | [`L03-local-and-global-notes.md`](units/u3-functions/teacher/L03-local-and-global-notes.md) | Reworked to Ministry 4.3, 4.5, 4.6; `global` is taught; unit checkpoint; slides: superseded — pending new NotebookLM deck (prep folder ready, 20 slides, 90 min). **Superseded for teaching (12 Dec 2026):** not taught — see the P3 note above and the unit README. |
+| 3 | `u3/m3` Lessons 4.3, 4.6 Functions | 90 | 45 / 45 | 45 knowledge + 45 lab | [`L03-local-and-global-notes.md`](units/u3-functions/teacher/L03-local-and-global-notes.md) | Reworked to Ministry 4.3, 4.5, 4.6; `global` is taught; unit checkpoint; slides: superseded — pending new NotebookLM deck (prep folder ready, 20 slides, 90 min). **Superseded for teaching (12 Dec 2026):** not taught — the content is taught instead via [`scope-review-slides-he.html`](units/u3-functions/scope-review-slides-he.html) (12 slides, built 20 Dec 2026: a short recap of P5's functions content, then local vs global, `global`, the `UnboundLocalError` trap, function composition) and the lab [`scope-practice-lab-he.md`](units/u3-functions/assessment/scope-practice-lab-he.md), planned as P6 (27 Dec 2026), not yet taught or approved — see the P6 row above and the unit README. |
 | 4 | `u4/m1` Lessons 5.0–5.2 Bringing AI into Code (API) | 90 | 45 / 45 | 45 knowledge + 45 lab | [`L01-the-gemini-call-notes.md`](units/u4-api/teacher/L01-the-gemini-call-notes.md) | Reworked to Ministry 5.0–5.2 (Gemini); classroom stand-in `ask_the_ai()`; needs a live run with a real key; lab brief re-verified 12 Dec 2026 against Ministry 5.1/5.2/5.2.0 line by line, no changes needed; slides: hand-built animated deck, draft (`slides-draft-he.html`, 15 slides, 12 Dec 2026 — uses a movie-recommendation example, deliberately distinct from the lab's grandma example), old NotebookLM PDF kept as fallback. |
 | 4 | `u4/m2` Lessons 6.1–6.2 Bringing AI into Code (API) | 90 | 0 / 90 | Lab + Lab | [`L02-balanced-day-notes.md`](units/u4-api/teacher/L02-balanced-day-notes.md) | Reworked to Ministry 6.1, 6.2 ("Balanced Day"); unit checkpoint; stand-in for verification; lab brief re-verified 12 Dec 2026 against Ministry 6.1/6.2/6.2.0 line by line, no changes needed; slides: hand-built animated deck, draft (`slides-draft-he.html`, 10 slides, 12 Dec 2026, kept short for the 0/90 Lab+Lab format), old NotebookLM PDF kept as fallback. |
 | 5 | `u5/m1` Lesson 7.1 Strings | 90 | 45 / 45 | 45 knowledge + 45 lab | [`L01-a-string-is-a-sequence-notes.md`](units/u5-strings/teacher/L01-a-string-is-a-sequence-notes.md) | Reworked to Ministry 7.1, 7.2; lab brief re-verified 12 Dec 2026 against the official 7.1 deck and 7.2 worksheet line by line, no changes needed; slides: hand-built animated deck, draft (`slides-draft-he.html`, 13 slides, 12 Dec 2026), old NotebookLM prep folder and superseded PDF kept as fallback. **Live-lesson edition** prepared 6 Nov 2026 for the 45-minute frontal part: one problem ("Robot ID Card", six stages with `while`/`for` loops), a 20-slide deck built directly as a PDF ([`live-slides-he.pdf`](units/u5-strings/lessons/L01-a-string-is-a-sequence/live-slides-he.pdf), 54 minutes — the lab part is shorter, ~35), problem text ([`L01-a-string-is-a-sequence-live-problem-he.md`](units/u5-strings/teacher/L01-a-string-is-a-sequence-live-problem-he.md)), full solution and five cumulative demo files (`Live_Step1`–`Live_Step5`); NotebookLM prep folder `unit5-m1-live-slides` also ready. |

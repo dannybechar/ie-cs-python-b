@@ -7,16 +7,21 @@ Status: ✅ taught · ▶ next · ⏭ skipped for now (to be taught later) · �
 
 Repository layout changed on 14 Nov 2026 (lessons/teacher/exercises/assessment per unit): file names mentioned below may use the old flat `m<K>-…` names; see [`units/README.md`](units/README.md).
 
-## Where we are (19 Dec 2026)
+## Where we are (20 Dec 2026)
 
+- **Update 20 Dec (teacher):** P5 **recapped and completed the functions material** (parameters, `return`) with a
+  lab exercise, strengthening what was taught 13 Dec — but **did not reach local/global scope** as planned. Scope
+  (Lessons 4.3, 4.6) moves to its own meeting, **P6 (27 Dec 2026)**: a short recap of today plus a full lesson from
+  a new focused deck, [`units/u3-functions/scope-review-slides-he.html`](units/u3-functions/scope-review-slides-he.html)
+  (12 slides, built 20 Dec 2026: local vs global, `global`, the `UnboundLocalError` trap, function composition), then
+  the second lab, [`units/u3-functions/assessment/scope-practice-lab-he.md`](units/u3-functions/assessment/scope-practice-lab-he.md)
+  (built 19 Dec 2026). Neither is yet approved or taught. This pushes Lessons 5.0–5.2 API (old P6) and everything
+  after it down one more Sunday — see the reshuffle note in [`course-map.md`](course-map.md), **confirm with the
+  teacher**. See the unit [`README.md`](units/u3-functions/README.md) for the full breakdown.
 - **Update 19 Dec (teacher):** the functions consolidated review (P4, 13 Dec 2026) **did not fit in one meeting** —
   the teacher got through deck slides 1–9 (what a function is, the call trace, parameter order, return values) and
-  lab questions 1–4 (classwork) and plans to **complete the unit at the next meeting (P5, 20 Dec 2026)**: deck
-  slides 10–18 (local vs global scope, `global`, function composition, summary, exit check), then **a new second
-  lab**, [`units/u3-functions/assessment/scope-practice-lab-he.md`](units/u3-functions/assessment/scope-practice-lab-he.md)
-  (built 19 Dec 2026, verified, rendered and checked page-by-page, **not yet approved by the teacher**) — this
-  **replaces** the first lab's questions 5–7 (global variables, challenge) rather than continuing them, so students
-  do new scenarios instead. See the unit [`README.md`](units/u3-functions/README.md) for the full breakdown.
+  lab questions 1–4 (classwork) and planned to complete the unit at P5 (20 Dec 2026); see the update above for what
+  actually happened.
 - **Update 12 Dec (teacher):** lessons 4.1–4.6 Functions are now taught as **one consolidated review session** from
   `units/u3-functions/functions-review-slides-draft-he.html` — the **source of truth for this lesson** (parameters
   and their order, `return` vs `print`/`None`, local vs global, `global`), still a draft being improved directly.
@@ -68,7 +73,7 @@ Repository layout changed on 14 Nov 2026 (lessons/teacher/exercises/assessment p
 - **Exam:** the mafmar is on **Wednesday 17 March 2027**. The approved exam-first plan is [`docs/plan-to-mafmar-2027-03-17.md`](docs/plan-to-mafmar-2027-03-17.md): Sundays 22 Nov – 14 Mar (17 meetings), only focus chapters 1, 3, 4, 5, 6 before the exam; the non-exam blocks come after it.
 - **Done:** the Python A review block (Lessons 1.0–2.3, with its written test), and Lessons 7.1, 7.1–7.2 and 8.0–8.1 (strings).
 - **Not taught yet:** **Lessons 8.2–8.7 were not taught on 15 Nov** (teacher, 18 Nov 2026); they are **P1 on Sun 22 Nov 2026** and complete the strings block. On 20 Nov the teacher chose the **exam-review edition**: a 5-slide consolidation of the מיקוד strings topics plus a five-question lab (the countdown and live-problem editions are optional extra practice); the strings quiz is Q1 on 29 Nov. Form B retest (11 Nov): not confirmed.
-- **Next, in order:** functions (P2–P4), API (P5–P6), Test T1 (3 Jan), tokens and the meaning map / self-attention (P8–P9), Test T2 (24 Jan), gap closing, two rehearsals, a final light meeting on 14 Mar.
+- **Next, in order:** local/global scope (P6, 27 Dec), API (P7–P8), the 5 Jan test, Test T1 (P9, 17 Jan), tokens and the meaning map / self-attention (P10–P11), Test T2 (P12, 7 Feb), gap closing, two rehearsals, a final light meeting on 14 Mar.
 - **Teaching-order consequence:** the class has **not learned functions** or the API / f-strings. Strings-block material stays plain code (no `def`, `return` or parameters) until the functions block is done; the API block follows the functions block.
 - **After the exam (from 21 Mar):** AI2 opening, Semantle, lists, classification, recommender systems (15 meetings; merging needed).
 
@@ -82,10 +87,10 @@ Repository layout changed on 14 Nov 2026 (lessons/teacher/exercises/assessment p
 | — | **Python A review written test (lessons 1.0–2.3)** | ✅ | Form A given Oct 2026 and graded; Form B retest (2 students) on 11 Nov 2026. Results stay outside the repo; see [`course-map.md`](course-map.md), Assessments |
 | 4 | `u2/m1` Lessons 3.0–3.1 AI2 Year Opening | ⏭ | Built; not taught yet |
 | 5 | `u2/m2` Lessons 3.1–3.2 AI2 Year Opening | ⏭ | Built; not taught yet |
-| 6 | `u3/m1` Lessons 4.1–4.2 Functions | ▶ | Superseded by the consolidated review session (see update above); its content (parameters, `return`) taught 13 Dec 2026 as part 1 of that session |
+| 6 | `u3/m1` Lessons 4.1–4.2 Functions | ✅ | Superseded by the consolidated review session (see update above); its content (parameters, `return`) taught 13 Dec 2026, recapped and completed 20 Dec 2026 |
 | 7 | `u3/m2` Lessons 4.4–4.5 Functions | ⏭ | Superseded by the consolidated review session; not separately taught (its topics are folded into the single deck, not a distinct meeting) |
-| 8 | `u3/m3` Lessons 4.3, 4.6 Functions | ▶ | Superseded by the consolidated review session; its content (local/global scope, `global`) is part 2, planned 20 Dec 2026, not yet taught |
-| 9 | `u4/m1` Lessons 5.0–5.2 Bringing AI into Code (API) | ⏭ | Built; functions block prerequisite only partly satisfied — consolidated review part 1 (parameters, `return`) taught 13 Dec, part 2 (local/global scope) planned 20 Dec; not yet taught; still needs a live run with a real key before class |
+| 8 | `u3/m3` Lessons 4.3, 4.6 Functions | ▶ | Superseded by the consolidated review session; its content (local/global scope, `global`) planned for its own meeting, P6, 27 Dec 2026 (new deck `scope-review-slides-he.html`), not yet taught |
+| 9 | `u4/m1` Lessons 5.0–5.2 Bringing AI into Code (API) | ⏭ | Built; functions block prerequisite now fully satisfied once local/global (planned P6, 27 Dec) is taught; not yet taught; still needs a live run with a real key before class |
 | 10 | `u4/m2` Lessons 6.1–6.2 Bringing AI into Code (API) | ⏭ | Built; functions block prerequisite only partly satisfied — see row 9; not yet taught |
 | 11 | `u5/m1` Lesson 7.1 Strings | ✅ | Date to confirm; live-lesson edition and a handwritten paper lab (45 min, one sheet, 2 questions × 4 sub-questions, [worksheet](units/u5-strings/lessons/L01-a-string-is-a-sequence/paper-lab-worksheet-he.md)) prepared 6 Nov 2026 |
 | 12 | `u5/m2` Lessons 7.1–7.2 Strings | ✅ | Date to confirm; live-lesson edition and a handwritten paper lab prepared 6 Nov 2026 ([worksheet](units/u5-strings/lessons/L02-slicing-and-searching/paper-lab-worksheet-he.md)) |
@@ -102,24 +107,29 @@ Repository layout changed on 14 Nov 2026 (lessons/teacher/exercises/assessment p
 |---|---|---|---|:---:|
 | P1 | 22 Nov | Lessons 8.2–8.7 Strings | — | ✅ |
 | P2 | 29 Nov | Loops-in-depth review (40 min, strings) | Quiz Q1 dropped — merged into the 5 Jan test | ✅ |
-| P3 | 6 Dec | Lessons 4.1–4.2 Functions (bumped from P2, 28 Nov) | — | ▶ |
-| P4 | 13 Dec | Lessons 4.4–4.5 Functions | — | ⏳ |
-| P5 | 20 Dec | Lessons 4.3, 4.6 (trimmed) + mixed lab | Quiz Q2 (relation to 5 Jan test TBD) | ⏳ |
-| P6 | 27 Dec | Lessons 5.0–5.2 API | — | ⏳ |
+| P3 | 6 Dec | Lessons 4.1–4.6 Functions: consolidated review deck approved | — | ✅ |
+| P4 | 13 Dec | Functions, part 1: deck slides 1–9 + lab questions 1–4 | — | ✅ |
+| P5 | 20 Dec | Functions recapped and completed (slides 1–9 again + a lab exercise) — local/global **not** reached | Quiz Q2 (relation to 5 Jan test TBD) | ✅ |
+| P6 | 27 Dec | Lessons 4.3, 4.6 local/global scope: recap of P5 + full lesson (`scope-review-slides-he.html`) + lab `scope-practice-lab-he.md` | — | 🔶 built 20 Dec, not yet approved |
+| P7 | 3 Jan | Lessons 5.0–5.2 API (bumped from P6, 27 Dec) | — | ⏳ |
 | — | **Tue 5 Jan 2027** | **Test (loops + strings; content formerly Quiz Q1)** | **Test** | ⏳ |
-| P7 | 3 Jan | Lessons 6.1–6.2 API project | Quiz Q3 | ⏳ |
-| P8 | 10 Jan | Mixed lab | Test T1 (relation to 5 Jan test TBD) | ⏳ |
-| P9 | 17 Jan | T1 feedback, Lessons 10.0–10.2 | — | ⏳ |
-| P10 | 24 Jan | Lessons 11.1–11.2 | Quiz Q4 | ⏳ |
-| P11 | 31 Jan | Mixed lab | Test T2 | ⏳ |
-| P12–P13 | 7 Feb, 14 Feb | Gap closing, exam-style programs (was 3 flex meetings, P11–P13; shrunk to 2 — the slack is now used up) | Quiz Q5 (14 Feb) | ⏳ |
+| P8 | 10 Jan | Lessons 6.1–6.2 API project | Quiz Q3 | ⏳ |
+| P9 | 17 Jan | Mixed lab | Test T1 (relation to 5 Jan test TBD) | ⏳ |
+| P10 | 24 Jan | T1 feedback, Lessons 10.0–10.2 | — | ⏳ |
+| P11 | 31 Jan | Lessons 11.1–11.2 | Quiz Q4 | ⏳ |
+| P12 | 7 Feb | Mixed lab | Test T2 | ⏳ |
+| P13 | 14 Feb | T2 feedback, gap closing **and** exam-style programs (merged, see note below) | Quiz Q5 | ⏳ |
 | P14–P17 | 21 Feb, 28 Feb, 7 Mar, 14 Mar | Rehearsal R1, review, rehearsal R2, final light meeting | R1, R2 | ⏳ |
 
-**Provisional reshuffle (28 Nov 2026):** bumping Lessons 4.1–4.2 out of P2 pushes every later row down by one Sunday.
-This table absorbs it by shrinking the gap-closing/flex block from 3 meetings (old P11–P13) to 2 (new P12–P13) — the
-exact slack the plan ([`docs/plan-to-mafmar-2027-03-17.md`](docs/plan-to-mafmar-2027-03-17.md)) said was available for
-a lost Sunday. **The teacher should confirm this**, or choose a different meeting to compress instead; nothing after
-P2 has been taught yet, so no row here reflects a commitment.
+**Provisional reshuffle (20 Dec 2026):** giving local/global scope its own meeting (P6, 27 Dec) pushes Lessons
+5.0–5.2 API and everything after it down one more Sunday. Absorbed by merging "T2 feedback and gap closing" with
+"exam-style programs" into one meeting at P13 (14 Feb) — the same slack used by the 28 Nov reshuffle below.
+Rehearsals R1/R2 and the exam date are unaffected. **The teacher should confirm this**, or choose a different
+meeting to compress instead.
+
+**Provisional reshuffle (28 Nov 2026):** bumping Lessons 4.1–4.2 out of P2 pushed every later row down by one Sunday,
+absorbed by shrinking the gap-closing/flex block from 3 meetings to 2 — the exact slack the plan
+([`docs/plan-to-mafmar-2027-03-17.md`](docs/plan-to-mafmar-2027-03-17.md)) said was available for a lost Sunday.
 
 ## Exam coverage: done and still missing
 
@@ -128,8 +138,8 @@ Per focus chapter (✅ taught · ◐ partly · ⏳ not yet). "Missing" = still t
 | Focus ch. | Topic on the exam | Taught so far | Still missing |
 |---|---|---|---|
 | 1 | Algorithmic concepts, variables, conditions, `for`, `while` | ✅ Lessons 1.0–2.3 | exam-style practice (tests) |
-| 3 | Four kinds of function (with / without parameters, with / without return) | ⏳ | all of it (P3–P5) |
-| 4 | AI in code, API key (with functions), prompts, project | ⏳ | all of it (P6–P7); live run with a key |
+| 3 | Four kinds of function (with / without parameters, with / without return) | ◐ parameters and `return` taught P3–P5 | local/global scope, `global` (P6, 27 Dec) |
+| 4 | AI in code, API key (with functions), prompts, project | ⏳ | all of it (P7–P8); live run with a key |
 | 5 | Empty string, `+` `*`, `in`, slicing `[]` and `[::]`, `len` `find` `upper` `lower` `count` `replace` | ✅ Lessons 7.1–8.1 | — |
 | 5 | Loops: `for i in range(len(st))` vs `for ch in st` | ◐ Lessons 8.0–8.1; in-depth review taught P2 (29 Nov); Quiz Q1 dropped, content moves to the 5 Jan test | index-vs-content practice (P13) |
 | 5 | Not on the exam: `startswith`, `endswith`, `isalpha`, `isnumeric` | taught in 8.0–8.1 (optional) | never examined |

@@ -8,10 +8,12 @@ Framing: [`../../docs/annual-strategy.md`](../../docs/annual-strategy.md).
 **Build status:** 🔶 partially taught — the unit is taught as **one consolidated review session**
 (`functions-review-slides-draft-he.html` + `assessment/functions-review-lab-he.md`), approved by the teacher
 (12 Dec 2026) after two rounds of external pedagogical review, but it did not fit one 90-minute meeting: **13 Dec
-2026** covered the deck's slides 1–9 and lab questions 1–4; **20 Dec 2026 (planned)** covers slides 10–18 plus a new,
-not-yet-approved second lab, `assessment/scope-practice-lab-he.md` (replaces lab questions 5–7). The original
-3-meeting plan below (codex decks, no `global`, no exam questions) is superseded for teaching and kept only as the
-official-scope reference; its three slide decks are not separately approved.
+2026** covered the deck's slides 1–9 and lab questions 1–4; **20 Dec 2026** recapped and completed this same
+material (local/global scope was **not** reached); **27 Dec 2026 (planned)** gives local/global scope its own
+meeting, with a new focused deck, `scope-review-slides-he.html`, and a new, not-yet-approved second lab,
+`assessment/scope-practice-lab-he.md` (replaces lab questions 5–7). The original 3-meeting plan below (codex decks,
+no `global`, no exam questions) is superseded for teaching and kept only as the official-scope reference; its three
+slide decks are not separately approved.
 
 **Teaching decision (12 Dec 2026):** the teacher now teaches lessons 4.1–4.6 as **one consolidated session** from
 `functions-review-slides-draft-he.html` (see the unit [`README.md`](README.md)), not the three meetings below. The

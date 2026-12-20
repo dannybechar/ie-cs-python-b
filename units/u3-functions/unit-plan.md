@@ -16,9 +16,12 @@ pedagogical review. The lesson sequence below (`L01`–`L03`, originally 3 meeti
 and kept only as archived reference, not separately approved.
 
 **It did not fit in one meeting.** 13 Dec 2026: deck slides 1–9 (through return values) and lab questions 1–4
-(classwork). 20 Dec 2026 (planned): deck slides 10–18 (local/global scope onward) and a new second lab,
+(classwork). 20 Dec 2026: the teacher recapped and completed this same material (slides 1–9 again, plus a lab
+exercise) — local/global scope was **not** reached. 27 Dec 2026 (planned): its own meeting, from a new focused deck,
+[`scope-review-slides-he.html`](scope-review-slides-he.html) (a short recap of 20 Dec, then local/global scope,
+`global`, the `UnboundLocalError` trap, function composition), and a new second lab,
 [`assessment/scope-practice-lab-he.md`](assessment/scope-practice-lab-he.md), which **replaces** lab questions 5–7 —
-built 19 Dec 2026, not yet approved by the teacher or taught.
+both built 19–20 Dec 2026, not yet approved by the teacher or taught.
 
 ## Lesson sequence (superseded — archived, not taught)
 
