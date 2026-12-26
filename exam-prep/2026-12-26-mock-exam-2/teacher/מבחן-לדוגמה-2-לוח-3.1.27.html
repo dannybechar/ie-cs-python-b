@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מבחן לדוגמה 2 — לוח כיתה</title>
+<style>
+:root{
+  --ink:#111827; --muted:#6b7280; --line:#e5e7eb; --card:#ffffff; --bg:#f9fafb;
+  --accent:#2563eb; --accent-soft:#eff6ff;
+  --ans-bg:#ecfdf5; --ans-fg:#047857; --ans-line:#a7f3d0;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:21px/1.5 "Segoe UI","Heebo",Arial,sans-serif}
+.deck{display:flex;flex-direction:column;height:100%}
+.topbar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:8px 18px;background:var(--card);
+  border-bottom:1px solid var(--line);overflow-x:auto}
+.topbar .label{font-weight:800;color:var(--muted);font-size:.8em;white-space:nowrap}
+.topbar button.qjump{font:inherit;font-size:.78em;font-weight:700;padding:5px 14px;border-radius:999px;
+  border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer;white-space:nowrap}
+.topbar button.qjump:hover{border-color:var(--accent);color:var(--accent)}
+.topbar button.qjump.current{background:var(--accent);border-color:var(--accent);color:#fff}
+main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:16px}
+.stage{position:relative;width:100%;max-width:1180px;height:100%;max-height:760px}
+.slide{position:absolute;inset:0;background:var(--card);border:1px solid var(--line);border-radius:12px;
+  box-shadow:0 1px 3px rgba(17,24,39,.06);overflow:hidden;display:flex;flex-direction:column;
+  opacity:0;pointer-events:none;transition:opacity .25s ease}
+.slide.on{opacity:1;pointer-events:auto}
+
+.banner{flex:0 0 auto;padding:18px 36px 10px;border-bottom:3px solid var(--accent);display:flex;
+  align-items:baseline;justify-content:space-between;gap:14px}
+.banner h2{margin:0;font-size:1.5em;font-weight:800;color:var(--ink)}
+.banner .pts{font-size:.85em;font-weight:700;color:var(--accent);white-space:nowrap}
+
+.body{flex:1;min-height:0;padding:12px 36px 16px;overflow:auto;display:flex;flex-direction:column;gap:.55em}
+.body p{margin:.3em 0}
+.body ul.plain{margin:.25em 0;padding-inline-start:1.3em}
+.body ul.plain li{margin:.3em 0}
+
+.slide.title{justify-content:center;align-items:flex-start;text-align:start;padding:0 56px}
+.title-inner{max-width:92%}
+.title-inner .tag{font-size:1em;font-weight:700;color:var(--accent);margin:0 0 .3em}
+.title-inner h1{font-size:2.3em;margin:0 0 .3em;font-weight:900;line-height:1.2;color:var(--ink)}
+.title-inner .meta{font-size:1.05em;font-weight:600;color:var(--muted);margin:.15em 0}
+.title-inner ul{margin:.6em 0;padding-inline-start:1.2em;font-size:.95em;color:var(--ink)}
+.title-inner li{margin:.3em 0}
+
+.slide.end{justify-content:center;align-items:center;text-align:center}
+.slide.end .big{font-size:2.4em;font-weight:900;color:var(--accent)}
+
+code{direction:ltr;unicode-bidi:isolate;background:#f3f4f6;border-radius:4px;padding:1px 7px;
+  font-family:Consolas,"Courier New",monospace;display:inline-block;font-size:.92em}
+.codebox{direction:ltr;text-align:left;unicode-bidi:isolate;border:1px solid var(--line);
+  border-radius:10px;padding:12px 18px;background:#f9fafb;font-family:Consolas,"Courier New",monospace;
+  font-size:.92em;margin:.25em 0;white-space:pre}
+
+.scenario{font-size:1.02em;line-height:1.6}
+.legend{margin:.3em 0;padding:0;list-style:none}
+.legend li{margin:.25em 0;font-size:.92em;color:var(--muted)}
+
+.optlist{list-style:none;padding:0;margin:.3em 0;display:flex;flex-direction:column;gap:.3em}
+.optlist li{border:1px solid var(--line);border-radius:8px;padding:7px 14px;font-size:.95em}
+.optlist li.correct{background:var(--ans-bg);border-color:var(--ans-line);color:var(--ans-fg);font-weight:700}
+
+.compare-two{display:flex;gap:16px;align-items:stretch;margin:.3em 0}
+.compare-two>div{flex:1;border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:0}
+.compare-two h4{margin:0 0 .25em;font-size:.95em;color:var(--accent);text-align:center}
+.compare-two .codebox{margin:.15em 0;font-size:.85em}
+
+.reveal-btn{align-self:flex-start;font:inherit;font-size:.85em;font-weight:700;padding:7px 18px;
+  border-radius:8px;border:1px solid var(--accent);background:#fff;color:var(--accent);cursor:pointer}
+.reveal-btn:hover{background:var(--accent-soft)}
+.ans{display:none;border:1px solid var(--ans-line);background:var(--ans-bg);border-radius:10px;
+  padding:10px 16px;margin:.2em 0}
+.ans.shown{display:block}
+.ans .tag{display:inline-block;font-size:.72em;font-weight:800;color:var(--ans-fg);background:#fff;
+  border:1px solid var(--ans-line);border-radius:999px;padding:1px 10px;margin-bottom:.4em}
+.ans p{margin:.25em 0;color:var(--ink)}
+.ans .codebox{background:#fff}
+
+nav{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:14px;padding:9px 16px;
+  border-top:1px solid var(--line);background:var(--card)}
+button{font:inherit}
+nav button{padding:8px 20px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);
+  cursor:pointer;font-weight:600}
+nav button:hover{border-color:var(--accent);color:var(--accent)}
+#pos{min-width:5.5em;text-align:center;color:var(--muted);direction:ltr;unicode-bidi:isolate;font-weight:600}
+#hint{font-size:.78em;color:var(--muted)}
+
+@media (max-width:900px){
+  body{font-size:16px}
+  .banner{padding:14px 20px 8px}
+  .body{padding:10px 20px 14px}
+  .compare-two{flex-direction:column}
+  .title-inner h1{font-size:1.7em}
+}
+</style>
+</head>
+<body>
+<div class="deck">
+<div class="topbar"><span class="label">מעבר מהיר:</span><button class="qjump" type="button" data-q="1" data-slide="1">שאלה 1</button><button class="qjump" type="button" data-q="2" data-slide="6">שאלה 2</button><button class="qjump" type="button" data-q="3" data-slide="12">שאלה 3</button><button class="qjump" type="button" data-q="4" data-slide="16">שאלה 4</button><button class="qjump" type="button" data-q="5" data-slide="21">שאלה 5</button></div>
+<main><div class="stage">
+
+<section class="slide title on">
+  <div class="title-inner">
+    <p class="tag">תרגול לקראת המבחן המסכם · כיתה ט׳</p>
+    <h1>אלגוריתמיקה בשפת <bdi>Python</bdi></h1>
+    <p class="meta">החממה החכמה · תרגול לקראת 3 בינואר 2027 · 90 דקות · 100 נקודות</p>
+    <ul><li>יש לענות על כל חמש השאלות.</li><li>בסעיפי רב־ברירה יש לסמן אפשרות אחת ולנמק.</li><li>לשאלון מצורף דף עזר מסכם. מותר חומר עזר אישי כתוב/מודפס. מחשב/מחשבון הניתן לתכנות אסור.</li></ul>
+  </div>
+</section>
+<section class="slide" data-q="1">
+  <div class="banner"><h2>שאלה 1</h2><span class="pts">(16 נקודות)</span></div>
+  <div class="body"><p class="scenario">בחממה החכמה של בית הספר חיישן לחות שולח לתוכנית מספר שלם בין 0 ל־100 המתאר את אחוז הלחות בקרקע. התלמידים כתבו ארבע בדיקות לאותה קריאת חיישן. בכל סעיף מריצים את הבדיקה בנפרד ומקלידים קריאה אחת.</p></div>
+</section>
+<section class="slide" data-q="1">
+  <div class="banner"><h2>שאלה 1 &middot; סעיף א׳</h2><span class="pts">(4 נקודות)</span></div>
+  <div class="body"><ul class='plain'><li>הבדיקה מזהה קרקע יבשה מספיק להשקיה מיידית, בנקודות בדיקה קבועות.</li><li>תנו דוגמת קלט אחת להדפסת <code>Water now</code> ודוגמת קלט אחת להדפסת <code>Wait</code>, ונמקו כל דוגמה.</li></ul><div class="codebox ">num = int(input(&#x27;Enter number: &#x27;))
+if num &gt; 30 and num % 5 == 0:
+    print(&#x27;Water now&#x27;)
+else:
+    print(&#x27;Wait&#x27;)</div><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><p><code>35</code> מדפיס <code>Water now</code>: המספר גדול מ־30 ומתחלק ב־5 בלי שארית.</p><p><code>30</code> מדפיס <code>Wait</code>: המספר מתחלק ב־5, אבל אינו גדול מ־30.</p></div></div>
+</section>
+<section class="slide" data-q="1">
+  <div class="banner"><h2>שאלה 1 &middot; סעיף ב׳</h2><span class="pts">(4 נקודות)</span></div>
+  <div class="body"><ul class='plain'><li>החממה מחולקת לאזורי גידול לפי עשרות אחוזי לחות. הבדיקה מזהה את אזור 4.</li><li>תנו דוגמת קלט אחת להדפסת <code>Zone four</code> ודוגמת קלט אחת להדפסת <code>Other zone</code>, ונמקו כל דוגמה.</li></ul><div class="codebox ">num = int(input(&#x27;Enter number: &#x27;))
+num = num // 10
+if num == 4:
+    print(&#x27;Zone four&#x27;)
+else:
+    print(&#x27;Other zone&#x27;)</div><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><p><code>45</code> מדפיס <code>Zone four</code>: אחרי החלוקה השלמה ב־10 מתקבל 4.</p><p><code>50</code> מדפיס <code>Other zone</code>: אחרי החלוקה השלמה ב־10 מתקבל 5, ולכן התנאי אינו מתקיים.</p></div></div>
+</section>
+<section class="slide" data-q="1">
+  <div class="banner"><h2>שאלה 1 &middot; סעיף ג׳</h2><span class="pts">(4 נקודות)</span></div>
+  <div class="body"><ul class='plain'><li>בבדיקת הבטיחות בודקים אם הלחות חרגה מהתחום התקין, לאחד משני הכיוונים.</li><li>תנו דוגמת קלט אחת להדפסת <code>Alert</code> ודוגמת קלט אחת להדפסת <code>Normal</code>, ונמקו כל דוגמה.</li></ul><div class="codebox ">num = int(input(&#x27;Enter number: &#x27;))
+if num &lt; 10 or num &gt; 90:
+    print(&#x27;Alert&#x27;)
+else:
+    print(&#x27;Normal&#x27;)</div><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><p><code>5</code> מדפיס <code>Alert</code>: המספר קטן מ־10, ולכן אחד התנאים מתקיים.</p><p><code>90</code> מדפיס <code>Normal</code>: המספר אינו קטן מ־10 ואינו גדול מ־90, ולכן שני התנאים שקריים.</p></div></div>
+</section>
+<section class="slide" data-q="1">
+  <div class="banner"><h2>שאלה 1 &middot; סעיף ד׳</h2><span class="pts">(4 נקודות)</span></div>
+  <div class="body"><ul class='plain'><li>מד מפלס המים במכל ההשקיה מסווג את כמות המים שנותרה.</li><li>תנו שלוש קריאות שונות, אחת לכל אחת מהודעות הפלט: <code>Full</code>, <code>Half</code> ו־<code>Low</code>, ונמקו כל דוגמה.</li></ul><div class="codebox ">num = int(input(&#x27;Enter number: &#x27;))
+if num &gt;= 80:
+    print(&#x27;Full&#x27;)
+elif num &gt;= 40:
+    print(&#x27;Half&#x27;)
+else:
+    print(&#x27;Low&#x27;)</div><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><p><code>80</code> מדפיס <code>Full</code>: התנאי הראשון מתקיים.</p><p><code>40</code> מדפיס <code>Half</code>: התנאי הראשון שקרי כי 40 קטן מ־80, והתנאי השני אמיתי כי 40 אינו קטן מ־40.</p><p><code>39</code> מדפיס <code>Low</code>: שני התנאים שקריים.</p></div></div>
+</section>
+<section class="slide" data-q="2">
+  <div class="banner"><h2>שאלה 2</h2><span class="pts">(20 נקודות)</span></div>
+  <div class="body"><p class="scenario">לקראת יום פתוח בחממה, התלמידים בודקים את לוח הבקרה. הלוח מציג סימוני ערוגות, קודי תקלה והודעות למבקרים. בכל סעיף מופעלת בדיקה נפרדת. כתבו בדיוק את מה שיופיע על הלוח, שורה אחר שורה.</p></div>
+</section>
+<section class="slide" data-q="2">
+  <div class="banner"><h2>שאלה 2 &middot; סעיף א׳</h2><span class="pts">(4 נקודות)</span></div>
+  <div class="body"><p>בסיור הבוקר הלוח מציג סימוני ערוגות במרווחים קבועים. ציינו מה יוצג, שורה אחר שורה, והסבירו מהו הערך הראשון, מהו הצעד ומדוע הערך הבא אינו מופיע.</p><div class="codebox ">for i in range(3, 18, 4):
+    print(i)</div><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><div class="codebox ">3
+7
+11
+15</div><p>הלולאה מתחילה ב־3 ומתקדמת בצעדים של 4. אחרי 15 הערך הבא הוא 19, והוא כבר מחוץ לטווח.</p></div></div>
+</section>
+<section class="slide" data-q="2">
+  <div class="banner"><h2>שאלה 2 &middot; סעיף ב׳</h2><span class="pts">(4 נקודות)</span></div>
+  <div class="body"><p>בסיור הערב הלוח מציג את סימוני הערוגות בסדר יורד. ציינו מה יוצג, שורה אחר שורה, והסבירו איך הצעד השלילי וגבול הטווח קובעים את הערך האחרון שיודפס.</p><div class="codebox ">for i in range(24, 4, -5):
+    print(i)</div><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><div class="codebox ">24
+19
+14
+9</div><p>הלולאה מתחילה ב־24 ומחסירה 5 בכל סיבוב. אחרי 9 הערך הבא הוא 4, שהוא גבול העצירה ואינו כלול בטווח.</p></div></div>
+</section>
+<section class="slide" data-q="2">
+  <div class="banner"><h2>שאלה 2 &middot; סעיף ג׳</h2><span class="pts">(4 נקודות)</span></div>
+  <div class="body"><p>במהלך היום מערכת ההשקיה שולחת קודי תקלה ללוח הבקרה. כל קוד גורם להצגת התראה אחת. ציינו מה יוצג, שורה אחר שורה, והסבירו מדוע בקוד 24 מופיעה התראה אחת בלבד, וציינו איזה תנאי נבדק ראשון.</p><ul class='legend'><li><code>Dry soil</code> — הקרקע יבשה מדי ויש להשקות.</li><li><code>Pump on</code> — משאבת המים הופעלה.</li><li><code>Fan on</code> — מאוורר החממה הופעל.</li><li><code>All clear</code> — אין תקלה.</li></ul><div class="codebox ">for code in range(20, 27):
+    if code == 20:
+        print(&#x27;Dry soil&#x27;)
+    elif code == 21 or code == 24:
+        print(&#x27;Pump on&#x27;)
+    elif code &gt;= 23 and code &lt;= 25:
+        print(&#x27;Fan on&#x27;)
+    else:
+        print(&#x27;All clear&#x27;)</div><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><div class="codebox ">Dry soil
+Pump on
+All clear
+Fan on
+Pump on
+Fan on
+All clear</div><p>בקוד 24 תוצג ההודעה <code>Pump on</code> בלבד, כי התנאי השני מתקיים לפני בדיקת התנאי השלישי.</p></div></div>
+</section>
+<section class="slide" data-q="2">
+  <div class="banner"><h2>שאלה 2 &middot; סעיף ד׳</h2><span class="pts">(4 נקודות)</span></div>
+  <div class="body"><p>הגנן מתחיל לפני הערוגה הראשונה. בכל סיבוב הוא מתקדם לערוגה הבאה, והלוח מציג רק את מספרי הערוגות שבהן נדרשת בדיקה. ציינו מה יוצג, שורה אחר שורה, והסבירו מדוע הערוגה האחרונה עדיין נבדקת אף שהיא גבול העצירה של הלולאה.</p><div class="codebox ">bed = 0
+while bed &lt; 6:
+    bed = bed + 1
+    if bed == 3 or bed == 6:
+        print(bed)</div><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><div class="codebox ">3
+6</div><p>כשהערוגה היא 5, הלולאה נכנסת לסיבוב נוסף. בתוך הסיבוב הערוגה מתעדכנת ל־6 לפני התנאי הפנימי, ולכן 6 מודפס. אחר כך הלולאה נעצרת.</p></div></div>
+</section>
+<section class="slide" data-q="2">
+  <div class="banner"><h2>שאלה 2 &middot; סעיף ה׳</h2><span class="pts">(4 נקודות)</span></div>
+  <div class="body"><p>מערכת ההשקיה פועלת בשני מחזורי השקיה. הלוח מדווח על פתיחת הברז, על ההשקיה ועל הבדיקה שבין המחזורים. ציינו מה יוצג, שורה אחר שורה, והסבירו מה קורה בכל קריאה לפעולה ומהי ההשפעה של <code>return</code> על הפלט.</p><div class="codebox ">def water():
+    print(&#x27;Open valve&#x27;)
+    print(&#x27;Watering&#x27;)
+    return
+    print(&#x27;Watering done&#x27;)
+water()
+print(&#x27;Check soil&#x27;)
+water()</div><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><div class="codebox ">Open valve
+Watering
+Check soil
+Open valve
+Watering</div><p>הפעולה נקראת פעמיים. בכל קריאה, פקודת <code>return</code> מסיימת את הפעולה אחרי שתי ההדפסות. לכן <code>Watering done</code> אינו מופיע בפלט.</p></div></div>
+</section>
+<section class="slide" data-q="3">
+  <div class="banner"><h2>שאלה 3</h2><span class="pts">(20 נקודות)</span></div>
+  <div class="body"><p class="scenario">החממה שומרת הודעות מצב קצרות ומחרוזת המתארת את שבוע הגידול. לוח הבקרה משתמש בהודעות כדי להציג מידע לצוות, ובמחרוזת כדי לסכם כמה ימים הושקו כראוי.</p><div class="codebox ">status = &quot;DryLeaves&quot;</div></div>
+</section>
+<section class="slide" data-q="3">
+  <div class="banner"><h2>שאלה 3 &middot; סעיף א׳</h2><span class="pts">(6 נקודות)</span></div>
+  <div class="body"><p>בחרו את הפלט הנכון. בכל אפשרות, כל פריט מייצג שורת פלט אחת. נמקו כיצד האינדקסים והחיתוכים קובעים את הפלט.</p><div class="codebox ">print(status[0] + status[-1])
+print(status[3:])
+print(status[::-1][:3])</div><ul class='optlist' data-correct="2"><li>אפשרות 1 — <code>Ds, Leaves, ves</code></li><li>אפשרות 2 — <code>Ds, Leaves, sev</code></li><li>אפשרות 3 — <code>Ds, yLeaves, sev</code></li><li>אפשרות 4 — <code>sD, Leaves, sev</code></li></ul><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><p>תשובה 2. החיבור מצרף את התו הראשון והאחרון. החיתוך השני מתחיל באינדקס 3, והחיתוך הכפול הופך את המחרוזת ולוקח את שלושת התווים הראשונים שלה.</p></div></div>
+</section>
+<section class="slide" data-q="3">
+  <div class="banner"><h2>שאלה 3 &middot; סעיף ב׳</h2><span class="pts">(6 נקודות)</span></div>
+  <div class="body"><p>בחרו את הפלט הנכון. בכל אפשרות, כל פריט מייצג שורת פלט אחת. נמקו אילו תווים יודפסו ומתי יודפס המונה.</p><div class="codebox ">count = 0
+for ch in status.lower():
+    if ch in &quot;aeiou&quot;:
+        print(ch)
+        count = count + 1
+print(count)</div><ul class='optlist' data-correct="3"><li>אפשרות 1 — <code>3, e, a, e</code></li><li>אפשרות 2 — <code>e, a, 2</code></li><li>אפשרות 3 — <code>e, a, e, 3</code></li><li>אפשרות 4 — <code>e, 1, a, 2, e, 3</code></li></ul><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><p>תשובה 3. הלולאה עוברת על התווים משמאל לימין ומדפיסה כל תו שמופיע ב־<code>aeiou</code>, גם אם הוא חוזר. לכן מודפסים <code>e, a, e</code>. המונה מודפס פעם אחת, אחרי הלולאה.</p></div></div>
+</section>
+<section class="slide" data-q="3">
+  <div class="banner"><h2>שאלה 3 &middot; סעיף ג׳</h2><span class="pts">(8 נקודות)</span></div>
+  <div class="body"><ul class='plain'><li>במחרוזת המתארת את השבוע כל תו מייצג יום אחד. לדוגמה, התו <code>"W"</code> מסמן יום שהושקה כראוי, והתו <code>"."</code> מסמן יום יבש.</li><li>כתבו פעולה בשם <code>count_marks</code> המקבלת את מחרוזת השבוע <code>log</code> ותו לחיפוש <code>mark</code>. הפעולה תעבור על המחרוזת בלולאה ותחזיר את מספר המופעים של התו, בלי להשתמש בפעולת <code>count</code> של מחרוזת. לדוגמה, עבור <code>count_marks("W..W.", ".")</code> יוחזר 3.</li></ul><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><div class="codebox ">def count_marks(log, mark):
+    count = 0
+    for ch in log:
+        if ch == mark:
+            count = count + 1
+    return count</div><p>המונה גדל רק כשמתקבל התו המבוקש. ההחזרה מתבצעת אחרי הלולאה כדי שכל תווי המחרוזת ייבדקו.</p></div></div>
+</section>
+<section class="slide" data-q="4">
+  <div class="banner"><h2>שאלה 4</h2><span class="pts">(22 נקודות)</span></div>
+  <div class="body"><p class="scenario">לפני חופשת הקיץ צוות החממה בודק את מערכת ההשקיה. במחרוזת המתארת את הבדיקות, <code>"O"</code> מסמן בדיקה תקינה ו־<code>"!"</code> מסמן תקלה. יש להזמין טכנאי אם היו לפחות שתי תקלות, גם אם אינן סמוכות. המחרוזת יכולה להיות ריקה. שני תלמידים הציעו פעולות שמקבלות את המחרוזת ומחזירות ערך בוליאני.</p><div class="compare-two">
+  <div><h4>פתרון א׳</h4><div class="codebox ">def alert_a(trip):
+    streak = 0
+    for mark in trip:
+        if mark == &quot;!&quot;:
+            streak = streak + 1
+            if streak == 2:
+                return True
+        else:
+            streak = 0
+    return False</div></div>
+  <div><h4>פתרון ב׳</h4><div class="codebox ">def alert_b(trip):
+    seen_fault = False
+    for mark in trip:
+        if mark == &quot;!&quot;:
+            if seen_fault:
+                return True
+            seen_fault = True
+    return False</div></div>
+</div></div>
+</section>
+<section class="slide" data-q="4">
+  <div class="banner"><h2>שאלה 4 &middot; סעיף א׳</h2><span class="pts">(6 נקודות)</span></div>
+  <div class="body"><p>בדקו את שני הפתרונות על שלוש המחרוזות שלפניכם. כתבו לכל מחרוזת מה מחזיר פתרון א׳ ומה מחזיר פתרון ב׳, ונמקו כל זוג לפי רצף הבדיקות במחרוזת.</p><div class="codebox ">&quot;!!O&quot;
+&quot;!O!&quot;
+&quot;!OO&quot;</div><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><p><code>"!!O"</code>: שני הפתרונות מחזירים <code>True</code>, כי שתי התקלות הראשונות סמוכות.</p><p><code>"!O!"</code>: א׳ מחזיר <code>False</code> כי הבדיקה התקינה קוטעת את רצף התקלות. ב׳ מחזיר <code>True</code> כי הוא זוכר את התקלה הראשונה.</p><p><code>"!OO"</code>: שני הפתרונות מחזירים <code>False</code> כי יש רק תקלה אחת.</p></div></div>
+</section>
+<section class="slide" data-q="4">
+  <div class="banner"><h2>שאלה 4 &middot; סעיף ב׳</h2><span class="pts">(4 נקודות)</span></div>
+  <div class="body"><ul class='plain'><li>הפעולה צריכה להחזיר <code>True</code> רק אם יש במחרוזת לפחות שני תווי <code>"!"</code>, גם אם אינם סמוכים, ו־<code>False</code> אחרת.</li><li>ציינו איזה פתרון עומד בדרישה, הסבירו מה מייצגים <code>streak</code> בפתרון א׳ ו־<code>seen_fault</code> בפתרון ב׳, ותארו מה קורה לכל משתנה כשמופיעה בדיקה תקינה.</li></ul><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><p>פתרון ב׳ עומד בדרישה. <code>streak</code> סופר את התקלות הרצופות עד התו הנוכחי. בדיקה תקינה מאפסת אותו, ולכן פתרון א׳ מגיע ל־2 רק כשיש שני תווי <code>"!"</code> סמוכים. <code>seen_fault</code> מציין אם כבר הופיע תו <code>"!"</code> כלשהו. בדיקה תקינה אינה משנה את ערכו, ולכן פתרון ב׳ מחזיר <code>True</code> גם כשהתקלות אינן סמוכות.</p></div></div>
+</section>
+<section class="slide" data-q="4">
+  <div class="banner"><h2>שאלה 4 &middot; סעיף ג׳</h2><span class="pts">(4 נקודות)</span></div>
+  <div class="body"><p>חפשו מחרוזת שעבורה שני הפתרונות מחזירים ערכים שונים. תנו את המחרוזת הקצרה ביותר שמצאתם, כתבו מה מחזיר כל פתרון, והסבירו מדוע מחרוזת קצרה יותר אינה יכולה להבדיל ביניהם.</p><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><p><code>"!O!"</code>: א׳ מחזיר <code>False</code> וב׳ מחזיר <code>True</code>. במחרוזת קצרה יותר, אם יש שתי תקלות הן בהכרח סמוכות, ולכן אין הבדל בין הפתרונות.</p></div></div>
+</section>
+<section class="slide" data-q="4">
+  <div class="banner"><h2>שאלה 4 &middot; סעיף ד׳</h2><span class="pts">(8 נקודות)</span></div>
+  <div class="body"><ul class='plain'><li>במחרוזת תוצאות הבדיקות, <code>"!"</code> מסמן תקלה ו־<code>"O"</code> מסמן בדיקה תקינה.</li><li>כתבו פעולה בשם <code>count_ok_groups</code> שמקבלת את המחרוזת ומחזירה את מספר רצפי הבדיקות התקינות. ספרו סימני בדיקה תקינה צמודים כרצף אחד; תקלה מפרידה בין רצפים. עבור <code>"OOO"</code> יוחזר 1, עבור <code>"OO!O"</code> יוחזר 2, ועבור מחרוזת בלי בדיקות תקינות יוחזר 0.</li></ul><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><div class="codebox ">def count_ok_groups(trip):
+    groups = 0
+    previous = &quot;!&quot;
+    for mark in trip:
+        if mark == &quot;O&quot; and previous == &quot;!&quot;:
+            groups = groups + 1
+        previous = mark
+    return groups</div><p>הפעולה מגדילה את המונה רק כשמופיע <code>"O"</code> בתחילת המחרוזת או מיד אחרי <code>"!"</code>. היא שומרת את התו הקודם כדי שלא לספור שוב סימני בדיקה תקינה צמודים.</p></div></div>
+</section>
+<section class="slide" data-q="5">
+  <div class="banner"><h2>שאלה 5</h2><span class="pts">(22 נקודות)</span></div>
+  <div class="body"><p class="scenario">צוות החממה מדרג כל יום גידול בציון שלם בין 0 ל־100. יום עם ציון 60 ומעלה נחשב יום מוצלח. בסיום העונה הצוות רוצה לדעת כמה ימים הצליחו ומה סכום הציונים של הימים המוצלחים.</p></div>
+</section>
+<section class="slide" data-q="5">
+  <div class="banner"><h2>שאלה 5 &middot; סעיף א׳</h2><span class="pts">(6 נקודות)</span></div>
+  <div class="body"><p>כתבו פעולה בשם <code>is_good_day</code> המקבלת ציון <code>score</code> ומחזירה <code>True</code> אם היום הצליח, ו־<code>False</code> אחרת. הסבירו מדוע ציון 60 נחשב מוצלח לפי התנאי שכתבתם.</p><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><div class="codebox ">def is_good_day(score):
+    if score &gt;= 60:
+        return True
+    else:
+        return False</div><p>ההשוואה כוללת שוויון, ולכן ציון 60 עצמו עומד בתנאי.</p></div></div>
+</section>
+<section class="slide" data-q="5">
+  <div class="banner"><h2>שאלה 5 &middot; סעיף ב׳</h2><span class="pts">(12 נקודות)</span></div>
+  <div class="body"><ul class='plain'><li>כתבו תוכנית שמסכמת את תוצאות העונה.</li><li>קלטו ציוני ימים בזה אחר זה עד שנקלט <code>-1</code>. ערך הסיום אינו ציון, והוא יכול להיות הערך הראשון שנקלט.</li><li>השתמשו בפעולה מסעיף א׳ כדי לספור את הימים המוצלחים ולצבור את הציונים שלהם, והדפיסו תחילה את מספר הימים המוצלחים ואחריו את סכום ציוניהם.</li></ul><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><div class="codebox ">good_count = 0
+good_total = 0
+score = int(input())
+while score != -1:
+    if is_good_day(score):
+        good_count = good_count + 1
+        good_total = good_total + score
+    score = int(input())
+print(good_count)
+print(good_total)</div><p>רק ציון שמקבל <code>True</code> מהפעולה מעדכן את שני המשתנים. ברגע שנקלט <code>-1</code> תנאי הלולאה שקרי, ולכן הערך הזה אינו מגיע לגוף הלולאה.</p></div></div>
+</section>
+<section class="slide" data-q="5">
+  <div class="banner"><h2>שאלה 5 &middot; סעיף ג׳</h2><span class="pts">(4 נקודות)</span></div>
+  <div class="body"><p>התבוננו ברצף הקלט שלפניכם. כתבו את שני הערכים שיודפסו לפי הסדר, ונמקו אילו ציונים נכללים בספירה ובסכום.</p><div class="codebox ">70, 59, 60, 20, -1</div><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><div class="codebox ">2
+130</div><p>רק 70 ו־60 נחשבים מוצלחים, ולכן נספרים שני ימים וסכום הציונים שלהם הוא 130. <code>-1</code> מסיים את הקליטה.</p></div></div>
+</section>
+<section class="slide end">
+  <div><p class="big">בהצלחה!</p></div>
+</section>
+</div></main>
+<nav><button id="prev" type="button">הקודם</button><span id="pos"></span><span id="hint">רווח להצגת תשובה &middot; ← → לדפדוף</span><button id="next" type="button">הבא</button></nav>
+</div>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')),i=0,pos=document.getElementById('pos');
+  var qbtns=[].slice.call(document.querySelectorAll('.qjump'));
+
+  function updateTopbar(){
+    var qn = slides[i].dataset.q;
+    qbtns.forEach(function(b){ b.classList.toggle('current', b.dataset.q===qn); });
+  }
+
+  function enter(n){
+    i = Math.max(0, Math.min(slides.length-1, n));
+    slides.forEach(function(e,k){ e.classList.toggle('on', k===i); });
+    pos.textContent=(i+1)+' / '+slides.length;
+    updateTopbar();
+    try{ history.replaceState(null,'','#'+(i+1)); }catch(e){}
+  }
+
+  function advance(){ enter(i+1); }
+  function back(){ enter(i-1); }
+
+  function toggleReveal(){
+    var box = slides[i].querySelector('.ans');
+    if(!box) return;
+    var shown = box.classList.toggle('shown');
+    var opt = slides[i].querySelector('.optlist[data-correct]');
+    if(opt){
+      var n = parseInt(opt.dataset.correct,10);
+      var li = opt.children[n-1];
+      if(li) li.classList.toggle('correct', shown);
+    }
+  }
+
+  document.getElementById('next').onclick = advance;
+  document.getElementById('prev').onclick = back;
+  document.addEventListener('click', function(e){
+    if(e.target.classList.contains('reveal-btn')) toggleReveal();
+  });
+  qbtns.forEach(function(b){
+    b.addEventListener('click', function(){ enter(parseInt(b.dataset.slide,10)); });
+  });
+  document.addEventListener('keydown', function(e){
+    var k=e.key;
+    if(k==='ArrowLeft'||k==='PageDown'){ e.preventDefault(); advance(); }
+    else if(k==='ArrowRight'||k==='PageUp'){ e.preventDefault(); back(); }
+    else if(k===' '||k==='Enter'||k==='r'||k==='R'){ e.preventDefault(); toggleReveal(); }
+  });
+
+  var h=parseInt((location.hash||'').slice(1),10);
+  enter(h>0?h-1:0);
+})();
+</script>
+</body>
+</html>

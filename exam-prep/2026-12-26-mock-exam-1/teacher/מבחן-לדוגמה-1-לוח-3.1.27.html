@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מבחן לדוגמה 1 — לוח כיתה</title>
+<style>
+:root{
+  --ink:#111827; --muted:#6b7280; --line:#e5e7eb; --card:#ffffff; --bg:#f9fafb;
+  --accent:#2563eb; --accent-soft:#eff6ff;
+  --ans-bg:#ecfdf5; --ans-fg:#047857; --ans-line:#a7f3d0;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:21px/1.5 "Segoe UI","Heebo",Arial,sans-serif}
+.deck{display:flex;flex-direction:column;height:100%}
+.topbar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:8px 18px;background:var(--card);
+  border-bottom:1px solid var(--line);overflow-x:auto}
+.topbar .label{font-weight:800;color:var(--muted);font-size:.8em;white-space:nowrap}
+.topbar button.qjump{font:inherit;font-size:.78em;font-weight:700;padding:5px 14px;border-radius:999px;
+  border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer;white-space:nowrap}
+.topbar button.qjump:hover{border-color:var(--accent);color:var(--accent)}
+.topbar button.qjump.current{background:var(--accent);border-color:var(--accent);color:#fff}
+main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:16px}
+.stage{position:relative;width:100%;max-width:1180px;height:100%;max-height:760px}
+.slide{position:absolute;inset:0;background:var(--card);border:1px solid var(--line);border-radius:12px;
+  box-shadow:0 1px 3px rgba(17,24,39,.06);overflow:hidden;display:flex;flex-direction:column;
+  opacity:0;pointer-events:none;transition:opacity .25s ease}
+.slide.on{opacity:1;pointer-events:auto}
+
+.banner{flex:0 0 auto;padding:18px 36px 10px;border-bottom:3px solid var(--accent);display:flex;
+  align-items:baseline;justify-content:space-between;gap:14px}
+.banner h2{margin:0;font-size:1.5em;font-weight:800;color:var(--ink)}
+.banner .pts{font-size:.85em;font-weight:700;color:var(--accent);white-space:nowrap}
+
+.body{flex:1;min-height:0;padding:12px 36px 16px;overflow:auto;display:flex;flex-direction:column;gap:.55em}
+.body p{margin:.3em 0}
+.body ul.plain{margin:.25em 0;padding-inline-start:1.3em}
+.body ul.plain li{margin:.3em 0}
+
+.slide.title{justify-content:center;align-items:flex-start;text-align:start;padding:0 56px}
+.title-inner{max-width:92%}
+.title-inner .tag{font-size:1em;font-weight:700;color:var(--accent);margin:0 0 .3em}
+.title-inner h1{font-size:2.3em;margin:0 0 .3em;font-weight:900;line-height:1.2;color:var(--ink)}
+.title-inner .meta{font-size:1.05em;font-weight:600;color:var(--muted);margin:.15em 0}
+.title-inner ul{margin:.6em 0;padding-inline-start:1.2em;font-size:.95em;color:var(--ink)}
+.title-inner li{margin:.3em 0}
+
+.slide.end{justify-content:center;align-items:center;text-align:center}
+.slide.end .big{font-size:2.4em;font-weight:900;color:var(--accent)}
+
+code{direction:ltr;unicode-bidi:isolate;background:#f3f4f6;border-radius:4px;padding:1px 7px;
+  font-family:Consolas,"Courier New",monospace;display:inline-block;font-size:.92em}
+.codebox{direction:ltr;text-align:left;unicode-bidi:isolate;border:1px solid var(--line);
+  border-radius:10px;padding:12px 18px;background:#f9fafb;font-family:Consolas,"Courier New",monospace;
+  font-size:.92em;margin:.25em 0;white-space:pre}
+
+.scenario{font-size:1.02em;line-height:1.6}
+.legend{margin:.3em 0;padding:0;list-style:none}
+.legend li{margin:.25em 0;font-size:.92em;color:var(--muted)}
+
+.optlist{list-style:none;padding:0;margin:.3em 0;display:flex;flex-direction:column;gap:.3em}
+.optlist li{border:1px solid var(--line);border-radius:8px;padding:7px 14px;font-size:.95em}
+.optlist li.correct{background:var(--ans-bg);border-color:var(--ans-line);color:var(--ans-fg);font-weight:700}
+
+.compare-two{display:flex;gap:16px;align-items:stretch;margin:.3em 0}
+.compare-two>div{flex:1;border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:0}
+.compare-two h4{margin:0 0 .25em;font-size:.95em;color:var(--accent);text-align:center}
+.compare-two .codebox{margin:.15em 0;font-size:.85em}
+
+.reveal-btn{align-self:flex-start;font:inherit;font-size:.85em;font-weight:700;padding:7px 18px;
+  border-radius:8px;border:1px solid var(--accent);background:#fff;color:var(--accent);cursor:pointer}
+.reveal-btn:hover{background:var(--accent-soft)}
+.ans{display:none;border:1px solid var(--ans-line);background:var(--ans-bg);border-radius:10px;
+  padding:10px 16px;margin:.2em 0}
+.ans.shown{display:block}
+.ans .tag{display:inline-block;font-size:.72em;font-weight:800;color:var(--ans-fg);background:#fff;
+  border:1px solid var(--ans-line);border-radius:999px;padding:1px 10px;margin-bottom:.4em}
+.ans p{margin:.25em 0;color:var(--ink)}
+.ans .codebox{background:#fff}
+
+nav{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:14px;padding:9px 16px;
+  border-top:1px solid var(--line);background:var(--card)}
+button{font:inherit}
+nav button{padding:8px 20px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);
+  cursor:pointer;font-weight:600}
+nav button:hover{border-color:var(--accent);color:var(--accent)}
+#pos{min-width:5.5em;text-align:center;color:var(--muted);direction:ltr;unicode-bidi:isolate;font-weight:600}
+#hint{font-size:.78em;color:var(--muted)}
+
+@media (max-width:900px){
+  body{font-size:16px}
+  .banner{padding:14px 20px 8px}
+  .body{padding:10px 20px 14px}
+  .compare-two{flex-direction:column}
+  .title-inner h1{font-size:1.7em}
+}
+</style>
+</head>
+<body>
+<div class="deck">
+<div class="topbar"><span class="label">מעבר מהיר:</span><button class="qjump" type="button" data-q="1" data-slide="1">שאלה 1</button><button class="qjump" type="button" data-q="2" data-slide="6">שאלה 2</button><button class="qjump" type="button" data-q="3" data-slide="12">שאלה 3</button><button class="qjump" type="button" data-q="4" data-slide="16">שאלה 4</button><button class="qjump" type="button" data-q="5" data-slide="21">שאלה 5</button></div>
+<main><div class="stage">
+
+<section class="slide title on">
+  <div class="title-inner">
+    <p class="tag">בחינה מסכמת לדוגמה · כיתה ט׳</p>
+    <h1>אלגוריתמיקה בשפת <bdi>Python</bdi></h1>
+    <p class="meta">מועדון הרובוטיקה · 3 בינואר 2027 · 90 דקות · 100 נקודות</p>
+    <ul><li>יש לענות על כל חמש השאלות.</li><li>בסעיפי רב־ברירה יש לסמן אפשרות אחת ולנמק.</li><li>לשאלון מצורף דף עזר מסכם. מותר חומר עזר אישי כתוב/מודפס. מחשב/מחשבון הניתן לתכנות אסור.</li></ul>
+  </div>
+</section>
+<section class="slide" data-q="1">
+  <div class="banner"><h2>שאלה 1</h2><span class="pts">(16 נקודות)</span></div>
+  <div class="body"><p class="scenario">מועדון הרובוטיקה בבית הספר בודק רובוט על מסלול אימונים. חיישן המיקום שולח לתוכנית מספר שלם המתאר את מיקום הרובוט ביחס לקו ההתחלה. חברי המועדון כתבו ארבע בדיקות לאותה קריאת חיישן. בכל סעיף מריצים את הבדיקה בנפרד ומקלידים קריאה אחת.</p></div>
+</section>
+<section class="slide" data-q="1">
+  <div class="banner"><h2>שאלה 1 &middot; סעיף א׳</h2><span class="pts">(4 נקודות)</span></div>
+  <div class="body"><ul class='plain'><li>חברי המועדון מסמנים נקודות צילום קבועות לאורך המסלול. הבדיקה מזהה קריאה שמתאימה לנקודת צילום.</li><li>תנו דוגמת קלט אחת להדפסת <code>Photo point</code> ודוגמת קלט אחת להדפסת <code>Keep moving</code>, ונמקו כל דוגמה לפי התנאים בקוד.</li></ul><div class="codebox ">num = int(input(&#x27;Enter number: &#x27;))
+if num &gt; 10 and num % 4 == 2:
+    print(&#x27;Photo point&#x27;)
+else:
+    print(&#x27;Keep moving&#x27;)</div><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><p><code>14</code> מדפיס <code>Photo point</code>: המספר גדול מ־10 והשארית בחלוקה ל־4 היא 2.</p><p><code>10</code> מדפיס <code>Keep moving</code>: השארית היא 2, אבל המספר אינו גדול מ־10.</p></div></div>
+</section>
+<section class="slide" data-q="1">
+  <div class="banner"><h2>שאלה 1 &middot; סעיף ב׳</h2><span class="pts">(4 נקודות)</span></div>
+  <div class="body"><ul class='plain'><li>המסלול מחולק למקטעים לפי עשרות. הבדיקה משתמשת במספר המקטע כדי לזהות את אזור הטעינה.</li><li>תנו דוגמת קלט אחת להדפסת <code>Charging zone</code> ודוגמת קלט אחת להדפסת <code>Outside zone</code>, ונמקו כל דוגמה.</li></ul><div class="codebox ">num = int(input(&#x27;Enter number: &#x27;))
+num = num // 10
+if num == 2:
+    print(&#x27;Charging zone&#x27;)
+else:
+    print(&#x27;Outside zone&#x27;)</div><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><p><code>25</code> מדפיס <code>Charging zone</code>: אחרי החלוקה השלמה ב־10 מתקבל 2.</p><p><code>30</code> מדפיס <code>Outside zone</code>: אחרי החלוקה השלמה ב־10 מתקבל 3, ולכן התנאי אינו מתקיים.</p></div></div>
+</section>
+<section class="slide" data-q="1">
+  <div class="banner"><h2>שאלה 1 &middot; סעיף ג׳</h2><span class="pts">(4 נקודות)</span></div>
+  <div class="body"><ul class='plain'><li>בבדיקת העמידה בודקים אם הרובוט התרחק מקו ההתחלה מעבר למרחק המותר, לאחד משני הכיוונים.</li><li>תנו דוגמת קלט אחת להדפסת <code>Drift detected</code> ודוגמת קלט אחת להדפסת <code>Position stable</code>, ונמקו כל דוגמה.</li></ul><div class="codebox ">num = int(input(&#x27;Enter number: &#x27;))
+if num &lt; -5 or num &gt; 5:
+    print(&#x27;Drift detected&#x27;)
+else:
+    print(&#x27;Position stable&#x27;)</div><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><p><code>-6</code> מדפיס <code>Drift detected</code>: המספר קטן מ־‎-5, ולכן אחד התנאים מתקיים.</p><p><code>5</code> מדפיס <code>Position stable</code>: המספר אינו קטן מ־‎-5 ואינו גדול מ־5, ולכן שני התנאים שקריים.</p></div></div>
+</section>
+<section class="slide" data-q="1">
+  <div class="banner"><h2>שאלה 1 &middot; סעיף ד׳</h2><span class="pts">(4 נקודות)</span></div>
+  <div class="body"><ul class='plain'><li>בבדיקת הסיום הבקר מסווג את מיקום הרובוט ביחס לקו ההתחלה ולקו הסיום.</li><li>תנו שלוש קריאות חיישן שונות, אחת לכל אחת מהודעות הפלט: <code>Finish</code>, <code>OnTrack</code> ו־<code>BehindStart</code>, ונמקו כל דוגמה.</li></ul><div class="codebox ">num = int(input(&#x27;Enter number: &#x27;))
+if num &gt;= 100:
+    print(&#x27;Finish&#x27;)
+elif num &gt;= 0:
+    print(&#x27;OnTrack&#x27;)
+else:
+    print(&#x27;BehindStart&#x27;)</div><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><p><code>100</code> מדפיס <code>Finish</code>: התנאי הראשון מתקיים.</p><p><code>0</code> מדפיס <code>OnTrack</code>: התנאי הראשון שקרי כי 0 קטן מ־100, והתנאי השני אמיתי כי 0 אינו שלילי.</p><p><code>-1</code> מדפיס <code>BehindStart</code>: שני התנאים שקריים, ולכן מתבצע ענף <code>else</code>.</p></div></div>
+</section>
+<section class="slide" data-q="2">
+  <div class="banner"><h2>שאלה 2</h2><span class="pts">(20 נקודות)</span></div>
+  <div class="body"><p class="scenario">לקראת יום ההדגמה, מועדון הרובוטיקה בודק את מסך הבקרה של הרובוט. המסך מציג סימוני מיקום, קודי תקלה והודעות לצופים. בכל סעיף מופעלת בדיקה נפרדת. כתבו בדיוק את מה שיופיע על המסך, שורה אחר שורה.</p></div>
+</section>
+<section class="slide" data-q="2">
+  <div class="banner"><h2>שאלה 2 &middot; סעיף א׳</h2><span class="pts">(4 נקודות)</span></div>
+  <div class="body"><p>בנסיעה קדימה מסך הבקרה מציג סימוני דרך במרווחים קבועים. ציינו מה יוצג, שורה אחר שורה, והסבירו מהו הערך הראשון, מהו הצעד ומדוע הערך הבא אינו מופיע.</p><div class="codebox ">for i in range(2, 15, 3):
+    print(i)</div><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><div class="codebox ">2
+5
+8
+11
+14</div><p>הלולאה מתחילה ב־2 ומתקדמת בצעדים של 3. אחרי 14 הערך הבא הוא 17, והוא כבר מחוץ לטווח.</p></div></div>
+</section>
+<section class="slide" data-q="2">
+  <div class="banner"><h2>שאלה 2 &middot; סעיף ב׳</h2><span class="pts">(4 נקודות)</span></div>
+  <div class="body"><p>כשהרובוט חוזר, המסך מציג סימוני דרך בסדר יורד. ציינו מה יוצג, שורה אחר שורה, והסבירו איך הצעד השלילי וגבול הטווח קובעים את הערך האחרון שיודפס.</p><div class="codebox ">for i in range(20, 2, -4):
+    print(i)</div><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><div class="codebox ">20
+16
+12
+8
+4</div><p>הלולאה מתחילה ב־20 ומחסירה 4 בכל סיבוב. אחרי 4 הערך הבא הוא 0, שכבר עבר את גבול העצירה 2.</p></div></div>
+</section>
+<section class="slide" data-q="2">
+  <div class="banner"><h2>שאלה 2 &middot; סעיף ג׳</h2><span class="pts">(4 נקודות)</span></div>
+  <div class="body"><p>במהלך ההדגמה הרובוט שולח קודי תקלה למסך הבקרה. כל קוד גורם להצגת התראה אחת. ציינו מה יוצג, שורה אחר שורה, והסבירו מדוע בקוד 14 מופיעה התראה אחת בלבד, וציינו איזה תנאי נבדק ראשון.</p><ul class='legend'><li><code>Low battery</code> — הסוללה כמעט ריקה. הרובוט צריך לחזור לעמדת הטעינה.</li><li><code>Sensor blocked</code> — משהו מסתיר את חיישן המרחק, והרובוט מתקשה לזהות מכשולים.</li><li><code>Wheel stuck</code> — אחד הגלגלים אינו מסתובב. ייתכן שמשהו נתקע בו.</li><li><code>Signal lost</code> — הקשר עם מסך הבקרה נותק. הרובוט ממתין לחידוש הקשר.</li></ul><div class="codebox ">for code in range(10, 17):
+    if code == 10:
+        print(&#x27;Low battery&#x27;)
+    elif code == 11 or code == 14:
+        print(&#x27;Sensor blocked&#x27;)
+    elif code &gt;= 13 and code &lt;= 15:
+        print(&#x27;Wheel stuck&#x27;)
+    else:
+        print(&#x27;Signal lost&#x27;)</div><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><div class="codebox ">Low battery
+Sensor blocked
+Signal lost
+Wheel stuck
+Sensor blocked
+Wheel stuck
+Signal lost</div><p>עבור 14 מתקיימים גם התנאי של <code>Sensor blocked</code> וגם התנאי של <code>Wheel stuck</code>. הענף של <code>Sensor blocked</code> מופיע קודם, ולכן התנאי שאחריו אינו נבדק.</p></div></div>
+</section>
+<section class="slide" data-q="2">
+  <div class="banner"><h2>שאלה 2 &middot; סעיף ד׳</h2><span class="pts">(4 נקודות)</span></div>
+  <div class="body"><p>הרובוט מתחיל בקו שלפני התחנה הראשונה. בכל סיבוב הוא מתקדם לתחנה הבאה, והמסך מציג רק את מספרי התחנות שבהן נדרש איתות. ציינו מה יוצג, שורה אחר שורה, והסבירו מדוע התחנה האחרונה עדיין נבדקת אף שהיא גבול העצירה של הלולאה.</p><div class="codebox ">station = 0
+while station &lt; 5:
+    station = station + 1
+    if station == 2 or station == 5:
+        print(station)</div><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><div class="codebox ">2
+5</div><p>כשהתחנה היא 4, הלולאה נכנסת לסיבוב נוסף. בתוך הסיבוב התחנה מתעדכנת ל־5 לפני התנאי הפנימי, ולכן 5 מודפס. אחר כך הלולאה נעצרת.</p></div></div>
+</section>
+<section class="slide" data-q="2">
+  <div class="banner"><h2>שאלה 2 &middot; סעיף ה׳</h2><span class="pts">(4 נקודות)</span></div>
+  <div class="body"><p>הרובוט סורק את המסלול בהלוך ובחזור. מסך הבקרה מדווח על התקדמות הרובוט, על סריקת מכשולים ועל הסיבוב לפני החזרה. ציינו מה יוצג, שורה אחר שורה, והסבירו מה קורה בכל קריאה לפעולה ומהי ההשפעה של <code>return</code> על הפלט.</p><div class="codebox ">def patrol():
+    print(&#x27;Moving forward&#x27;)
+    print(&#x27;Scanning for obstacles&#x27;)
+    return
+    print(&#x27;Patrol complete&#x27;)
+patrol()
+print(&#x27;Turning around&#x27;)
+patrol()</div><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><div class="codebox ">Moving forward
+Scanning for obstacles
+Turning around
+Moving forward
+Scanning for obstacles</div><p>הפעולה נקראת פעמיים ומדפיסה שתי שורות בכל קריאה. <code>return</code> מסיים את הקריאה לפני ההדפסה של <code>Patrol complete</code>. ההודעה על הסיבוב מודפסת בין הקריאות.</p></div></div>
+</section>
+<section class="slide" data-q="3">
+  <div class="banner"><h2>שאלה 3</h2><span class="pts">(20 נקודות)</span></div>
+  <div class="body"><p class="scenario">הרובוט שומר הודעות תקלה קצרות ומחרוזת המתארת את נסיעת המבחן. מסך הבקרה משתמש בהודעות כדי להציג מידע לצוות, ובמחרוזת כדי לסכם כמה תקלות התרחשו במהלך הנסיעה.</p><div class="codebox ">status = &quot;WheelStuck&quot;</div></div>
+</section>
+<section class="slide" data-q="3">
+  <div class="banner"><h2>שאלה 3 &middot; סעיף א׳</h2><span class="pts">(6 נקודות)</span></div>
+  <div class="body"><p>בחרו את הפלט הנכון. בכל אפשרות, כל פריט מייצג שורת פלט אחת. נמקו כיצד האינדקסים והחיתוכים קובעים את הפלט.</p><div class="codebox ">print(status[0] + status[-1])
+print(status[5:])
+print(status[::-1][:3])</div><ul class='optlist' data-correct="2"><li>אפשרות 1 — <code>Wk, Stuck, uck</code></li><li>אפשרות 2 — <code>Wk, Stuck, kcu</code></li><li>אפשרות 3 — <code>Wk, lStuck, kcu</code></li><li>אפשרות 4 — <code>kW, Stuck, kcu</code></li></ul><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><p>תשובה 2. החיבור מצרף את התו הראשון והאחרון. החיתוך השני מתחיל באינדקס 5, והחיתוך הכפול הופך את המחרוזת ולוקח את שלושת התווים הראשונים שלה.</p></div></div>
+</section>
+<section class="slide" data-q="3">
+  <div class="banner"><h2>שאלה 3 &middot; סעיף ב׳</h2><span class="pts">(6 נקודות)</span></div>
+  <div class="body"><p>בחרו את הפלט הנכון. בכל אפשרות, כל פריט מייצג שורת פלט אחת. נמקו אילו תווים יודפסו ומתי יודפס המונה.</p><div class="codebox ">count = 0
+for ch in status.lower():
+    if ch in &quot;aeiou&quot;:
+        print(ch)
+        count = count + 1
+print(count)</div><ul class='optlist' data-correct="3"><li>אפשרות 1 — <code>3, e, e, u</code></li><li>אפשרות 2 — <code>e, u, 2</code></li><li>אפשרות 3 — <code>e, e, u, 3</code></li><li>אפשרות 4 — <code>e, 1, e, 2, u, 3</code></li></ul><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><p>תשובה 3. הלולאה עוברת על התווים משמאל לימין ומדפיסה כל תו שמופיע ב־<code>aeiou</code>, גם אם הוא חוזר. לכן מודפסים <code>e, e, u</code>. המונה מודפס פעם אחת, אחרי הלולאה.</p></div></div>
+</section>
+<section class="slide" data-q="3">
+  <div class="banner"><h2>שאלה 3 &middot; סעיף ג׳</h2><span class="pts">(8 נקודות)</span></div>
+  <div class="body"><ul class='plain'><li>במחרוזת המתארת את הנסיעה כל תו מייצג אירוע אחד. לדוגמה, התו <code>"!"</code> מסמן תקלה, והתו <code>"O"</code> מסמן פעולה תקינה.</li><li>כתבו פעולה בשם <code>count_flags</code> המקבלת את מחרוזת הנסיעה <code>trip</code> ותו לחיפוש <code>flag</code>. הפעולה תעבור על המחרוזת בלולאה ותחזיר את מספר המופעים של התו, בלי להשתמש בפעולת <code>count</code> של מחרוזת. לדוגמה, עבור <code>count_flags("O!!O!", "!")</code> יוחזר 3.</li></ul><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><div class="codebox ">def count_flags(trip, flag):
+    count = 0
+    for ch in trip:
+        if ch == flag:
+            count = count + 1
+    return count</div><p>המונה גדל רק כשמתקבל התו המבוקש. ההחזרה מתבצעת אחרי הלולאה כדי שכל תווי המחרוזת ייבדקו.</p></div></div>
+</section>
+<section class="slide" data-q="4">
+  <div class="banner"><h2>שאלה 4</h2><span class="pts">(22 נקודות)</span></div>
+  <div class="body"><p class="scenario">לפני שהרובוט יוצא להדגמה הוא עובר סדרת בדיקות. במחרוזת המתארת את הבדיקות, <code>"O"</code> מסמן בדיקה תקינה ו־<code>"!"</code> מסמן תקלה. הרובוט רשאי לצאת אם היו לפחות שתי בדיקות תקינות רצופות. המחרוזת יכולה להיות ריקה. שני תלמידים הציעו פעולות שמקבלות את המחרוזת ומחזירות ערך בוליאני.</p><div class="compare-two">
+  <div><h4>פתרון א׳</h4><div class="codebox ">def ready_a(trip):
+    streak = 0
+    for mark in trip:
+        if mark == &quot;O&quot;:
+            streak = streak + 1
+            if streak == 2:
+                return True
+        else:
+            streak = 0
+    return False</div></div>
+  <div><h4>פתרון ב׳</h4><div class="codebox ">def ready_b(trip):
+    seen_ok = False
+    for mark in trip:
+        if mark == &quot;O&quot;:
+            if seen_ok:
+                return True
+            seen_ok = True
+    return False</div></div>
+</div></div>
+</section>
+<section class="slide" data-q="4">
+  <div class="banner"><h2>שאלה 4 &middot; סעיף א׳</h2><span class="pts">(6 נקודות)</span></div>
+  <div class="body"><p>בדקו את שני הפתרונות על שלוש המחרוזות שלפניכם. כתבו לכל מחרוזת מה מחזיר פתרון א׳ ומה מחזיר פתרון ב׳, ונמקו כל זוג לפי רצף הבדיקות במחרוזת.</p><div class="codebox ">&quot;OO!&quot;
+&quot;!O!!O&quot;
+&quot;!O!&quot;</div><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><p><code>"OO!"</code>: שני הפתרונות מחזירים <code>True</code>, כי שתי הבדיקות הראשונות תקינות ורצופות.</p><p><code>"!O!!O"</code>: א׳ מחזיר <code>False</code> כי התקלות קוטעות את הרצף. ב׳ מחזיר <code>True</code> כי הוא זוכר את הבדיקה התקינה הראשונה.</p><p><code>"!O!"</code>: שני הפתרונות מחזירים <code>False</code> כי יש רק בדיקה תקינה אחת.</p></div></div>
+</section>
+<section class="slide" data-q="4">
+  <div class="banner"><h2>שאלה 4 &middot; סעיף ב׳</h2><span class="pts">(4 נקודות)</span></div>
+  <div class="body"><ul class='plain'><li>הפעולה צריכה להחזיר <code>True</code> רק אם יש במחרוזת שני תווי <code>"O"</code> סמוכים, ו־<code>False</code> אחרת.</li><li>ציינו איזה פתרון עומד בדרישה, הסבירו מה מייצגים <code>streak</code> בפתרון א׳ ו־<code>seen_ok</code> בפתרון ב׳, ותארו מה קורה לכל משתנה כשמופיעה תקלה.</li></ul><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><p>פתרון א׳ עומד בדרישה. <code>streak</code> סופר את הבדיקות התקינות הרצופות עד התו הנוכחי. תקלה מאפסת אותו, ולכן הוא מגיע ל־2 רק כשיש שני תווי <code>"O"</code> סמוכים. <code>seen_ok</code> מציין אם כבר הופיע תו <code>"O"</code> כלשהו. תקלה אינה משנה את ערכו, ולכן פתרון ב׳ עלול להחזיר <code>True</code> גם כשהבדיקות התקינות אינן סמוכות.</p></div></div>
+</section>
+<section class="slide" data-q="4">
+  <div class="banner"><h2>שאלה 4 &middot; סעיף ג׳</h2><span class="pts">(4 נקודות)</span></div>
+  <div class="body"><p>חפשו מחרוזת שעבורה שני הפתרונות מחזירים ערכים שונים. תנו את המחרוזת הקצרה ביותר שמצאתם, כתבו מה מחזיר כל פתרון, והסבירו מדוע מחרוזת קצרה יותר אינה יכולה להבדיל ביניהם.</p><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><p><code>"O!O"</code>: א׳ מחזיר <code>False</code> וב׳ מחזיר <code>True</code>. במחרוזת קצרה יותר, אם יש שתי בדיקות תקינות הן בהכרח סמוכות, ולכן אין הבדל בין הפתרונות.</p></div></div>
+</section>
+<section class="slide" data-q="4">
+  <div class="banner"><h2>שאלה 4 &middot; סעיף ד׳</h2><span class="pts">(8 נקודות)</span></div>
+  <div class="body"><ul class='plain'><li>במחרוזת תוצאות הבדיקות, <code>"!"</code> מסמן תקלה ו־<code>"O"</code> מסמן בדיקה תקינה.</li><li>כתבו פעולה בשם <code>count_fault_groups</code> שמקבלת את המחרוזת ומחזירה את מספר רצפי התקלות. ספרו סימני תקלה צמודים כרצף אחד; בדיקה תקינה מפרידה בין רצפים. עבור <code>"!!!"</code> יוחזר 1, עבור <code>"!!O!"</code> יוחזר 2, ועבור מחרוזת בלי תקלות יוחזר 0.</li></ul><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><div class="codebox ">def count_fault_groups(trip):
+    groups = 0
+    previous = &quot;O&quot;
+    for mark in trip:
+        if mark == &quot;!&quot; and previous == &quot;O&quot;:
+            groups = groups + 1
+        previous = mark
+    return groups</div><p>הפעולה מגדילה את המונה רק כשמופיע <code>"!"</code> בתחילת המחרוזת או מיד אחרי <code>"O"</code>. היא שומרת את התו הקודם כדי שלא לספור שוב סימני תקלה צמודים.</p></div></div>
+</section>
+<section class="slide" data-q="5">
+  <div class="banner"><h2>שאלה 5</h2><span class="pts">(22 נקודות)</span></div>
+  <div class="body"><p class="scenario">צוות הרובוטיקה מדרג כל נסיעת מבחן בציון שלם בין 0 ל־100. נסיעה עם ציון 55 ומעלה נחשבת מוצלחת. בסיום האימון הצוות רוצה לדעת כמה נסיעות הצליחו ומה סכום הציונים של הנסיעות המוצלחות.</p></div>
+</section>
+<section class="slide" data-q="5">
+  <div class="banner"><h2>שאלה 5 &middot; סעיף א׳</h2><span class="pts">(6 נקודות)</span></div>
+  <div class="body"><p>כתבו פעולה בשם <code>is_ready</code> המקבלת ציון <code>score</code> ומחזירה <code>True</code> אם הנסיעה הצליחה, ו־<code>False</code> אחרת. הסבירו מדוע ציון 55 נחשב מוצלח לפי התנאי שכתבתם.</p><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><div class="codebox ">def is_ready(score):
+    if score &gt;= 55:
+        return True
+    else:
+        return False</div><p>ההשוואה כוללת שוויון, ולכן ציון 55 עצמו עומד בתנאי.</p></div></div>
+</section>
+<section class="slide" data-q="5">
+  <div class="banner"><h2>שאלה 5 &middot; סעיף ב׳</h2><span class="pts">(12 נקודות)</span></div>
+  <div class="body"><ul class='plain'><li>כתבו תוכנית שמסכמת את תוצאות האימון.</li><li>קלטו ציוני נסיעות בזה אחר זה עד שנקלט <code>-1</code>. ערך הסיום אינו ציון, והוא יכול להיות הערך הראשון שנקלט.</li><li>השתמשו בפעולה מסעיף א׳ כדי לספור את הנסיעות המוצלחות ולצבור את הציונים שלהן, והדפיסו תחילה את מספר הנסיעות המוצלחות ואחריו את סכום ציוניהן.</li></ul><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><div class="codebox ">ready_count = 0
+ready_total = 0
+score = int(input())
+while score != -1:
+    if is_ready(score):
+        ready_count = ready_count + 1
+        ready_total = ready_total + score
+    score = int(input())
+print(ready_count)
+print(ready_total)</div><p>רק ציון שמקבל <code>True</code> מהפעולה מעדכן את שני המשתנים. ברגע שנקלט <code>-1</code> תנאי הלולאה שקרי, ולכן הערך הזה אינו מגיע לגוף הלולאה.</p></div></div>
+</section>
+<section class="slide" data-q="5">
+  <div class="banner"><h2>שאלה 5 &middot; סעיף ג׳</h2><span class="pts">(4 נקודות)</span></div>
+  <div class="body"><p>התבוננו ברצף הקלט שלפניכם. כתבו את שני הערכים שיודפסו לפי הסדר, ונמקו אילו ציונים נכללים בספירה ובסכום.</p><div class="codebox ">90, 54, 55, 40, -1</div><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><div class="codebox ">2
+145</div><p>רק 90 ו־55 נחשבים מוצלחים, ולכן נספרות שתי נסיעות וסכום הציונים שלהן הוא 145. <code>-1</code> מסיים את הקליטה.</p></div></div>
+</section>
+<section class="slide end">
+  <div><p class="big">בהצלחה!</p></div>
+</section>
+</div></main>
+<nav><button id="prev" type="button">הקודם</button><span id="pos"></span><span id="hint">רווח להצגת תשובה &middot; ← → לדפדוף</span><button id="next" type="button">הבא</button></nav>
+</div>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')),i=0,pos=document.getElementById('pos');
+  var qbtns=[].slice.call(document.querySelectorAll('.qjump'));
+
+  function updateTopbar(){
+    var qn = slides[i].dataset.q;
+    qbtns.forEach(function(b){ b.classList.toggle('current', b.dataset.q===qn); });
+  }
+
+  function enter(n){
+    i = Math.max(0, Math.min(slides.length-1, n));
+    slides.forEach(function(e,k){ e.classList.toggle('on', k===i); });
+    pos.textContent=(i+1)+' / '+slides.length;
+    updateTopbar();
+    try{ history.replaceState(null,'','#'+(i+1)); }catch(e){}
+  }
+
+  function advance(){ enter(i+1); }
+  function back(){ enter(i-1); }
+
+  function toggleReveal(){
+    var box = slides[i].querySelector('.ans');
+    if(!box) return;
+    var shown = box.classList.toggle('shown');
+    var opt = slides[i].querySelector('.optlist[data-correct]');
+    if(opt){
+      var n = parseInt(opt.dataset.correct,10);
+      var li = opt.children[n-1];
+      if(li) li.classList.toggle('correct', shown);
+    }
+  }
+
+  document.getElementById('next').onclick = advance;
+  document.getElementById('prev').onclick = back;
+  document.addEventListener('click', function(e){
+    if(e.target.classList.contains('reveal-btn')) toggleReveal();
+  });
+  qbtns.forEach(function(b){
+    b.addEventListener('click', function(){ enter(parseInt(b.dataset.slide,10)); });
+  });
+  document.addEventListener('keydown', function(e){
+    var k=e.key;
+    if(k==='ArrowLeft'||k==='PageDown'){ e.preventDefault(); advance(); }
+    else if(k==='ArrowRight'||k==='PageUp'){ e.preventDefault(); back(); }
+    else if(k===' '||k==='Enter'||k==='r'||k==='R'){ e.preventDefault(); toggleReveal(); }
+  });
+
+  var h=parseInt((location.hash||'').slice(1),10);
+  enter(h>0?h-1:0);
+})();
+</script>
+</body>
+</html>
