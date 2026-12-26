@@ -7,8 +7,14 @@ Status: ✅ taught · ▶ next · ⏭ skipped for now (to be taught later) · �
 
 Repository layout changed on 14 Nov 2026 (lessons/teacher/exercises/assessment per unit): file names mentioned below may use the old flat `m<K>-…` names; see [`units/README.md`](units/README.md).
 
-## Where we are (20 Dec 2026)
+## Where we are (26 Dec 2026)
 
+- **Update 26 Dec (teacher):** confirmed — all the material due before the test that isn't AI/ML is taught.
+  Tomorrow, **P6 (Sun 27 Dec 2026), is the 90-minute test-prep review (no lab)**; next week, **P7 (Sun 3 Jan
+  2027), is the test** (loops + strings, with functions recapped — see the P7 row in **Exam-first order**
+  below). Local/global scope, the API block, and the AI/ML-flavored blocks further out (Advanced Language
+  Model, Classification, Recommender Systems) are untaught and not part of this test or this review; they
+  stay on their existing schedule (`course-map.md`, **Next, in order** below).
 - **Update 20 Dec, second note (teacher):** the teacher then changed plans again: **P6 (27 Dec) is a 90-minute
   test-prep review**, not local/global scope — six questions adapted from real official מפמ"ר papers (May 2022,
   May 2025), solved together in class ahead of **the test, corrected from "Tue 5 Jan" to Sunday 3 Jan 2027** (a
