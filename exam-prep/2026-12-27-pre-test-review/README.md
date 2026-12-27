@@ -12,9 +12,22 @@ graded test** — the real test is 3 Jan.
 
 | For | File | What it is |
 |---|---|---|
+| Student | [`focus-slides-he.html`](focus-slides-he.html) | Projected study-guide deck, one slide per subject (what's in/out of scope, with example syntax) — open in a browser |
 | Student | [`review-worksheet-he.md`](review-worksheet-he.md) · [`.docx`](review-worksheet-he.docx) | Hebrew worksheet, six questions |
 | Student | [`TestPrepReview_Starter.py`](TestPrepReview_Starter.py) | Scratch file to test answers in Thonny |
 | Teacher | [`teacher/answer-key-he.md`](teacher/answer-key-he.md) | Solutions, source of each question, timing guidance |
 | Teacher | [`teacher/TestPrepReview_Reference.py`](teacher/TestPrepReview_Reference.py) | Full reference solutions (every output verified by running it) |
 
-**Status:** 🔶 built 20 Dec 2026, not yet taught.
+`focus-slides-he.html` (10 slides) scopes the 3 Jan test against the official מיקוד for the AI2-combined Python B
+mafmar exam (`/home/danb/Downloads/IE ME Python/python-b/בחינה מסכמת פייתון/01 - מיקוד/מיקוד פייתון ב.pdf`, read by
+rendering it to images — color-coded exclusions are lost by plain text extraction) and against what the class has
+actually been taught (`class-progress.md`): conditions, `for`/`while`, string access/slicing/core methods (not
+`startswith`/`endswith`/`isalpha`/`isnumeric`, per the מיקוד's own red exclusions), the four function
+shapes (param/no-param × return/no-return), and a trace/debug skill slide drawn directly from this folder's own
+review worksheet. Explicitly flags as out of scope: `list`, local/global scope (`global`), API/AI-ML content —
+matching what's deferred past this test. Visually verified slide-by-slide and print-to-PDF with headless Chrome; one
+inline-code bidi-reordering bug (several adjacent `<code>` tokens separated only by `/`/`,` visually reversing in
+RTL text, the same class of bug as [[feedback-hebrew-docx-code-span-bidi-bug]]) was found and fixed by merging each
+at-risk token sequence into a single isolated span.
+
+**Status:** 🔶 built 20 Dec 2026 (worksheet/answer key), focus deck added 27 Dec 2026; not yet taught.
