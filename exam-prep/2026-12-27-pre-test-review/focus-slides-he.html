@@ -72,6 +72,9 @@ button.jump{padding:5px 12px;font-size:.82em}
 button.jump.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
 #pos{min-width:5.5em;text-align:center;color:var(--muted);direction:ltr;unicode-bidi:isolate;font-weight:600}
 #hint{font-size:.8em;color:var(--muted)}
+.reveal-btn{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.reveal-btn:disabled{border-color:var(--line);background:#fff;color:var(--muted);cursor:default}
+.reveal-btn[hidden]{display:none}
 
 @media (max-width:760px){
   body{font-size:15px}
@@ -281,9 +284,10 @@ temp = temp.replace('a', '@')</div>
 <nav>
   <button id="prev">הקודם ◀</button>
   <span id="pos"></span>
+  <button id="reveal" class="reveal-btn">הצג תשובה</button>
   <button id="next">▶ הבא</button>
   <span id="jumps"></span>
-  <span id="hint">רווח/Enter — תשובה, אח"כ הבא</span>
+  <span id="hint">רווח/Enter גם מציגים תשובה</span>
 </nav>
 </div>
 <script>
@@ -300,6 +304,8 @@ temp = temp.replace('a', '@')</div>
   });
   var jumpBtns = jumpWrap.querySelectorAll('button');
 
+  var revealBtn = document.getElementById('reveal');
+
   function enter(n){
     if(n < 0 || n >= slides.length) return;
     slides[i].classList.remove('on');
@@ -308,6 +314,7 @@ temp = temp.replace('a', '@')</div>
     document.getElementById('pos').textContent = (i+1) + ' / ' + slides.length;
     jumpBtns.forEach(function(b, idx){ b.classList.toggle('on', idx === i); });
     location.hash = String(i+1);
+    refreshRevealBtn();
   }
 
   function frags(slide){ return Array.prototype.slice.call(slide.querySelectorAll('.frag')); }
@@ -317,12 +324,31 @@ temp = temp.replace('a', '@')</div>
     if(hint && hint.classList.contains('hint')) hint.style.display = shown ? 'none' : '';
   }
 
-  function advance(){
+  function refreshRevealBtn(){
+    var fs = frags(slides[i]);
+    if(fs.length === 0){ revealBtn.hidden = true; return; }
+    revealBtn.hidden = false;
+    var step = parseInt(slides[i].dataset.step || '0', 10);
+    var done = step >= fs.length;
+    revealBtn.disabled = done;
+    revealBtn.textContent = done ? 'תשובה הוצגה ✓' : 'הצג תשובה';
+  }
+
+  function revealOne(){
     var fs = frags(slides[i]);
     var step = parseInt(slides[i].dataset.step || '0', 10);
     if(step < fs.length){
       setFragState(fs[step], true);
       slides[i].dataset.step = step + 1;
+    }
+    refreshRevealBtn();
+  }
+
+  function advance(){
+    var fs = frags(slides[i]);
+    var step = parseInt(slides[i].dataset.step || '0', 10);
+    if(step < fs.length){
+      revealOne();
     } else {
       enter(i + 1);
     }
@@ -333,6 +359,7 @@ temp = temp.replace('a', '@')</div>
     if(step > 0){
       setFragState(fs[step - 1], false);
       slides[i].dataset.step = step - 1;
+      refreshRevealBtn();
     } else {
       enter(i - 1);
     }
@@ -340,6 +367,7 @@ temp = temp.replace('a', '@')</div>
 
   document.getElementById('next').onclick = advance;
   document.getElementById('prev').onclick = back;
+  revealBtn.onclick = revealOne;
   document.addEventListener('keydown', function(e){
     var k = e.key;
     if(k === 'ArrowLeft' || k === ' ' || k === 'Enter' || k === 'PageDown'){ e.preventDefault(); advance(); }
