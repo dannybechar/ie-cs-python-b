@@ -124,7 +124,7 @@ Repository layout changed on 14 Nov 2026 (lessons/teacher/exercises/assessment p
 | P3 | 6 Dec | Lessons 4.1–4.6 Functions: consolidated review deck approved | — | ✅ |
 | P4 | 13 Dec | Functions, part 1: deck slides 1–9 + lab questions 1–4 | — | ✅ |
 | P5 | 20 Dec | Functions recapped and completed (slides 1–9 again + a lab exercise) — local/global **not** reached | Quiz Q2 (relation to the 3 Jan test TBD) | ✅ |
-| P6 | 27 Dec | **Test-prep review, 90 min**: six questions from real official מפמ"ר papers (May 2022, 2025), solved together in class — not local/global scope as planned a moment earlier the same day | — | 🔶 built 20 Dec, not yet taught |
+| P6 | 27 Dec | **Test-prep review, 90 min**: six questions from real official מפמ"ר papers (May 2022, 2025), solved together in class — not local/global scope as planned a moment earlier the same day | — | 🔶 built 20 Dec (worksheet/key); study-guide deck `focus-slides-he.html` added and polished 27 Dec, not yet taught |
 | P7 | **Sun 3 Jan 2027** | **Test (loops + strings; content formerly Quiz Q1)** — corrected from a separate "Tue 5 Jan" date to this regular Sunday slot | **Test** | ⏳ |
 | P8 | 10 Jan | Lessons 4.3, 4.6 local/global scope: recap of P5 + full lesson (`scope-review-slides-he.html`) + lab `scope-practice-lab-he.md` — deferred from P6 | Quiz Q2 (relation to the test TBD) | 🔶 built 20 Dec, not yet approved |
 | P9 | 17 Jan | Lessons 5.0–5.2 API | — | ⏳ |

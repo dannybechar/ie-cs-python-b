@@ -30,4 +30,19 @@ inline-code bidi-reordering bug (several adjacent `<code>` tokens separated only
 RTL text, the same class of bug as [[feedback-hebrew-docx-code-span-bidi-bug]]) was found and fixed by merging each
 at-risk token sequence into a single isolated span.
 
-**Status:** 🔶 built 20 Dec 2026 (worksheet/answer key), focus deck added 27 Dec 2026; not yet taught.
+Polished the same day per the teacher's feedback, in order: hid each question slide's answer behind a key press
+(space/Enter) instead of showing it immediately; dropped the now-redundant "yes, may appear" / "no, not tested"
+column headers and a "not yet taught" aside once the color coding alone made the point; added a dedicated
+"הצג תשובה" button alongside the keyboard reveal; redesigned the conditions slide's answer as a readable Yes/No
+pill-card pair, each with a worked numeric example and a one-line explanation of *why* (not just the values), then
+applied the same pattern to every other question slide; colored the single-answer (for/while/string-access) reveal
+boxes green to match the Yes/No cards; added a line-number gutter to every code box (built from the box's own text,
+so it can't drift out of sync) so the teacher can say "look at line 4"; and replaced an incomplete code fragment on
+the string-methods slide (it referenced an undefined variable and printed nothing) with a complete, runnable example
+exercising every method the slide's bullet lists. Each change was verified with headless-Chrome/Playwright screenshots
+(including a `scrollHeight`/`clientHeight` check so no slide needs scrolling) and a print-to-PDF pass, then copied to
+`/home/danb/Downloads/IE ME Python/python-b/בחינה מסכמת פייתון/מיקוד-לקראת-המבחן-3.1.27.html` for the teacher to
+review. One flexbox bug surfaced while adding line numbers (wrapping a code box in a flex row let it shrink and
+clip its last line) and was fixed before shipping.
+
+**Status:** 🔶 built 20 Dec 2026 (worksheet/answer key), focus deck added and polished 27 Dec 2026; not yet taught.
