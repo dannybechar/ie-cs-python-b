@@ -9,6 +9,12 @@ Repository layout changed on 14 Nov 2026 (lessons/teacher/exercises/assessment p
 
 ## Where we are (26 Dec 2026)
 
+- **Update 27 Dec:** built the P6 review's projected study-guide deck,
+  [`exam-prep/2026-12-27-pre-test-review/focus-slides-he.html`](exam-prep/2026-12-27-pre-test-review/focus-slides-he.html)
+  (10 slides, one per subject, scoped against the official מיקוד and what's actually been taught), then polished it
+  over several rounds of teacher feedback the same day: reveal-on-keypress/button answers, readable worked-example
+  answers with reasoning (not just values), green answer coloring, line-numbered code boxes, and a complete runnable
+  example on the string-methods slide. Not yet taught — see the folder's README for the full change log.
 - **Update 26 Dec (teacher):** confirmed — all the material due before the test that isn't AI/ML is taught.
   Tomorrow, **P6 (Sun 27 Dec 2026), is the 90-minute test-prep review (no lab)**; next week, **P7 (Sun 3 Jan
   2027), is the test** (loops + strings, with functions recapped — see the P7 row in **Exam-first order**
