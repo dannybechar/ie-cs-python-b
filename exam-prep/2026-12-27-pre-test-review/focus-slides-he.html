@@ -66,6 +66,9 @@ code{direction:ltr;unicode-bidi:isolate;background:#f3f4f6;border-radius:4px;pad
 .why{font-size:.85em;color:var(--ink);margin:.15em 0 .5em}
 .compare-two .why{text-align:center}
 .qa-answer{margin:.2em 0}
+.answer-box{border:1px solid var(--true-line);background:var(--true-bg);border-radius:10px;padding:10px 16px}
+.answer-box .out{background:transparent;border:none;border-inline-start:3px solid var(--true-fg);border-radius:0}
+.answer-box .why{color:var(--ink)}
 .qa-answer .compare-two>div{padding:8px 14px}
 .qa-answer .eg-vals{margin:.05em 0 .25em}
 .qa-answer .why{margin:.1em 0;font-size:.8em}
@@ -190,7 +193,7 @@ else:
     <div class="codebox">for i in range(12, 1, -3):
     print(i)</div>
     <p class="hint">מה ידפיס הקוד? (לחצו רווח / Enter לתשובה)</p>
-    <div class="qa-answer frag">
+    <div class="qa-answer answer-box frag">
       <p class="out">→ 12  9  6  3</p>
       <p class="why"><code>range(12, 1, -3)</code> מתחיל ב-<code>12</code>, מפחית <code>3</code> בכל סיבוב, ועוצר ברגע ש-<code>i</code> מגיע ל-<code>1</code> או פחות (<code>1</code> עצמו לא נכלל) — לכן <code>12, 9, 6, 3</code></p>
     </div>
@@ -210,7 +213,7 @@ while i > 1:
     print(i)
     i = i - 3</div>
     <p class="hint">מה ידפיס הקוד? (לחצו רווח / Enter לתשובה)</p>
-    <div class="qa-answer frag">
+    <div class="qa-answer answer-box frag">
       <p class="out">→ 12  9  6  3</p>
       <p class="why"><code>i</code> מתחיל ב-<code>12</code> ויורד ב-<code>3</code> בכל סיבוב: <code>12 → 9 → 6 → 3 → 0</code>; כש-<code>i</code> מגיע ל-<code>0</code> התנאי <code>i &gt; 1</code> כבר לא מתקיים והלולאה נעצרת — אותה תוצאה כמו בדוגמת ה-<code>for</code> בשקופית הקודמת</p>
     </div>
@@ -230,7 +233,7 @@ str2 = "Brave"
 print(str1[1:3] + str2[1:3])   # hi + ra
 print(str1[::-1] + " " + str2[::-1])</div>
     <p class="hint">מה ידפיסו שתי השורות? (לחצו רווח / Enter לתשובה)</p>
-    <div class="qa-answer frag">
+    <div class="qa-answer answer-box frag">
       <p class="out">→ hira</p>
       <p class="why"><code>str1[1:3]</code> לוקח מ-"Think" את האינדקסים 1–2 = <code>"hi"</code>; <code>str2[1:3]</code> לוקח מ-"Brave" את אותם אינדקסים = <code>"ra"</code> — ושרשור <code>+</code> נותן <code>"hira"</code></p>
       <p class="out">→ knihT evarB</p>
