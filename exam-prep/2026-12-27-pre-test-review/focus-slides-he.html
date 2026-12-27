@@ -56,8 +56,6 @@ code{direction:ltr;unicode-bidi:isolate;background:#f3f4f6;border-radius:4px;pad
 .compare-two{display:flex;gap:18px;align-items:stretch}
 .compare-two>div{flex:1;border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-width:0}
 .compare-two h4{margin:0 0 .3em;font-size:1em;text-align:center}
-.compare-two.yesno .yes h4{color:var(--true-fg)}
-.compare-two.yesno .no h4{color:var(--false-fg)}
 .compare-two.yesno .yes{border-color:var(--true-line);background:var(--true-bg)}
 .compare-two.yesno .no{border-color:var(--false-line);background:var(--false-bg)}
 .compare-two ul{margin:.2em 0;padding-inline-start:1.2em}
@@ -118,7 +116,6 @@ button.jump.on{border-color:var(--accent);color:var(--accent);background:var(--a
   <div class="body">
     <div class="compare-two yesno">
       <div class="yes">
-        <h4>כן, יכול להופיע</h4>
         <ul>
           <li>תנאים: <code>if / elif / else, and, or</code></li>
           <li>ביצוע חוזר: <code>for</code> ו-<code>while</code></li>
@@ -128,9 +125,8 @@ button.jump.on{border-color:var(--accent);color:var(--accent);background:var(--a
         </ul>
       </div>
       <div class="no">
-        <h4>לא, לא נבחן</h4>
         <ul>
-          <li>רשימות (<code>list</code>) — עוד לא למדנו</li>
+          <li>רשימות (<code>list</code>)</li>
           <li>תחום הכרה: <code>global</code>, מקומי מול גלובלי</li>
           <li><code>startswith, endswith, isalpha, isnumeric</code></li>
           <li>API, מודל שפה, סיווג, מערכות המלצה</li>
