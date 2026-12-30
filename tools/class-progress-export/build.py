@@ -215,11 +215,9 @@ MEETINGS = [
     dict(id="TBD-16", date="2027-06-TBD", unit="u6-advanced-language-model", status="draft",
          title="Lesson 11.3 Semantle — optional, first cut if a meeting must be dropped",
          files=[("notes", "teacher/L03-semantle-notes.md")]),
-    dict(id="TBD-17", date="2027-06-TBD", unit=None, status="draft",
-         title="Full-syllabus review, all 9 units including a second pass at 1,3,4,5,6 — not built",
-         files=[]),
     dict(id="EXAM-FINAL", date="2027-06-20", unit=None, status="draft",
-         title="🏆 Year-end final exam, whole Python B + AI syllabus (additive with the mafmar) — "
+         title="Compressed full-syllabus review (quick-fire, all 9 units + a second pass at 1,3,4,5,6), "
+               "then 🏆 the year-end final exam, in one meeting (folded, decided 30 Dec 2026) — "
                "school-mandated, date is an arbitrary placeholder, teacher will move it closer to the date",
          files=[]),
 ]

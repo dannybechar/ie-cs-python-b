@@ -140,10 +140,10 @@ old P13 ("flex: second gap closing") per the plan's own "if a Sunday is lost" ru
 [`docs/plan-to-mafmar-2027-03-17.md`](docs/plan-to-mafmar-2027-03-17.md) for the full account of all four review
 rounds the quiz and its review deck went through before approval.
 
-**After the exam (from 21 Mar 2027), 14 meetings:** `u2` (Lessons 3.0–3.2 AI2 Year Opening, **consolidated to 1 meeting, decided 30 Dec 2026**), `u6/m3` (Lesson 11.3 Semantle), `u7/m1`–`u7/m5` (lists, **`m4`+`m5` folded to 1 meeting, decided 30 Dec 2026**), `u8/m1`–`u8/m4` (classification), `u9/m1`–`u9/m4` (recommender systems), plus a year-end full-syllabus review and
-**a school-mandated end-of-year final exam** — confirmed by the teacher 30 Dec 2026, **additive with the mafmar** (also retests chapters 1,3,4,5,6), date not yet fixed (placeholder: Sun 20 Jun 2027, to move closer to the date).
+**After the exam (from 21 Mar 2027), 14 meetings:** `u2` (Lessons 3.0–3.2 AI2 Year Opening, **consolidated to 1 meeting, decided 30 Dec 2026**), `u6/m3` (Lesson 11.3 Semantle), `u7/m1`–`u7/m5` (lists, **`m4`+`m5` folded to 1 meeting, decided 30 Dec 2026**), `u8/m1`–`u8/m4` (classification), `u9/m1`–`u9/m4` (recommender systems), plus **one combined meeting (decided 30 Dec 2026)**: a compressed full-syllabus review, then
+**the school-mandated end-of-year final exam** — confirmed by the teacher 30 Dec 2026, **additive with the mafmar** (also retests chapters 1,3,4,5,6), date not yet fixed (placeholder: Sun 20 Jun 2027, to move closer to the date).
 Real Sunday-by-Sunday calendar, holidays included: [`docs/school-calendar-2026-27.md`](docs/school-calendar-2026-27.md) (12 post-mafmar Sundays, adopted 30 Dec 2026 as the working calendar).
-Sequencing and the resulting **capacity shortfall (16 slots needed vs. 12 available — a gap of 4, down from 6 after the AI2 and Lists folds) that still needs the teacher's decision**: [`docs/plan-to-year-end-2027.md`](docs/plan-to-year-end-2027.md).
+Sequencing and the resulting **capacity shortfall (15 slots needed vs. 12 available — a gap of 3, down from 6 after the AI2/Lists folds and the review-into-final merge) that still needs the teacher's decision**: [`docs/plan-to-year-end-2027.md`](docs/plan-to-year-end-2027.md).
 
 The file keys and built status of all 30 meetings stay in the **Meeting log** below; the pre-18-Nov block-order schedule is in the git history.
 

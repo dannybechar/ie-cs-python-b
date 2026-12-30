@@ -18,13 +18,16 @@ Repository layout changed on 14 Nov 2026 (lessons/teacher/exercises/assessment p
   dates solid; the Pesach-break and year-end-date rows were **adopted as settled, by the
   teacher's decision**, rather than waiting on the school office), and a sequencing draft
   for everything after the mafmar, [`docs/plan-to-year-end-2027.md`](docs/plan-to-year-end-2027.md).
-  That draft found a capacity shortfall of ~6 meetings (17 slots vs. 12 Sundays); **two cuts
-  taken — consolidate AI2 Year Opening into 1 meeting (same move as the functions block),
-  and fold Lists' two Lab+Lab meetings (`u7/m4`+`u7/m5`) into one** (the only place that
+  That draft found a capacity shortfall of ~6 meetings (17 slots vs. 12 Sundays); **three
+  cuts taken — consolidate AI2 Year Opening into 1 meeting (same move as the functions
+  block); fold Lists' two Lab+Lab meetings (`u7/m4`+`u7/m5`) into one** (the only place that
   fold applies cleanly — Classification and Recommenders have no spare Lab+Lab meeting;
-  real cost: ~90 minutes of practice content is gone, not just a schedule merge) — leaving a
-  **shortfall of 4 meetings still open** (drop Semantle? cut into classification/
-  recommenders too? something else?) before any post-mafmar meeting is built. Also
+  real cost: ~90 minutes of practice content is gone, not just a schedule merge); **and fold
+  the full-syllabus review into the final exam's own meeting** (real cost: the review
+  becomes a quick-fire per-chapter pass, same shape as the pre-mafmar rehearsal reviews, not
+  substantive re-teaching) — leaving a **shortfall of 3 meetings still open, and the easy
+  cuts are used up** (drop Semantle? cut into classification/recommenders? trim the 14
+  teaching meetings themselves?) before any post-mafmar meeting is built. Also
   ported Python A's by-unit export tool
   ([`tools/class-progress-export/`](tools/class-progress-export/README.md)): a full-year,
   one-class progress dashboard covering all 30 official meetings (u1/m1 and u5/m1–m3, taught
