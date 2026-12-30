@@ -140,8 +140,10 @@ old P13 ("flex: second gap closing") per the plan's own "if a Sunday is lost" ru
 [`docs/plan-to-mafmar-2027-03-17.md`](docs/plan-to-mafmar-2027-03-17.md) for the full account of all four review
 rounds the quiz and its review deck went through before approval.
 
-**After the exam (from 21 Mar 2027), 15 meetings plus optional strings methods:** `u2/m1`–`u2/m2` (Lessons 3.0–3.2), `u6/m3` (Lesson 11.3 Semantle), `u7/m1`–`u7/m5` (lists), `u8/m1`–`u8/m4` (classification), `u9/m1`–`u9/m4` (recommender systems).
-About 11–14 Sundays remain in the school year, so merging will be needed (later decision).
+**After the exam (from 21 Mar 2027), 16 meetings:** `u2/m1`–`u2/m2` (Lessons 3.0–3.2), `u6/m3` (Lesson 11.3 Semantle), `u7/m1`–`u7/m5` (lists), `u8/m1`–`u8/m4` (classification), `u9/m1`–`u9/m4` (recommender systems), plus a year-end full-syllabus review and
+**a school-mandated end-of-year final exam, date not yet fixed** (confirmed by the teacher 30 Dec 2026 — separate from the mafmar).
+Real Sunday-by-Sunday calendar, holidays included: [`docs/school-calendar-2026-27.md`](docs/school-calendar-2026-27.md) (≈12 Sundays remain, some dates still estimated).
+Sequencing and the resulting **capacity shortfall (≈18 slots needed vs. ≈12 available) that needs the teacher's decision**: [`docs/plan-to-year-end-2027.md`](docs/plan-to-year-end-2027.md).
 
 The file keys and built status of all 30 meetings stay in the **Meeting log** below; the pre-18-Nov block-order schedule is in the git history.
 

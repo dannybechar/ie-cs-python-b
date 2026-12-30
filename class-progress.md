@@ -9,6 +9,19 @@ Repository layout changed on 14 Nov 2026 (lessons/teacher/exercises/assessment p
 
 ## Where we are (26 Dec 2026)
 
+- **Update 30 Dec (teacher):** confirmed a **school-mandated end-of-year final exam** over
+  the entire Python B + AI syllabus, date not yet fixed, separate from the mafmar (17 Mar
+  2027) and separate from the Python A review test already given. Built the real
+  Sunday-by-Sunday calendar through the estimated year-end,
+  [`docs/school-calendar-2026-27.md`](docs/school-calendar-2026-27.md) (Jewish-calendar
+  dates solid; Pesach-break and year-end-date rows still estimated, pending the school
+  office), and a sequencing draft for everything after the mafmar,
+  [`docs/plan-to-year-end-2027.md`](docs/plan-to-year-end-2027.md). That draft finds a
+  **real capacity shortfall** — about 16 meetings of new teaching plus a review and the
+  final itself (≈18 slots) against only ≈12 Sundays remaining — and lists cut/merge options
+  (dropping Semantle, consolidating the AI2-opening block, folding Lab+Lab meetings into
+  their neighbor) **without choosing among them**; needs the teacher's decision before any
+  post-mafmar meeting is built.
 - **Update 27 Dec:** built the P6 review's projected study-guide deck,
   [`exam-prep/2026-12-27-pre-test-review/focus-slides-he.html`](exam-prep/2026-12-27-pre-test-review/focus-slides-he.html)
   (10 slides, one per subject, scoped against the official מיקוד and what's actually been taught), then polished it
@@ -95,7 +108,7 @@ Repository layout changed on 14 Nov 2026 (lessons/teacher/exercises/assessment p
 - **Not taught yet:** **Lessons 8.2–8.7 were not taught on 15 Nov** (teacher, 18 Nov 2026); they are **P1 on Sun 22 Nov 2026** and complete the strings block. On 20 Nov the teacher chose the **exam-review edition**: a 5-slide consolidation of the מיקוד strings topics plus a five-question lab (the countdown and live-problem editions are optional extra practice); the strings quiz is Q1 on 29 Nov. Form B retest (11 Nov): not confirmed.
 - **Next, in order:** test-prep review (P6, 27 Dec), the test (P7, Sun 3 Jan 2027), local/global scope (P8, 10 Jan), API (P9–P10), Test T1 (P11, 31 Jan), tokens and the meaning map / self-attention (P12–P13), Test T2 (P14, 7 Feb), gap closing, two rehearsals squeezed into two remaining Sundays (capacity shortfall — needs the teacher's decision, see `course-map.md`).
 - **Teaching-order consequence:** the class has **not learned functions** or the API / f-strings. Strings-block material stays plain code (no `def`, `return` or parameters) until the functions block is done; the API block follows the functions block.
-- **After the exam (from 21 Mar):** AI2 opening, Semantle, lists, classification, recommender systems (15 meetings; merging needed).
+- **After the exam (from 21 Mar):** AI2 opening, Semantle, lists, classification, recommender systems, a full-syllabus review, and the new end-of-year final — see the 30 Dec update above for the real calendar and the capacity shortfall it found.
 
 ## Progress table
 
