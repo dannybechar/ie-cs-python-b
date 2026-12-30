@@ -166,16 +166,14 @@ MEETINGS = [
     dict(id="EXAM", date="2027-03-17", unit=None, status="planned",
          title="🏆 מבחן המפמ\"ר — Python B + AI (Wednesday, not a Sunday)",
          files=[]),
-    # Post-mafmar: real files exist, but neither date nor whether every one of
-    # these 16 meetings survives the capacity shortfall is decided yet --
-    # see docs/plan-to-year-end-2027.md. Dates below are placeholders in
-    # content-dependency order only (TBD-1, TBD-2, ...).
+    # Post-mafmar: real files exist, but whether every one of these meetings
+    # survives the capacity shortfall is still only partly decided -- see
+    # docs/plan-to-year-end-2027.md. Dates below are placeholders in
+    # content-dependency order only (TBD-1, TBD-2, ...), except EXAM-FINAL.
     dict(id="TBD-1", date="2027-03-TBD", unit="u2-ai2-year-opening", status="draft",
-         title="Lessons 3.0–3.1 AI2 Year Opening",
-         files=[("notes", "teacher/L01-ai-or-not-notes.md")]),
-    dict(id="TBD-2", date="2027-03-TBD", unit="u2-ai2-year-opening", status="draft",
-         title="Lessons 3.1–3.2 AI2 Year Opening",
-         files=[("notes", "teacher/L02-quick-draw-notes.md")]),
+         title="Lessons 3.0–3.2 AI2 Year Opening — consolidated to 1 meeting (decided 30 Dec 2026, not yet built)",
+         files=[("notes (3.0–3.1)", "teacher/L01-ai-or-not-notes.md"),
+                ("notes (3.1–3.2)", "teacher/L02-quick-draw-notes.md")]),
     dict(id="TBD-3", date="2027-04-TBD", unit="u7-lists", status="draft",
          title="Lessons 9.1, 9.4 Lists — what is a list",
          files=[("notes", "teacher/L01-what-is-a-list-notes.md")]),
@@ -219,10 +217,11 @@ MEETINGS = [
          title="Lesson 11.3 Semantle — optional, first cut if a meeting must be dropped",
          files=[("notes", "teacher/L03-semantle-notes.md")]),
     dict(id="TBD-17", date="2027-06-TBD", unit=None, status="draft",
-         title="Full-syllabus review (all 9 units) — not built",
+         title="Full-syllabus review, all 9 units including a second pass at 1,3,4,5,6 — not built",
          files=[]),
-    dict(id="TBD-18", date="2027-06-TBD", unit=None, status="draft",
-         title="🏆 Year-end final exam, whole Python B + AI syllabus — school-mandated, date not fixed",
+    dict(id="EXAM-FINAL", date="2027-06-20", unit=None, status="draft",
+         title="🏆 Year-end final exam, whole Python B + AI syllabus (additive with the mafmar) — "
+               "school-mandated, date is an arbitrary placeholder, teacher will move it closer to the date",
          files=[]),
 ]
 

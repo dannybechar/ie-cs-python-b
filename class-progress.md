@@ -10,18 +10,19 @@ Repository layout changed on 14 Nov 2026 (lessons/teacher/exercises/assessment p
 ## Where we are (26 Dec 2026)
 
 - **Update 30 Dec (teacher):** confirmed a **school-mandated end-of-year final exam** over
-  the entire Python B + AI syllabus, date not yet fixed, separate from the mafmar (17 Mar
-  2027) and separate from the Python A review test already given. Built the real
-  Sunday-by-Sunday calendar through the estimated year-end,
+  the entire Python B + AI syllabus, **additive with the mafmar** (also retests chapters
+  1,3,4,5,6), date not yet fixed and not urgent to fix ("I can move it around as we get
+  closer" — this plan uses Sun 20 Jun 2027 as an arbitrary placeholder). Built the real
+  Sunday-by-Sunday calendar through the adopted year-end,
   [`docs/school-calendar-2026-27.md`](docs/school-calendar-2026-27.md) (Jewish-calendar
-  dates solid; Pesach-break and year-end-date rows still estimated, pending the school
-  office), and a sequencing draft for everything after the mafmar,
-  [`docs/plan-to-year-end-2027.md`](docs/plan-to-year-end-2027.md). That draft finds a
-  **real capacity shortfall** — about 16 meetings of new teaching plus a review and the
-  final itself (≈18 slots) against only ≈12 Sundays remaining — and lists cut/merge options
-  (dropping Semantle, consolidating the AI2-opening block, folding Lab+Lab meetings into
-  their neighbor) **without choosing among them**; needs the teacher's decision before any
-  post-mafmar meeting is built. Also ported Python A's by-unit export tool
+  dates solid; the Pesach-break and year-end-date rows were **adopted as settled, by the
+  teacher's decision**, rather than waiting on the school office), and a sequencing draft
+  for everything after the mafmar, [`docs/plan-to-year-end-2027.md`](docs/plan-to-year-end-2027.md).
+  That draft found a capacity shortfall of ~6 meetings (17 slots vs. 12 Sundays); **one cut
+  was taken — consolidate AI2 Year Opening into 1 meeting, same move as the functions
+  block** — leaving a **shortfall of 5 meetings still open** (drop Semantle? fold Lab+Lab
+  meetings into neighbors? something else?) before any post-mafmar meeting is built. Also
+  ported Python A's by-unit export tool
   ([`tools/class-progress-export/`](tools/class-progress-export/README.md)): a full-year,
   one-class progress dashboard covering all 30 official meetings (u1/m1 and u5/m1–m3, taught
   before this plan's own P1, were caught missing on a second pass and added).
