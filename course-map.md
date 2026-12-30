@@ -25,7 +25,7 @@ Status: ✅ built and approved by the teacher · 🔶 built, awaiting teacher ap
 | 4 | [Bringing AI into Code (API)](units/u4-api) (lessons 5.0–6.2) | 4 (1 / 3) | 180 (45 / 135) | 2 | 180 (45 / 135) | 0 | 🔶 2/2 (reworked) |
 | 5 | [Strings](units/u5-strings) (lessons 7.1–8.7) | 8 (2 / 6) | 360 (90 / 270) | 4 | 360 (135 / 225) | 0 | 🔶 4/4 (reworked); Lessons 8.0–8.1 taught as 45 / 45 (teacher's decision) — 45 more theory, 45 less practice than official |
 | 6 | [Advanced Language Model](units/u6-advanced-language-model) (lessons 10.0–11.3) | 6 (2 / 4) | 270 (90 / 180) | 3 | 270 (90 / 180) | 0 | 🔶 3/3 (reworked 8 Nov 2026 to Ministry 10–11) |
-| 7 | [Lists](units/u7-lists) (lessons 9.1–9.5, 12.0–14.5) | 10 (3 / 7) | 450 (135 / 315) | 5 | 450 (135 / 315) | 0 | 🔶 5/5 (reworked 8 Nov 2026 to Ministry 12–14) |
+| 7 | [Lists](units/u7-lists) (lessons 9.1–9.5, 12.0–14.5) | 10 (3 / 7) | 450 (135 / 315) | 5 | 450 (135 / 315) | 0 | 🔶 5/5 (reworked 8 Nov 2026 to Ministry 12–14); **`m4`+`m5` to be folded into 1 meeting (decided 30 Dec 2026, not yet rebuilt — see `docs/plan-to-year-end-2027.md`); once built this unit becomes 4 meetings, 360 (135/225), 90 min short of official** |
 | 8 | [Classification](units/u8-classification) (lessons 16.0–19.1) | 8 (4 / 4) | 360 (180 / 180) | 4 | 360 (180 / 180) | 0 | 🔶 4/4 (reworked 8 Nov 2026 to Ministry 16–19) |
 | 9 | [Recommender Systems](units/u9-recommender-systems) (lessons 20.0–22.1) | 8 (4 / 4) | 360 (180 / 180) | 4 | 360 (180 / 180) | 0 | 🔶 4/4 (reworked 8 Nov 2026 to Ministry 20–22) |
 |  | **TOTAL** | **60 (21 / 39)** | **2,700 (945 / 1,755)** | **30** | **2,700 (990 / 1,710)** | **0** | **30/30 built; 29 meetings reworked or rebuilt to the Ministry materials (🔶 awaiting re-approval), 1 approved (✅: Lessons 1.2–1.4)** |
@@ -140,10 +140,10 @@ old P13 ("flex: second gap closing") per the plan's own "if a Sunday is lost" ru
 [`docs/plan-to-mafmar-2027-03-17.md`](docs/plan-to-mafmar-2027-03-17.md) for the full account of all four review
 rounds the quiz and its review deck went through before approval.
 
-**After the exam (from 21 Mar 2027), 15 meetings:** `u2` (Lessons 3.0–3.2 AI2 Year Opening, **consolidated to 1 meeting, decided 30 Dec 2026**), `u6/m3` (Lesson 11.3 Semantle), `u7/m1`–`u7/m5` (lists), `u8/m1`–`u8/m4` (classification), `u9/m1`–`u9/m4` (recommender systems), plus a year-end full-syllabus review and
+**After the exam (from 21 Mar 2027), 14 meetings:** `u2` (Lessons 3.0–3.2 AI2 Year Opening, **consolidated to 1 meeting, decided 30 Dec 2026**), `u6/m3` (Lesson 11.3 Semantle), `u7/m1`–`u7/m5` (lists, **`m4`+`m5` folded to 1 meeting, decided 30 Dec 2026**), `u8/m1`–`u8/m4` (classification), `u9/m1`–`u9/m4` (recommender systems), plus a year-end full-syllabus review and
 **a school-mandated end-of-year final exam** — confirmed by the teacher 30 Dec 2026, **additive with the mafmar** (also retests chapters 1,3,4,5,6), date not yet fixed (placeholder: Sun 20 Jun 2027, to move closer to the date).
 Real Sunday-by-Sunday calendar, holidays included: [`docs/school-calendar-2026-27.md`](docs/school-calendar-2026-27.md) (12 post-mafmar Sundays, adopted 30 Dec 2026 as the working calendar).
-Sequencing and the resulting **capacity shortfall (17 slots needed vs. 12 available — a gap of 5, down from 6 after the AI2 consolidation) that still needs the teacher's decision**: [`docs/plan-to-year-end-2027.md`](docs/plan-to-year-end-2027.md).
+Sequencing and the resulting **capacity shortfall (16 slots needed vs. 12 available — a gap of 4, down from 6 after the AI2 and Lists folds) that still needs the teacher's decision**: [`docs/plan-to-year-end-2027.md`](docs/plan-to-year-end-2027.md).
 
 The file keys and built status of all 30 meetings stay in the **Meeting log** below; the pre-18-Nov block-order schedule is in the git history.
 

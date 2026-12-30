@@ -16,8 +16,16 @@ has been taught or approved.
   around as we get closer") — this file uses **Sun 20 Jun 2027** (the adopted last teaching
   day) as an arbitrary placeholder; move it once there's real visibility.
 - One shortfall option is taken: **consolidate AI2 Year Opening (`u2/m1`–`u2/m2`) into one
-  meeting**, the same way the functions block was consolidated. The rest of §3's options are
-  still open.
+  meeting**, the same way the functions block was consolidated.
+- A second is taken: **fold Lists' two Lab+Lab meetings (`u7/m4`, `u7/m5`) into one**. This
+  is the *only* place this option could apply as a pure slot-merge — Classification and
+  Recommenders have no Lab+Lab meetings to fold, only Knowledge+Lab ones, so applying this
+  option there would mean cutting K+L content, a different decision not yet made. **Real
+  cost, not just scheduling:** `u7/m4` (counting, filters, parallel lists) and `u7/m5`
+  (linear search, the "AI Experiment Analyzer" unit checkpoint) were planned as 90 minutes
+  of practice *each* (180 min total); merged into one 90-minute meeting, roughly half that
+  practice time is gone. Whoever builds this meeting needs to actually trim the two labs
+  into one, not just schedule them back to back — flag this to the teacher before building.
 
 ## 1. What's left after the exam
 
@@ -28,10 +36,10 @@ Not examined, and not yet taught:
 |---|---|---:|---|
 | AI2 Year Opening — **consolidated to 1 meeting (decided 30 Dec 2026)** | `u2/m1`–`u2/m2` | ~~2~~ **1** | 3.0–3.2 |
 | Advanced Language Model — Semantle | `u6/m3` | 1 | 11.3 |
-| Lists | `u7/m1`–`u7/m5` | 5 | 9.1, 9.4 · 9.3, 9.5, 12.0–12.1 · 12.6, 13.0–13.1 · 13.2, 14.0–14.2 · 12.5, 14.4 |
+| Lists — **`m4`+`m5` folded into 1 meeting (decided 30 Dec 2026)** | `u7/m1`–`u7/m5` | ~~5~~ **4** | 9.1, 9.4 · 9.3, 9.5, 12.0–12.1 · 12.6, 13.0–13.1 · 13.2+12.5, 14.0–14.2+14.4 |
 | Classification | `u8/m1`–`u8/m4` | 4 | 16.0–19.1 |
 | Recommender Systems | `u9/m1`–`u9/m4` | 4 | 20.0–22.1 |
-| **Total new teaching** | | **15** | |
+| **Total new teaching** | | **14** | |
 
 Plus, for a year-end final covering the **entire** Python B + AI syllabus — including a
 second pass at the mafmar's own chapters 1,3,4,5,6, confirmed additive and school-mandated,
@@ -39,7 +47,7 @@ second pass at the mafmar's own chapters 1,3,4,5,6, confirmed additive and schoo
 date): at least one consolidation/review meeting across all nine blocks, and the final
 itself.
 
-**Minimum slots needed: 15 (new teaching) + 1 (full-syllabus review) + 1 (the final) = 17.**
+**Minimum slots needed: 14 (new teaching) + 1 (full-syllabus review) + 1 (the final) = 16.**
 
 ## 2. What's available
 
@@ -47,11 +55,10 @@ From `school-calendar-2026-27.md` §3, post-mafmar Sundays (21 Mar onward), adop
 2026: **12** (18 and 25 Apr lost to Pesach; 20 Jun kept as the last day — see that file for
 the "if this turns out to be wrong" note).
 
-## 3. The shortfall — partly resolved 30 Dec 2026, rest still needs the teacher's decision
+## 3. The shortfall — 2 of 4 options taken 30 Dec 2026, 4 meetings still unaccounted for
 
-**17 slots needed vs. 12 available: a shortfall of 5 meetings**, even before allowing a
-Sunday for review of the final or any retest. This is larger than any shortfall flagged so
-far in this course.
+**16 slots needed vs. 12 available: a shortfall of 4 meetings**, even before allowing a
+Sunday for review of the final or any retest. Down from the original ~6, but still open.
 
 Options, not mutually exclusive, roughly in the order I'd reach for them:
 
@@ -59,10 +66,12 @@ Options, not mutually exclusive, roughly in the order I'd reach for them:
    (`plan-to-mafmar-2027-03-17.md` §1) — the most natural first cut. Saves 1 meeting. **Open.**
 2. ~~Consolidate AI2 Year Opening (`u2/m1`–`u2/m2`) into one meeting~~ — **decided 30 Dec
    2026, applied above.** Saved 1 meeting.
-3. **Fold each block's Lab+Lab meetings into the neighboring Knowledge+Lab meeting as an
-   extended lab**, rather than a separate 90-minute slot — e.g. lists (3 K+L + 2 L+L) to 4,
-   classification and recommenders (4 K+L each, no L+L currently) are harder to compress
-   this way without the teacher's say-so on which content to cut, not just merge. **Open.**
+3. ~~Fold each block's Lab+Lab meetings into the neighboring Knowledge+Lab meeting~~ —
+   **decided 30 Dec 2026, applied to Lists only** (`u7/m4`+`u7/m5` → 1 meeting; see the
+   "real cost" note above). Classification and Recommenders have no Lab+Lab meeting to fold
+   — extending this option to them would mean cutting Knowledge+Lab content instead, which
+   is **still open, not decided**, and is a different kind of cut than this one. Saved 1
+   meeting so far; more only if the teacher also wants to cut into `u8`/`u9`.
 4. ~~Give the final exam on a date outside the normal Sunday grid~~ — **not taken**: the
    final's date is a free placeholder for now (see the 30 Dec decision above), but it still
    occupies one of the 12 Sundays in this count until the teacher says otherwise.
@@ -71,7 +80,7 @@ Options, not mutually exclusive, roughly in the order I'd reach for them:
    `plan-to-mafmar-2027-03-17.md` §5's "if a Sunday is lost" rule), or ask the school
    whether additional sessions (e.g., a Tuesday) can be added for this class. **Open.**
 
-**5 of the original ~6-meeting gap remain.** This file stops here and asks the teacher which
+**4 of the original ~6-meeting gap remain.** This file stops here and asks the teacher which
 of the still-open options to apply, rather than silently cutting a syllabus block.
 
 ## 4. Sequencing, once the teacher decides
@@ -80,8 +89,8 @@ Proposed order (content-dependency order only, not yet fit to specific Sundays):
 
 1. AI2 Year Opening (`u2`, 1 consolidated meeting) — short, mostly conceptual, a natural
    restart after the exam.
-2. Lists (`u7`) — needed before classification and recommenders, which both build on list
-   operations.
+2. Lists (`u7`, 4 meetings — `m4`+`m5` folded) — needed before classification and
+   recommenders, which both build on list operations.
 3. Classification (`u8`).
 4. Recommender Systems (`u9`).
 5. Semantle (`u6/m3`), if kept — fits anywhere after the language-model block (already
@@ -94,8 +103,9 @@ meeting count per block changes.
 
 ## 5. Open questions
 
-1. Which of §3's still-open options (1, 3, 5) does the teacher want, and in what
-   combination — 5 meetings still need to come from somewhere?
+1. Which of §3's still-open options (1, extending 3 to classification/recommenders, 5)
+   does the teacher want, and in what combination — 4 meetings still need to come from
+   somewhere?
 2. The final's real date, length and format, once there's more visibility (placeholder for
    now: Sun 20 Jun 2027).
 3. If the school's own bulletin ends up differing from the adopted calendar
