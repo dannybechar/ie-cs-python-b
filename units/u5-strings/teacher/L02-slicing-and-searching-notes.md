@@ -1,6 +1,6 @@
 # Lessons 7.1–7.2 — Strings
 
-## Grade 8 / AI + Python B · Lesson Strategy v2
+## Grade 9 / AI + Python B · Lesson Strategy v2
 ### Topic: Slicing and Searching — `[start:end:jump]`, `count`, `replace`, `in`, `find`
 
 **Status:** Built, awaiting teacher approval 🔶

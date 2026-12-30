@@ -1,6 +1,6 @@
 # Lessons 8.2–8.7 — Strings
 
-## Grade 8 / AI + Python B · Lesson Strategy v2
+## Grade 9 / AI + Python B · Lesson Strategy v2
 ### Topic: String Algorithms, a Secret Code, and the Unit Checkpoint
 
 **Status:** Built, awaiting teacher approval 🔶

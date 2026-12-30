@@ -1,4 +1,4 @@
-# Grade 8 / AI + Python B — Annual Strategy
+# Grade 9 / AI + Python B — Annual Strategy
 
 Source of truth: [`ministry-source/python-b-ai.pdf`](ministry-source/python-b-ai.pdf) — the Ministry program
 **"בינה מלאכותית בשילוב מדעי המחשב — AI2 בשילוב אלגוריתמיקה באמצעות Python, חלק ב'"**
@@ -11,8 +11,9 @@ Per-unit detail lives in each unit's own `unit-strategy.md` (written when the un
 1. **`python-b-ai.pdf`** — the authority for units, topics, performance objectives, teaching methods,
    assessment and hours. Master syllabus table pp. 3–4; one chapter per unit on pp. 5–23.
 2. **Ministry circular תשפ"ז** ([`ministry-circular-tashpaz-he.pdf`](ministry-source/ministry-circular-tashpaz-he.pdf), p. 2) —
-   this program is Grade 8 alternative A; the Ministry exam (בחינת מפמ"ר) is on **Wednesday 17 March 2027**; printed notes are allowed,
-   calculators are not (p. 3).
+   this program is Grade 8 alternative A (the Ministry's own nominal grade for the curriculum track — this
+   repository's actual class is Grade 9, confirmed 30 Dec 2026; the curriculum content and hours are unaffected);
+   the Ministry exam (בחינת מפמ"ר) is on **Wednesday 17 March 2027**; printed notes are allowed, calculators are not (p. 3).
 3. **Clarifications תשפ"ז** ([`clarifications-tashpaz-he.pdf`](ministry-source/clarifications-tashpaz-he.pdf), p. 3) —
    compared with the old Python B, the new program drops the cyber chapter, the ciphers and **nested loops**, and moves
    tuple / set / queue / list of lists to Part C.
@@ -145,7 +146,7 @@ program has not been published — we don't guess it. Evidence is collected insi
 blocks — worksheets, experiment logs, a working project (יום מאוזן, Semantle, the classifier, the recommender) and a written
 explanation of bias or limits.
 
-## 10. Grade 8 Exit Profile
+## 10. Grade 9 Exit Profile
 
 At the end of the year a student can:
 

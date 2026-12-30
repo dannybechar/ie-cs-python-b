@@ -1,6 +1,6 @@
 # Lessons 3.0–3.1 — AI2 Year Opening
 
-## Grade 8 / AI + Python B · Lesson Strategy v2
+## Grade 9 / AI + Python B · Lesson Strategy v2
 ### Topic: AI or Not? A Greeting for Grandma Sarah — Classic Code vs AI
 
 **Status:** Built, awaiting teacher approval 🔶  

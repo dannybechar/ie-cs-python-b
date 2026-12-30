@@ -1,6 +1,6 @@
 # Lessons 12.5, 14.4 — Lists
 
-## Grade 8 / AI + Python B · Lesson Strategy v3 (reconciled to the official Python B program, 9 Nov 2026)
+## Grade 9 / AI + Python B · Lesson Strategy v3 (reconciled to the official Python B program, 9 Nov 2026)
 ### Topic: Linear Search, "A New Phone Number", and the "AI Experiment Analyzer" (Unit Checkpoint)
 
 **Status:** 🔶 Reworked, awaiting teacher approval (the v1 build was approved before the Ministry files arrived)

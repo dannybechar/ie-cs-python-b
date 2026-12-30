@@ -1,6 +1,6 @@
 # Lessons 4.3, 4.6 — Functions
 
-## Grade 8 / AI + Python B · Lesson Strategy v2
+## Grade 9 / AI + Python B · Lesson Strategy v2
 ### Topic: Local and Global Variables
 
 **Status:** Built, awaiting teacher approval 🔶

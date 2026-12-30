@@ -1,11 +1,11 @@
 # Class progress export
 
 Exports the course for offline/local use, organized by syllabus unit instead
-of by date, plus a small progress dashboard for the one Grade 8 class.
+of by date, plus a small progress dashboard for the one Grade 9 class.
 
 | File | What it is |
 |---|---|
-| `build.py` | Copies each referenced `units/<unit>/` folder and `exam-prep/`, then renders `grade8-progress.html` + a `README.md` index |
+| `build.py` | Copies each referenced `units/<unit>/` folder and `exam-prep/`, then renders `grade9-progress.html` + a `README.md` index |
 
 ## Build
 

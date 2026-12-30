@@ -1,6 +1,6 @@
 # Lessons 20.0–20.1 — Recommender Systems
 
-## Grade 8 / AI + Python B · Lesson Strategy v2 (reworked to the Ministry materials, 8 Nov 2026)
+## Grade 9 / AI + Python B · Lesson Strategy v2 (reworked to the Ministry materials, 8 Nov 2026)
 ### Topic: The Feed Riddle, Two Kinds of Recommender, the Culinary Twin, the Survey
 
 **Status:** 🔶 Reworked, awaiting teacher approval (the v1 build was approved before the Ministry files arrived)

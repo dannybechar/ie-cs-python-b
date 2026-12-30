@@ -1,6 +1,6 @@
 # Lessons 3.1–3.2 — AI2 Year Opening
 
-## Grade 8 / AI + Python B · Lesson Strategy v2
+## Grade 9 / AI + Python B · Lesson Strategy v2
 ### Topic: How Does a Computer See Without Eyes? Quick, Draw!, Data and the Road Ahead
 
 **Status:** Built, awaiting teacher approval 🔶  

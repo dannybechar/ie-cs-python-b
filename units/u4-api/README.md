@@ -1,6 +1,6 @@
 # Lessons 5.0–6.2 — Bringing AI into Code (API)
 
-Python B, Grade 8 · 4 academic hours = 2 meetings = 180 minutes (45 theory / 135 practice, official master table). 2 lessons: the Hebrew lab brief is the lesson page, with a generated HTML deck beside it. Official scope: [`unit-strategy.md`](unit-strategy.md).
+Python B, Grade 9 · 4 academic hours = 2 meetings = 180 minutes (45 theory / 135 practice, official master table). 2 lessons: the Hebrew lab brief is the lesson page, with a generated HTML deck beside it. Official scope: [`unit-strategy.md`](unit-strategy.md).
 
 [Back to the ordered table of contents](../../CONTENTS.md) · [Repository home](../../README.md)
 

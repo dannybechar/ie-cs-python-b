@@ -1,6 +1,6 @@
 # Lesson 11.3 — Advanced Language Model
 
-## Grade 8 / AI + Python B · Lesson Strategy v2 (reworked to the Ministry materials, 8 Nov 2026)
+## Grade 9 / AI + Python B · Lesson Strategy v2 (reworked to the Ministry materials, 8 Nov 2026)
 ### Topic: The "Semantle" Project (Unit Checkpoint)
 
 **Status:** 🔶 Reworked, awaiting teacher approval (the v1 build was approved before the Ministry files arrived)

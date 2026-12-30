@@ -1,6 +1,6 @@
 # Lessons 1.0–1.1 — Python A Review
 
-## Grade 8 / AI + Python B · Lesson Strategy v2 (rebuilt 15 Dec 2026)
+## Grade 9 / AI + Python B · Lesson Strategy v2 (rebuilt 15 Dec 2026)
 ### Topic: `for`-Loop Review — Range Forms, Counting and Categorizing
 
 **Status:** Built, awaiting teacher approval 🔶 (rebuilt on 15 Dec 2026 to match the official Ministry scope)

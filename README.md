@@ -1,9 +1,9 @@
-# Grade 8 — AI + Python B
+# Grade 9 — AI + Python B
 
 **Start here: [Table of contents (ordered unit material)](CONTENTS.md)**
 
 This repository is the source of truth for working examples and teaching
-resources for the Grade 8 course **"בינה מלאכותית בשילוב מדעי המחשב — AI2
+resources for the Grade 9 course **"בינה מלאכותית בשילוב מדעי המחשב — AI2
 בשילוב פייתון ב'"**, the Ministry of Education's new program, first taught in
 תשפ"ז. Content here is built directly against
 [`docs/ministry-source/python-b-ai.pdf`](docs/ministry-source/python-b-ai.pdf):

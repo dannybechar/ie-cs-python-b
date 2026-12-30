@@ -1,6 +1,6 @@
 # Lessons 4.4–4.5 — Functions
 
-## Grade 8 / AI + Python B · Lesson Strategy v2
+## Grade 9 / AI + Python B · Lesson Strategy v2
 ### Topic: Practice — Returning Functions and Loops Inside Functions
 
 **Status:** Built, awaiting teacher approval 🔶

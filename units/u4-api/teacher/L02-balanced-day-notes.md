@@ -1,6 +1,6 @@
 # Lessons 6.1–6.2 — Bringing AI into Code (API)
 
-## Grade 8 / AI + Python B · Lesson Strategy v2
+## Grade 9 / AI + Python B · Lesson Strategy v2
 ### Topic: The "Balanced Day" Project
 
 **Status:** Built, awaiting teacher approval 🔶

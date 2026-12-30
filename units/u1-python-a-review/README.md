@@ -1,6 +1,6 @@
 # Lessons 1.0–2.3 — Python A Review
 
-Python B, Grade 8 · 6 academic hours = 3 meetings = 270 minutes (45 theory / 225 practice, official master table). 3 lessons: the Hebrew lab brief is the lesson page, with a generated HTML deck beside it. Official scope: [`unit-strategy.md`](unit-strategy.md).
+Python B, Grade 9 · 6 academic hours = 3 meetings = 270 minutes (45 theory / 225 practice, official master table). 3 lessons: the Hebrew lab brief is the lesson page, with a generated HTML deck beside it. Official scope: [`unit-strategy.md`](unit-strategy.md).
 
 [Back to the ordered table of contents](../../CONTENTS.md) · [Repository home](../../README.md)
 

@@ -1,6 +1,6 @@
 # Lessons 4.1–4.6 — Functions
 
-Python B, Grade 8 · 6 academic hours (official master table). Official scope: [`unit-strategy.md`](unit-strategy.md).
+Python B, Grade 9 · 6 academic hours (official master table). Official scope: [`unit-strategy.md`](unit-strategy.md).
 
 > **Teaching decision (12 Dec 2026):** the teacher now teaches lessons 4.1–4.6 as **one consolidated session** from
 > [`functions-review-slides-draft-he.html`](functions-review-slides-draft-he.html) — parameters and their order,

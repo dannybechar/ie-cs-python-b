@@ -1,6 +1,6 @@
 # Lessons 19.0–19.1 — Classification
 
-## Grade 8 / AI + Python B · Lesson Strategy v2 (reworked to the Ministry materials, 8 Nov 2026)
+## Grade 9 / AI + Python B · Lesson Strategy v2 (reworked to the Ministry materials, 8 Nov 2026)
 ### Topic: Connecting the Trained Model to Python — Confidence and Acting on It (Unit Checkpoint)
 
 **Status:** 🔶 Reworked, awaiting teacher approval (the v1 build was approved before the Ministry files arrived)

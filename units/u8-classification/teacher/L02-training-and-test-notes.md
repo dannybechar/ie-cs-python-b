@@ -1,6 +1,6 @@
 # Lessons 17.0–17.1 — Classification
 
-## Grade 8 / AI + Python B · Lesson Strategy v2 (reworked to the Ministry materials, 8 Nov 2026)
+## Grade 9 / AI + Python B · Lesson Strategy v2 (reworked to the Ministry materials, 8 Nov 2026)
 ### Topic: Training Set and Test Set, Challenging Cases, Bias — a First Teachable Machine Model
 
 **Status:** 🔶 Reworked, awaiting teacher approval (the v1 build was approved before the Ministry files arrived)

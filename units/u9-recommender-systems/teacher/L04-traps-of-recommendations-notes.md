@@ -1,6 +1,6 @@
 # Lessons 22.0–22.1 — Recommender Systems
 
-## Grade 8 / AI + Python B · Lesson Strategy v2 (reworked to the Ministry materials, 8 Nov 2026)
+## Grade 9 / AI + Python B · Lesson Strategy v2 (reworked to the Ministry materials, 8 Nov 2026)
 ### Topic: The Trap of Recommendations — Fact or Fake, the Cave, Three Traps, Controls
 
 **Status:** 🔶 Reworked, awaiting teacher approval (the v1 build was approved before the Ministry files arrived)

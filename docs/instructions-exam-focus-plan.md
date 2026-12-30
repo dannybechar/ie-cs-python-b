@@ -1,6 +1,6 @@
 # Task for a new Claude session: exam-focus plan for Python B (mafmar, Wednesday 17 March 2027)
 
-Written 18 Nov 2026 from the Python A session. You are working in `C:\Users\Guitar\Workspace\ie-cs-python-b` (Grade 8, "AI2 בשילוב פייתון ב'"). The user is the teacher. Do the same job that was just done for Python A, adapted to this course.
+Written 18 Nov 2026 from the Python A session. You are working in `C:\Users\Guitar\Workspace\ie-cs-python-b` (Grade 9, "AI2 בשילוב פייתון ב'"). The user is the teacher. Do the same job that was just done for Python A, adapted to this course.
 
 ## 1. The job in one paragraph
 

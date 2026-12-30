@@ -1,6 +1,6 @@
 # Lesson 7.1 — Strings
 
-## Grade 8 / AI + Python B · Lesson Strategy v2
+## Grade 9 / AI + Python B · Lesson Strategy v2
 ### Topic: A String Is an Ordered Sequence
 
 **Status:** Built, awaiting teacher approval 🔶

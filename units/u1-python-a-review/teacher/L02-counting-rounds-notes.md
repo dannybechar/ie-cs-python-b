@@ -1,6 +1,6 @@
 # Lessons 1.2–1.4 — Python A Review
 
-## Grade 8 / AI + Python B · Lesson Strategy v1
+## Grade 9 / AI + Python B · Lesson Strategy v1
 ### Topic: Counting Rounds — `for`, `range` and the Five-Scores Analyzer
 
 **Status:** Approved by the teacher  

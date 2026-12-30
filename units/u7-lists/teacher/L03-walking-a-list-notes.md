@@ -1,6 +1,6 @@
 # Lessons 12.6, 13.0–13.1 — Lists
 
-## Grade 8 / AI + Python B · Lesson Strategy v3 (reconciled to the official Python B program, 9 Nov 2026)
+## Grade 9 / AI + Python B · Lesson Strategy v3 (reconciled to the official Python B program, 9 Nov 2026)
 ### Topic: Walking a List (by Index and by Value) and the Accumulation Pattern
 
 **Status:** 🔶 Reworked, awaiting teacher approval (the v1 build was approved before the Ministry files arrived)

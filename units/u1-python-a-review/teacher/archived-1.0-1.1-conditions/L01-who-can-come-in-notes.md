@@ -1,6 +1,6 @@
 # Lessons 1.0–1.1 — Python A Review
 
-## Grade 8 / AI + Python B · Lesson Strategy v1
+## Grade 9 / AI + Python B · Lesson Strategy v1
 ### Topic: Who Can Come In? — Compound Conditions, `elif` and Input Validation
 
 **Status:** Approved by the teacher  

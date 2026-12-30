@@ -2,7 +2,7 @@
 
 [Repository home](README.md) · [Units layout and rules](units/README.md) · [Standards](docs/standards/README.md)
 
-Python B (Grade 8, AI + Python), in the order of the Ministry master table. Every unit has an entry page; the unit name links to it. The strings, lists and later blocks are taught in a different order than listed: see [`course-map.md`](course-map.md) ("Teaching order") and [`class-progress.md`](class-progress.md). The background paper is not yet added for any unit.
+Python B (Grade 9, AI + Python), in the order of the Ministry master table. Every unit has an entry page; the unit name links to it. The strings, lists and later blocks are taught in a different order than listed: see [`course-map.md`](course-map.md) ("Teaching order") and [`class-progress.md`](class-progress.md). The background paper is not yet added for any unit.
 
 ## Course units
 

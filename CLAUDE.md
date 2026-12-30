@@ -1,6 +1,6 @@
 # Working in this repository
 
-This is the Grade 8 **AI + Python B** course — the Israeli Ministry of Education's new program
+This is the Grade 9 **AI + Python B** course — the Israeli Ministry of Education's new program
 "בינה מלאכותית בשילוב מדעי המחשב — AI2 בשילוב פייתון ב'", first taught in תשפ"ז (60 hours, 9 units, 30 meetings).
 The user is the teacher. Together we build every meeting — lesson notes, a Hebrew lab brief, starter and
 reference code, and a Hebrew slide deck — the same way the Grade 7 **Python A** course was built in
@@ -279,7 +279,7 @@ right and an empty box for handwritten code beside it (the lesson 7.1 sheet: two
 
 ## File templates (copy the shape from `ie-cs-python-a/units/u8-functions-parameters/`)
 
-**`m<M>-lesson-notes.md`:** `# Lessons X–Y — <name>` (the official label) · `## Grade 8 / AI + Python B · Lesson Strategy v1` ·
+**`m<M>-lesson-notes.md`:** `# Lessons X–Y — <name>` (the official label) · `## Grade 9 / AI + Python B · Lesson Strategy v1` ·
 `### Topic: <theme>` · header lines `**Status:**` (🔶 text: "Built, awaiting teacher approval"), `**Duration:** 90 minutes`,
 `**Structure:**`, `**Minutes (theory / practice):**`, `**Current tool:** Thonny`, `**Source of inspiration:**` (the raw
 deck, what was kept, what was changed and why), `**Tool-dependence rule:**` · sections: 1 Position in the block (table of

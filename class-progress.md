@@ -1,4 +1,4 @@
-# Class progress — Grade 8, AI + Python B
+# Class progress — Grade 9, AI + Python B
 
 Where the class actually is in the course (the planned order, target weeks and the time budget are in [`course-map.md`](course-map.md)).
 Updated on the teacher's say-so after each lesson.

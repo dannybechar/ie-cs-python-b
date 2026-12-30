@@ -1,6 +1,6 @@
 # Writes <folder>/0-START-HERE-instructions.md for one NotebookLM deck. See README.md.
 GRADE = "8th graders (age 13–14)"
-# Code-style rule pasted into the prompt. Grade 8 AI + Python B: no Turtle objects, and API keys never appear in code.
+# Code-style rule pasted into the prompt. Grade 9 AI + Python B: no Turtle objects, and API keys never appear in code.
 CODE_STYLE = "Write every Python line exactly as in the source — names, f-strings, operators and spacing. Never invent an API key, a real person's name or real personal data."
 
 

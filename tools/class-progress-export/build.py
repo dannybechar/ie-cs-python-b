@@ -1,5 +1,5 @@
 """Export the course for offline/local use, organized by syllabus unit, plus a
-progress dashboard for the one Grade 8 class.
+progress dashboard for the one Grade 9 class.
 
     python -I tools/class-progress-export/build.py                 # default: ~/Downloads/2027_IE_ME/python-b
     python -I tools/class-progress-export/build.py --out DIR        # write elsewhere
@@ -11,7 +11,7 @@ the output directory:
     <out>/<unit-dir>/...              one folder per unit (copied from units/<unit-dir>)
     <out>/exam-prep/...                the pre-test review and mock exams (3 Jan 2027 test)
     <out>/README.md                   unit -> meeting index
-    <out>/grade8-progress.html        editable progress dashboard (one class)
+    <out>/grade9-progress.html        editable progress dashboard (one class)
 
 The meeting list (id, date, unit, files, starting status) is hand-maintained
 below from `course-map.md` / `class-progress.md` / `docs/school-calendar-2026-27.md`
@@ -287,7 +287,7 @@ def render_dashboard() -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>מעקב התקדמות — כיתה ח' — AI + פייתון ב'</title>
+<title>מעקב התקדמות — כיתה ט' — AI + פייתון ב'</title>
 <style>
   :root {{
     --bg:#f4f7fb; --ink:#1d2433; --muted:#5b6579; --card:#fff; --line:#dfe5f0;
@@ -329,7 +329,7 @@ def render_dashboard() -> str:
 </head>
 <body>
 <header class="hero">
-  <h1>מעקב התקדמות — כיתה ח'</h1>
+  <h1>מעקב התקדמות — כיתה ט'</h1>
   <p>AI + פייתון ב' · לחצו על הסטטוס כדי להחליף, וכתבו תאריך בפועל/הערות — נשמר בדפדפן הזה</p>
 </header>
 <div class="wrap">
@@ -345,7 +345,7 @@ def render_dashboard() -> str:
 </div>
 <script>
 (function () {{
-  var KEY = 'pb_progress_grade8';
+  var KEY = 'pb_progress_grade9';
   var ORDER = ['done', 'next', 'planned', 'draft'];
   var LABEL = {{done: {STATUS_LABEL['done']!r}, next: {STATUS_LABEL['next']!r}, planned: {STATUS_LABEL['planned']!r}, draft: {STATUS_LABEL['draft']!r}}};
 
@@ -398,7 +398,7 @@ def render_readme(used_units: set[str]) -> str:
     for unit_dir in sorted(used_units):
         lines.append(f"- [{UNIT_TITLES.get(unit_dir, unit_dir)}]({unit_dir}/) (`{unit_dir}/`)")
     lines += ["", "## Progress dashboard", "",
-              "- [grade8-progress.html](grade8-progress.html)",
+              "- [grade9-progress.html](grade9-progress.html)",
               "", "Edited independently from here on (status/actual date/notes are saved in this browser's "
               "local storage); the permanent record stays `class-progress.md` in the repository.",
               "", "## Still open (see `docs/plan-to-year-end-2027.md`)", "",
@@ -418,7 +418,7 @@ def main() -> None:
 
     used_units = export_units(out_dir)
 
-    (out_dir / "grade8-progress.html").write_text(render_dashboard(), encoding="utf-8")
+    (out_dir / "grade9-progress.html").write_text(render_dashboard(), encoding="utf-8")
     (out_dir / "README.md").write_text(render_readme(used_units), encoding="utf-8")
 
     print(f"\nDone: {out_dir}")

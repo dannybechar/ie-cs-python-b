@@ -1,6 +1,6 @@
 # Lessons 8.0–8.1 — Strings
 
-## Grade 8 / AI + Python B · Lesson Strategy v2
+## Grade 9 / AI + Python B · Lesson Strategy v2
 ### Topic: More String Methods and Walking Over a String with `for`
 
 **Status:** Built, awaiting teacher approval 🔶

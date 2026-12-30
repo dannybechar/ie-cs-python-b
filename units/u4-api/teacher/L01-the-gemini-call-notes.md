@@ -1,6 +1,6 @@
 # Lessons 5.0–5.2 — Bringing AI into Code (API)
 
-## Grade 8 / AI + Python B · Lesson Strategy v2
+## Grade 9 / AI + Python B · Lesson Strategy v2
 ### Topic: What Is an API? The Gemini Call, f-Strings, and the `ask_the_ai` Wrapper
 
 **Status:** Built, awaiting teacher approval 🔶

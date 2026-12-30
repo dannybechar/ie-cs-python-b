@@ -1,6 +1,6 @@
 # Lessons 13.2, 14.0–14.2 — Lists
 
-## Grade 8 / AI + Python B · Lesson Strategy v3 (reconciled to the official Python B program, 9 Nov 2026)
+## Grade 9 / AI + Python B · Lesson Strategy v3 (reconciled to the official Python B program, 9 Nov 2026)
 ### Topic: Counting, Filters, Maximum, Flat Menus and Parallel Lists
 
 **Status:** 🔶 Reworked, awaiting teacher approval (the v1 build was approved before the Ministry files arrived)

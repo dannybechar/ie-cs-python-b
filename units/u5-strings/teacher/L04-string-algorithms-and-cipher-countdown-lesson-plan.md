@@ -1,6 +1,6 @@
 # Lessons 8.2–8.7 — Strings: Countdown Cases + Worksheet
 
-## Grade 8 / AI + Python B · Countdown edition of Lessons 8.2–8.7
+## Grade 9 / AI + Python B · Countdown edition of Lessons 8.2–8.7
 ### Topic: String algorithms — four timed cases together, then a five-question worksheet (v2: cases rebuilt from the official exercises not used before)
 
 **Status:** Built, awaiting teacher approval 🔶

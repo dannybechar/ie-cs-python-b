@@ -1,6 +1,6 @@
 # Lessons 8.0–8.1 — Strings: Walking Over a String (45-minute lesson + paper classwork)
 
-## Grade 8 / AI + Python B · Paper-classwork edition of Lessons 8.0–8.1
+## Grade 9 / AI + Python B · Paper-classwork edition of Lessons 8.0–8.1
 ### Topic: `for` over a string, counters, building a string, methods inside a loop
 
 **Status:** Built, awaiting teacher approval 🔶

@@ -1,6 +1,6 @@
 # Lessons 9.3, 9.5, 12.0–12.1 — Lists
 
-## Grade 8 / AI + Python B · Lesson Strategy v3 (reconciled to the official lists part A, 9 Nov 2026)
+## Grade 9 / AI + Python B · Lesson Strategy v3 (reconciled to the official lists part A, 9 Nov 2026)
 ### Topic: List Operations
 
 **Status:** 🔶 Reworked, awaiting teacher approval (the v1 build was approved before the Ministry files arrived)

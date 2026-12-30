@@ -1,6 +1,6 @@
 # Lessons 7.1–8.7 — Strings
 
-Python B, Grade 8 · 8 academic hours = 4 meetings = 360 minutes (90 theory / 270 practice, official master table). 4 lessons: the Hebrew lab brief is the lesson page, with a generated HTML deck beside it. Official scope: [`unit-strategy.md`](unit-strategy.md).
+Python B, Grade 9 · 8 academic hours = 4 meetings = 360 minutes (90 theory / 270 practice, official master table). 4 lessons: the Hebrew lab brief is the lesson page, with a generated HTML deck beside it. Official scope: [`unit-strategy.md`](unit-strategy.md).
 
 [Back to the ordered table of contents](../../CONTENTS.md) · [Repository home](../../README.md)
 

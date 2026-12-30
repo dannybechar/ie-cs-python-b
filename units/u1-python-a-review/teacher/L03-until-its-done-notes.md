@@ -1,6 +1,6 @@
 # Lessons 2.0–2.3 — Python A Review
 
-## Grade 8 / AI + Python B · Lesson Strategy v1
+## Grade 9 / AI + Python B · Lesson Strategy v1
 ### Topic: Until It's Done — the `while` Loop, the Stop Condition and Loops That Never End (Unit Checkpoint)
 
 **Status:** Built, awaiting teacher approval 🔶 (reworked on 31 Oct 2026 to follow the Ministry's teaching materials)  
