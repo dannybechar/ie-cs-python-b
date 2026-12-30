@@ -7,12 +7,32 @@ Status: ✅ taught · ▶ next · ⏭ skipped for now (to be taught later) · �
 
 Repository layout changed on 14 Nov 2026 (lessons/teacher/exercises/assessment per unit): file names mentioned below may use the old flat `m<K>-…` names; see [`units/README.md`](units/README.md).
 
-## Where we are (26 Dec 2026)
+## Where we are (30 Dec 2026)
 
-- **Update 30 Dec (teacher):** confirmed a **school-mandated end-of-year final exam** over
+- **Update 30 Dec, second pass (teacher):** a full-syllabus-and-calendar review (with access
+  to the real shared school calendar, יומן בית ספרי אלתרמן) corrected two things the first
+  pass (below) got wrong: (1) **this class is Grade 9, not Grade 8** — renamed throughout the
+  repo; (2) the real calendar has more risk than "Pesach only" — Jan 31/Feb 7 pre-mafmar
+  (AMAT week/trip) and Mar 21/2 May/20 Jun post-mafmar (Purimon, a Grade 9 trip, report cards)
+  are real school events, found in the shared calendar, confirmed by the teacher. **20 Jun
+  specifically cannot host the final** (report cards) — its placeholder moves to **13 Jun**.
+  Resequenced, 30 Dec 2026: Test T1, Test T2 and 3 of the 4 pre-mafmar rehearsal/review
+  meetings are **dropped**; their Sundays (P11, P13–P16) now carry AI2 Year Opening, the whole
+  advanced-language-model block (tokens, meaning map, **Semantle**) and the first Lists
+  meeting, **moved forward from after the exam** — all already built, just resequenced, not
+  freshly written. This also retires "drop Semantle" as a future option (it's now already
+  scheduled) and **moves the full-syllabus-review fold from the final's own meeting to the
+  last Recommenders meeting (`u9/m4`)**, giving the final a full, undiluted 90 minutes
+  instead. Net effect: the post-mafmar remainder drops from 15 slots/12 Sundays (shortfall 3)
+  to **12 slots needed vs. 12 Sundays optimistically available (9 if the 3 new post-mafmar
+  reserves don't come through)** — see [`docs/plan-to-year-end-2027.md`](docs/plan-to-year-end-2027.md)
+  and [`course-map.md`](course-map.md) ("Schedule") for the full detail and the one real open
+  question left: **confirm the three reserve Sundays (21 Mar, 2 May, 20 Jun) with the school.**
+- **Update 30 Dec, first pass (teacher):** confirmed a **school-mandated end-of-year final exam** over
   the entire Python B + AI syllabus, **additive with the mafmar** (also retests chapters
   1,3,4,5,6), date not yet fixed and not urgent to fix ("I can move it around as we get
-  closer" — this plan uses Sun 20 Jun 2027 as an arbitrary placeholder). Built the real
+  closer" — this plan used Sun 20 Jun 2027 as an arbitrary placeholder, **since moved, see
+  the update above**). Built the real
   Sunday-by-Sunday calendar through the adopted year-end,
   [`docs/school-calendar-2026-27.md`](docs/school-calendar-2026-27.md) (Jewish-calendar
   dates solid; the Pesach-break and year-end-date rows were **adopted as settled, by the
@@ -25,9 +45,8 @@ Repository layout changed on 14 Nov 2026 (lessons/teacher/exercises/assessment p
   real cost: ~90 minutes of practice content is gone, not just a schedule merge); **and fold
   the full-syllabus review into the final exam's own meeting** (real cost: the review
   becomes a quick-fire per-chapter pass, same shape as the pre-mafmar rehearsal reviews, not
-  substantive re-teaching) — leaving a **shortfall of 3 meetings still open, and the easy
-  cuts are used up** (drop Semantle? cut into classification/recommenders? trim the 14
-  teaching meetings themselves?) before any post-mafmar meeting is built. Also
+  substantive re-teaching) — leaving a shortfall of 3 meetings open **(resolved differently
+  by the second-pass update above — see there)**. Also
   ported Python A's by-unit export tool
   ([`tools/class-progress-export/`](tools/class-progress-export/README.md)): a full-year,
   one-class progress dashboard covering all 30 official meetings (u1/m1 and u5/m1–m3, taught
@@ -116,9 +135,17 @@ Repository layout changed on 14 Nov 2026 (lessons/teacher/exercises/assessment p
 - **Exam:** the mafmar is on **Wednesday 17 March 2027**. The approved exam-first plan is [`docs/plan-to-mafmar-2027-03-17.md`](docs/plan-to-mafmar-2027-03-17.md): Sundays 22 Nov – 14 Mar (17 meetings), only focus chapters 1, 3, 4, 5, 6 before the exam; the non-exam blocks come after it.
 - **Done:** the Python A review block (Lessons 1.0–2.3, with its written test), and Lessons 7.1, 7.1–7.2 and 8.0–8.1 (strings).
 - **Not taught yet:** **Lessons 8.2–8.7 were not taught on 15 Nov** (teacher, 18 Nov 2026); they are **P1 on Sun 22 Nov 2026** and complete the strings block. On 20 Nov the teacher chose the **exam-review edition**: a 5-slide consolidation of the מיקוד strings topics plus a five-question lab (the countdown and live-problem editions are optional extra practice); the strings quiz is Q1 on 29 Nov. Form B retest (11 Nov): not confirmed.
-- **Next, in order:** test-prep review (P6, 27 Dec), the test (P7, Sun 3 Jan 2027), local/global scope (P8, 10 Jan), API (P9–P10), Test T1 (P11, 31 Jan), tokens and the meaning map / self-attention (P12–P13), Test T2 (P14, 7 Feb), gap closing, two rehearsals squeezed into two remaining Sundays (capacity shortfall — needs the teacher's decision, see `course-map.md`).
+- **Next, in order (resequenced 30 Dec 2026, second pass):** test-prep review (P6, 27 Dec), the test
+  (P7, Sun 3 Jan 2027), local/global scope (P8, 10 Jan), API (P9–P10), AI2 Year Opening (P11, 31 Jan,
+  ⚠️ AMAT week — moved forward from after the exam), reserve (P12, 7 Feb, ⚠️ AMAT trip), tokens
+  (P13, 14 Feb), meaning map/self-attention (P14, 21 Feb), Semantle (P15, 28 Feb), Lists' first
+  meeting (P16, 7 Mar) — the last four all moved forward from after the exam, and Test T1/Test T2
+  are dropped — then one mafmar rehearsal (P17, 14 Mar, down from four rehearsal/review meetings).
 - **Teaching-order consequence:** the class has **not learned functions** or the API / f-strings. Strings-block material stays plain code (no `def`, `return` or parameters) until the functions block is done; the API block follows the functions block.
-- **After the exam (from 21 Mar):** AI2 opening, Semantle, lists, classification, recommender systems, a full-syllabus review, and the new end-of-year final — see the 30 Dec update above for the real calendar and the capacity shortfall it found.
+- **After the exam (from 21 Mar):** Lists' remaining 3 meetings, classification, recommender systems
+  (its last meeting also carries the full-syllabus review), and the new end-of-year final (placeholder
+  13 Jun) — see the 30 Dec, second-pass update above for the real calendar and the one open question
+  (confirm the three reserve Sundays with the school).
 
 ## Progress table
 
@@ -158,20 +185,29 @@ Repository layout changed on 14 Nov 2026 (lessons/teacher/exercises/assessment p
 | P8 | 10 Jan | Lessons 4.3, 4.6 local/global scope: recap of P5 + full lesson (`scope-review-slides-he.html`) + lab `scope-practice-lab-he.md` — deferred from P6 | Quiz Q2 (relation to the test TBD) | 🔶 built 20 Dec, not yet approved |
 | P9 | 17 Jan | Lessons 5.0–5.2 API | — | ⏳ |
 | P10 | 24 Jan | Lessons 6.1–6.2 API project | Quiz Q3 | ⏳ |
-| P11 | 31 Jan | Mixed lab | Test T1 (relation to the 3 Jan test TBD) | ⏳ |
-| P12 | 7 Feb | T1 feedback, Lessons 10.0–10.2 | — | ⏳ |
-| P13 | 14 Feb | Lessons 11.1–11.2 | Quiz Q4 | ⏳ |
-| P14 | 21 Feb | Mixed lab | Test T2 | ⏳ |
-| P15 | 28 Feb | T2 feedback, gap closing **and** exam-style programs (merged, see note below) | Quiz Q5 | ⏳ |
-| — | 7 Mar, 14 Mar | **Only two Sundays left for what were four meetings (Rehearsal R1, its review, Rehearsal R2, its review)** | R1, R2 | ⚠️ **capacity shortfall, needs the teacher's decision** |
+| P11 | 31 Jan | **Resequenced 30 Dec:** `u2` Lessons 3.0–3.2 AI2 Year Opening, consolidated to 1 meeting, moved from after the exam; ⚠️ AMAT week | ~~Test T1~~ dropped | 🔶 |
+| P12 | 7 Feb | **Resequenced 30 Dec:** reserve — ⚠️ AMAT trip, likely lost | — | n/a |
+| P13 | 14 Feb | **Resequenced 30 Dec:** `u6/m1` Lessons 10.0–10.2 tokens, moved from after the exam; ⚠️ exam window | — | 🔶 |
+| P14 | 21 Feb | **Resequenced 30 Dec:** `u6/m2` Lessons 11.1–11.2, moved from after the exam; ⚠️ exam window | ~~Test T2~~ dropped | 🔶 |
+| P15 | 28 Feb | **Resequenced 30 Dec:** `u6/m3` Lesson 11.3 Semantle, moved from after the exam; ⚠️ exam window | — | 🔶 |
+| P16 | 7 Mar | **Resequenced 30 Dec:** `u7/m1` Lessons 9.1, 9.4 Lists (first meeting), moved from after the exam; ⚠️ exam window | — | 🔶 |
+| P17 | 14 Mar | **One mafmar rehearsal** (down from Rehearsal R1+review+R2+review) | Rehearsal | ❌ |
+
+**Resequenced 30 Dec 2026 (second pass):** a full-syllabus-and-calendar review found the real school calendar
+puts Jan 31 and Feb 7 at risk (AMAT week/trip) and that the post-mafmar calendar has less safe capacity than
+first assumed — see `course-map.md` ("Schedule") and [`docs/plan-to-year-end-2027.md`](docs/plan-to-year-end-2027.md)
+for the full account. Test T1, Test T2 and 3 of the 4 rehearsal/review meetings are dropped; their Sundays carry
+AI2 Year Opening, the language-model block (including Semantle) and Lists' first meeting instead — content that
+was already built for after the exam, just moved forward. This also resolves the shortfall flagged by the
+20 Dec reshuffle below (only 2 Sundays for 4 rehearsal/review meetings) by cutting the rehearsal count to 1,
+rather than squeezing four meetings into two.
 
 **Reshuffle (20 Dec 2026):** the test moves to Sunday 3 Jan 2027 (P7, a regular Sunday, not an extra Tuesday) and
 P6 (27 Dec) becomes a test-prep review instead of local/global scope, which moves to P8 (10 Jan). Together these use
 two Sundays that would have held new content, on top of the slip already absorbed by merging "T2 feedback and gap
 closing" with "exam-style programs" into one meeting (P15, 28 Feb — the same slack used by the 28 Nov reshuffle
-below). **This leaves only 7 Mar and 14 Mar for the two rehearsals and their reviews — a real shortfall the teacher
-needs to resolve** (for example, merge each rehearsal with its own review). Rehearsals R1/R2 and the exam date are
-otherwise unaffected. **The teacher should confirm this**, or choose a different meeting to compress instead.
+below). This originally left only 7 Mar and 14 Mar for the two rehearsals and their reviews — **resolved by the
+30 Dec, second-pass resequencing above**, not by merging rehearsals as this note once suggested.
 
 **Provisional reshuffle (28 Nov 2026):** bumping Lessons 4.1–4.2 out of P2 pushed every later row down by one Sunday,
 absorbed by shrinking the gap-closing/flex block from 3 meetings to 2 — the exact slack the plan
@@ -189,7 +225,7 @@ Per focus chapter (✅ taught · ◐ partly · ⏳ not yet). "Missing" = still t
 | 5 | Empty string, `+` `*`, `in`, slicing `[]` and `[::]`, `len` `find` `upper` `lower` `count` `replace` | ✅ Lessons 7.1–8.1 | — |
 | 5 | Loops: `for i in range(len(st))` vs `for ch in st` | ◐ Lessons 8.0–8.1; in-depth review taught P2 (29 Nov); Quiz Q1 dropped, content moves to the 3 Jan test; a test-prep review of conditions/loops/strings/functions is P6 (27 Dec) | index-vs-content practice (P15) |
 | 5 | Not on the exam: `startswith`, `endswith`, `isalpha`, `isnumeric` | taught in 8.0–8.1 (optional) | never examined |
-| 6 | Tokens; meaning map; self-attention | ⏳ | P12–P13 |
+| 6 | Tokens; meaning map; self-attention | ⏳ | P13–P14 (resequenced 30 Dec 2026, moved earlier from after the exam) |
 | 2, 7, 8, 9 | Not on the exam | — | after 17 Mar |
 
 ## How to update

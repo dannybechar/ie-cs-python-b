@@ -142,41 +142,46 @@ MEETINGS = [
          title="Lessons 6.1–6.2 API: \"Balanced Day\" project",
          files=[("notes", "teacher/L02-balanced-day-notes.md"),
                 ("slides (draft)", "slides-draft-he.html")]),
-    dict(id="P11", date="2027-01-31", unit=None, status="planned",
-         title="Mixed lab, chapters 1,3,4,5 — Test T1 (45 min; relation to the 3 Jan test TBD)",
+    # Resequenced 30 Dec 2026 (second pass): a full-syllabus-and-calendar review found Jan 31/
+    # Feb 7 at risk (AMAT week/trip) and the post-mafmar calendar tighter than first assumed.
+    # Test T1, Test T2 and 3 of the 4 rehearsal/review meetings are dropped; their Sundays now
+    # carry AI2 Year Opening, the language-model block (incl. Semantle) and Lists' first
+    # meeting, moved forward from after the exam -- all already built, just resequenced.
+    dict(id="P11", date="2027-01-31", unit="u2-ai2-year-opening", status="planned",
+         title="⚠️ AMAT week — Lessons 3.0–3.2 AI2 Year Opening, consolidated to 1 meeting, "
+               "moved here from after the exam (resequenced 30 Dec 2026); Test T1 dropped",
+         files=[("notes (3.0–3.1)", "teacher/L01-ai-or-not-notes.md"),
+                ("notes (3.1–3.2)", "teacher/L02-quick-draw-notes.md")]),
+    dict(id="P12", date="2027-02-07", unit=None, status="planned",
+         title="⚠️ Reserve — real risk of an AMAT trip (09:30–13:30) taking the whole class; "
+               "no core content banked on it (resequenced 30 Dec 2026)",
          files=[]),
-    dict(id="P12", date="2027-02-07", unit="u6-advanced-language-model", status="planned",
-         title="T1 feedback, then Lessons 10.0–10.2 tokens",
-         files=[("notes", "teacher/L01-tokens-notes.md")]),
     dict(id="P13", date="2027-02-14", unit="u6-advanced-language-model", status="planned",
-         title="Lessons 11.1–11.2 meaning map, self-attention — Quiz Q4",
+         title="⚠️ Exam window — Lessons 10.0–10.2 tokens, moved here from after the exam "
+               "(resequenced 30 Dec 2026)",
+         files=[("notes", "teacher/L01-tokens-notes.md")]),
+    dict(id="P14", date="2027-02-21", unit="u6-advanced-language-model", status="planned",
+         title="⚠️ Exam window — Lessons 11.1–11.2 meaning map, self-attention, moved here from "
+               "after the exam (resequenced 30 Dec 2026); Test T2 dropped",
          files=[("notes", "teacher/L02-meaning-map-and-similarity-notes.md")]),
-    dict(id="P14", date="2027-02-21", unit=None, status="planned",
-         title="Mixed lab, all chapters — Test T2 (60 min, full scope)",
-         files=[]),
-    dict(id="P15", date="2027-02-28", unit=None, status="planned",
-         title="T2 feedback, gap closing and exam-style programs (merged) — Quiz Q5",
-         files=[]),
-    dict(id="R1", date="2027-03-07", unit=None, status="planned",
-         title="⚠️ Rehearsal R1 / R1 review — only 2 Sundays left for what were 4 meetings, needs the teacher's decision",
-         files=[]),
-    dict(id="R2", date="2027-03-14", unit=None, status="planned",
-         title="⚠️ Rehearsal R2 / R2 review — same capacity shortfall as R1",
+    dict(id="P15", date="2027-02-28", unit="u6-advanced-language-model", status="planned",
+         title="⚠️ Exam window — Lesson 11.3 Semantle (unit checkpoint), moved here from after "
+               "the exam (resequenced 30 Dec 2026)",
+         files=[("notes", "teacher/L03-semantle-notes.md")]),
+    dict(id="P16", date="2027-03-07", unit="u7-lists", status="planned",
+         title="⚠️ Exam window — Lessons 9.1, 9.4 Lists (first meeting), moved here from after "
+               "the exam (resequenced 30 Dec 2026)",
+         files=[("notes", "teacher/L01-what-is-a-list-notes.md")]),
+    dict(id="P17", date="2027-03-14", unit=None, status="planned",
+         title="Mafmar rehearsal and feedback — one meeting, down from Rehearsal R1+review+"
+               "R2+review (resequenced 30 Dec 2026); past-exam items, exam technique, aids sheet",
          files=[]),
     dict(id="EXAM", date="2027-03-17", unit=None, status="planned",
          title="🏆 מבחן המפמ\"ר — Python B + AI (Wednesday, not a Sunday)",
          files=[]),
-    # Post-mafmar: real files exist, but whether every one of these meetings
-    # survives the capacity shortfall is still only partly decided -- see
-    # docs/plan-to-year-end-2027.md. Dates below are placeholders in
-    # content-dependency order only (TBD-1, TBD-2, ...), except EXAM-FINAL.
-    dict(id="TBD-1", date="2027-03-TBD", unit="u2-ai2-year-opening", status="draft",
-         title="Lessons 3.0–3.2 AI2 Year Opening — consolidated to 1 meeting (decided 30 Dec 2026, not yet built)",
-         files=[("notes (3.0–3.1)", "teacher/L01-ai-or-not-notes.md"),
-                ("notes (3.1–3.2)", "teacher/L02-quick-draw-notes.md")]),
-    dict(id="TBD-3", date="2027-04-TBD", unit="u7-lists", status="draft",
-         title="Lessons 9.1, 9.4 Lists — what is a list",
-         files=[("notes", "teacher/L01-what-is-a-list-notes.md")]),
+    # Post-mafmar: real files exist, but whether the 3 reserve Sundays below survive
+    # (21 Mar, 2 May, 20 Jun) is still open -- see docs/plan-to-year-end-2027.md. Dates
+    # below are placeholders in content-dependency order only, except EXAM-FINAL.
     dict(id="TBD-4", date="2027-04-TBD", unit="u7-lists", status="draft",
          title="Lessons 9.3, 9.5, 12.0–12.1 Lists — list operations",
          files=[("notes", "teacher/L02-list-operations-notes.md")]),
@@ -210,15 +215,17 @@ MEETINGS = [
          title="Lessons 21.1–21.2 Recommender Systems — from twin to recommendation",
          files=[("notes", "teacher/L03-from-twin-to-recommendation-notes.md")]),
     dict(id="TBD-15", date="2027-06-TBD", unit="u9-recommender-systems", status="draft",
-         title="Lessons 22.0–22.1 Recommender Systems — traps of recommendations",
+         title="Lessons 22.0–22.1 Recommender Systems — traps of recommendations, plus a "
+               "compressed full-syllabus review (quick-fire, all 9 units + a second pass at "
+               "1,3,4,5,6), folded into this, the block's last meeting (decided 30 Dec 2026, "
+               "second pass -- moved here from the final's own meeting, to give the final a "
+               "full, undiluted 90 minutes)",
          files=[("notes", "teacher/L04-traps-of-recommendations-notes.md")]),
-    dict(id="TBD-16", date="2027-06-TBD", unit="u6-advanced-language-model", status="draft",
-         title="Lesson 11.3 Semantle — optional, first cut if a meeting must be dropped",
-         files=[("notes", "teacher/L03-semantle-notes.md")]),
-    dict(id="EXAM-FINAL", date="2027-06-20", unit=None, status="draft",
-         title="Compressed full-syllabus review (quick-fire, all 9 units + a second pass at 1,3,4,5,6), "
-               "then 🏆 the year-end final exam, in one meeting (folded, decided 30 Dec 2026) — "
-               "school-mandated, date is an arbitrary placeholder, teacher will move it closer to the date",
+    dict(id="EXAM-FINAL", date="2027-06-13", unit=None, status="draft",
+         title="🏆 Year-end final exam, whole Python B + AI syllabus (additive with the mafmar), "
+               "standalone 90-minute meeting -- school-mandated, date moved off 20 Jun (that's "
+               "report-card day, found 30 Dec 2026) to this arbitrary placeholder; teacher will "
+               "move it closer to the date",
          files=[]),
 ]
 

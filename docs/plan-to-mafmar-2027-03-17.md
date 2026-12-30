@@ -7,6 +7,17 @@ loops-in-depth review + practice before Quiz Q1, which no longer leaves room for
 see the note after the table). Meeting day (Sundays), "no closures known", "Lessons 8.2–8.7 not yet taught",
 "non-exam blocks after the exam" and "teach only focus items, keep the rest optional" are the teacher's answers of 18 Nov 2026.
 
+**Superseded from P8 onward, 30 Dec 2026** (kept below as the historical record of what was approved 18 Nov
+2026 — not rewritten in place). A full-syllabus-and-calendar review found that this plan's own testing/rehearsal
+structure (2 full tests + 4 rehearsal/review meetings) could not both absorb the real AMAT-week risk at P11/P12
+**and** leave enough post-mafmar Sundays for the rest of the syllabus. The teacher confirmed, 30 Dec 2026:
+**Test T1, Test T2 and 3 of the 4 rehearsal/review meetings (P14's test, P15's quizzes/retakes, and two of the
+four R1/R1-review/R2/R2-review meetings) are dropped**, and their Sundays (P11, P13, P14, P15, P16) instead carry
+the AI2-opening, advanced-language-model (incl. Semantle) and first-Lists meetings moved forward from after the
+exam — all **already built**, just resequenced. P1–P7 are unaffected (already taught/approved). The live,
+corrected schedule is in [`../course-map.md`](../course-map.md) ("Schedule"); the post-mafmar consequences and
+the still-open capacity question are in [`plan-to-year-end-2027.md`](plan-to-year-end-2027.md).
+
 ## 1. What is on the exam (from the focus document)
 
 | Focus ch. | Name | On the exam | Not on the exam (red) | Repo meetings (file key, official lessons) |
@@ -90,8 +101,9 @@ Sunday needs rule 5's next fallback (shrink T2, fold P13's quiz into P12).
 
 ## 6. After the exam (from 21 Mar 2027)
 
-Not examined, 15 meetings: the AI2 opening (`u2` ×2), Semantle (`u6/m3`) and the lists (`u7` ×5), classification (`u8` ×4) and recommender (`u9` ×4) blocks, plus the optional strings methods.
-There are about 11–14 Sundays left in the school year, so merging will be needed. That is a later decision.
+**Superseded 30 Dec 2026** — AI2 opening and Semantle moved before the exam (see the banner above); see
+[`../course-map.md`](../course-map.md) ("Schedule") and [`plan-to-year-end-2027.md`](plan-to-year-end-2027.md)
+for what remains after 21 Mar and the real calendar.
 
 ## 7. Open questions
 
