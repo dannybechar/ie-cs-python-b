@@ -55,6 +55,31 @@ UNIT_TITLES = {
 #             date nor whether it survives the capacity shortfall is decided
 #             (docs/plan-to-year-end-2027.md) -- edit the date once it is.
 MEETINGS = [
+    # Taught before this plan's P1 (22 Nov 2026) -- the syllabus itself starts
+    # at u1 (Python A Review), not u2. Exact Sundays are not confirmed in the
+    # repo (course-map.md, "Waiting for the teacher": "dates Lessons 7.1-8.1
+    # were taught, the weekly meeting day and the first meeting date" are all
+    # still open) -- "2026-10" is month-level, not a specific Sunday.
+    dict(id="u1/m1", date="2026-10", unit="u1-python-a-review", status="done",
+         title="Lessons 1.0–1.1 Python A Review",
+         files=[("brief", "lessons/L01-the-shirt-order.md"),
+                ("notes", "teacher/L01-the-shirt-order-notes.md"),
+                ("slides (draft)", "lessons/L01-the-shirt-order/slides-draft-he.html")]),
+    dict(id="u1/m2", date="2026-10", unit="u1-python-a-review", status="done",
+         title="Lessons 1.2–1.4 Python A Review",
+         files=[("brief", "lessons/L02-counting-rounds.md"),
+                ("notes", "teacher/L02-counting-rounds-notes.md"),
+                ("slides", "lessons/L02-counting-rounds/slides-he.pdf")]),
+    dict(id="u1/m3", date="2026-10", unit="u1-python-a-review", status="done",
+         title="Lessons 2.0–2.3 Python A Review — unit checkpoint",
+         files=[("brief", "lessons/L03-until-its-done.md"),
+                ("notes", "teacher/L03-until-its-done-notes.md"),
+                ("slides", "lessons/L03-until-its-done/slides-he.pdf")]),
+    dict(id="u1-test", date="2026-10", unit="u1-python-a-review", status="done",
+         title="Python A Review written test (lessons 1.0–2.3), 60 min, 100 pts — Form A given/graded; Form B retest 11 Nov 2026",
+         files=[("test (Form A)", "assessment/unit-1-test-he.md"),
+                ("key", "teacher/unit-1-test-answer-key.md"),
+                ("Form B (retest)", "assessment/unit-1-test-form-b-he.md")]),
     dict(id="P1", date="2026-11-22", unit="u5-strings", status="done",
          title="Lessons 8.2–8.7 Strings — exam-review edition (completes the strings block)",
          files=[("brief", "lessons/L04-string-algorithms-and-cipher.md"),
