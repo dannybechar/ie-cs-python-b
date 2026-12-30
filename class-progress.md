@@ -21,7 +21,10 @@ Repository layout changed on 14 Nov 2026 (lessons/teacher/exercises/assessment p
   final itself (≈18 slots) against only ≈12 Sundays remaining — and lists cut/merge options
   (dropping Semantle, consolidating the AI2-opening block, folding Lab+Lab meetings into
   their neighbor) **without choosing among them**; needs the teacher's decision before any
-  post-mafmar meeting is built.
+  post-mafmar meeting is built. Also ported Python A's by-unit export tool
+  ([`tools/class-progress-export/`](tools/class-progress-export/README.md)): a full-year,
+  one-class progress dashboard covering all 30 official meetings (u1/m1 and u5/m1–m3, taught
+  before this plan's own P1, were caught missing on a second pass and added).
 - **Update 27 Dec:** built the P6 review's projected study-guide deck,
   [`exam-prep/2026-12-27-pre-test-review/focus-slides-he.html`](exam-prep/2026-12-27-pre-test-review/focus-slides-he.html)
   (10 slides, one per subject, scoped against the official מיקוד and what's actually been taught), then polished it
